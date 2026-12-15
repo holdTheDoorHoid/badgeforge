@@ -25,3 +25,7 @@ dist-ssr
 
 # Local tooling
 .claude/
+
+# Sender details and filled-in outreach drafts stay on the sender's machine
+outreach.local.json
+outreach-local/

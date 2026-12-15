@@ -6,6 +6,7 @@
   import { microtext } from '../gen/microtext'
   import { defaultHoloArt } from '../model/templates'
   import type { Element, HoloEffect, UvInk } from '../model/types'
+  import { addedOnSite, isVariable } from '../render/elements'
   import { FONTS } from '../render/fonts'
   import { app } from '../state.svelte'
   import Help from '../ui/Help.svelte'
@@ -26,6 +27,14 @@
 
   // How many times the microtext repeats, so the place of the deliberate error can be chosen.
   const micro = $derived(el.type === 'microtext' && app.fontsReady ? microtext(app.fonts, { text: el.text, heightMm: el.heightMm, style: el.style, w: el.w, h: el.h, deliberateError: el.deliberateError, errorAt: el.errorAt }) : null)
+
+  /** A colour set by hand stops following the brand colours. */
+  function ownColour(label: string) {
+    const e = app.selected ? app.find(app.selected)?.el : null
+    if (!e) return
+    if (label.startsWith('Second')) delete e.tint2
+    else delete e.tint
+  }
 
   function setLayer(v: string) {
     if (v === 'uv') {
@@ -71,8 +80,8 @@
   <label class="field c">
     <span>{label}</span>
     <span class="row">
-      <input type="color" value={get()} oninput={(e) => set(e.currentTarget.value)} onchange={commit} />
-      <input type="text" class="hex" value={get()} onchange={(e) => (/^#[0-9a-f]{6}$/i.test(e.currentTarget.value) ? (set(e.currentTarget.value.toLowerCase()), commit()) : (e.currentTarget.value = get()))} aria-label={`${label} hex value`} />
+      <input type="color" value={get()} oninput={(e) => (set(e.currentTarget.value), ownColour(label))} onchange={commit} />
+      <input type="text" class="hex" value={get()} onchange={(e) => (/^#[0-9a-f]{6}$/i.test(e.currentTarget.value) ? (set(e.currentTarget.value.toLowerCase()), ownColour(label), commit()) : (e.currentTarget.value = get()))} aria-label={`${label} hex value`} />
     </span>
   </label>
 {/snippet}
@@ -474,6 +483,23 @@
             {#each UV as u (u.id)}<option value={u.id}>{u.label}</option>{/each}
           </select>
         </label>
+      {/if}
+    </fieldset>
+  {/if}
+
+  {#if app.twoStage}
+    <fieldset class="group">
+      <legend>Printed where</legend>
+      {#if isVariable(el)}
+        <p class="small">Added on site: this changes from person to person, so {app.siteSpec.label} prints it.</p>
+      {:else if el.type === 'hologram'}
+        <p class="small">{addedOnSite(el, app.design) ? 'Applied on site, over the finished print.' : 'Made at the factory. A card printer cannot add a foil or hologram of this kind.'}</p>
+      {:else}
+        <label class="check">
+          <input type="checkbox" checked={!!el.onsite} onchange={(e) => ((el.onsite = e.currentTarget.checked || undefined), commit())} />
+          Add this on site instead of at the factory
+        </label>
+        <p class="tiny muted">Leave unticked for anything that is the same on every card. Tick it for wording you may want to change without reordering cards, such as a department or site name.</p>
       {/if}
     </fieldset>
   {/if}

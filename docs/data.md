@@ -36,9 +36,9 @@ files, bad ranges and unknown values. Run it before opening a pull request.
 | `manufacturers.json` | Card manufacturers and print bureaus, with artwork requirements | `Manufacturer` |
 | `layout-rules.json` | The layout checks and the reason for each | `LayoutRule` |
 | `pricing.json` | Base card prices by route and quantity | `PricingData` in `src/lib/data/index.ts` |
-| `presets.json` | Ready-made sets of features | `FeaturePreset` |
+| `presets.json` | Ready-made sets of features, each for named kinds of production route | `FeaturePreset` |
 | `glossary*.json` | Short definitions behind the underlined terms | `GlossaryTerm` |
-| `guidance.json` | Advice on checking passes and on visitor and contractor passes, used by the playbook and the Start step | `Guidance` in `src/lib/data/index.ts` |
+| `guidance.json` | Advice on checking passes, on visitor and contractor passes, and on cards finished on site (group `shell`), used by the playbook and the Start step | `Guidance` in `src/lib/data/index.ts` |
 
 The type definitions are the reference for every field and carry comments
 explaining what each one means.

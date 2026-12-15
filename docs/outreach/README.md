@@ -36,6 +36,16 @@ nothing and uses no network. A draft states only what is in the record, asks
 at most five things, and keeps the message body under 250 words: the script
 shortens long lists to fit, and stops with an error if it cannot.
 
+### Who the messages come from
+
+The committed drafts keep the sender as merge fields ([Your name], [Your role],
+[Reply-to address], [Postal address]) because this repository is public. To
+get copies with the sender filled in, copy `outreach.local.example.json` to
+`outreach.local.json`, put the sender's details in it and run
+`npm run outreach`. The filled-in copies are written to
+`outreach-local/drafts/`. Neither that folder nor `outreach.local.json` is
+committed. Any field left empty stays as its merge field.
+
 The issue form `.github/ISSUE_TEMPLATE/supplier-data.yml` gives a supplier a
 public way to add or correct their own entry.
 

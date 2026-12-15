@@ -19,11 +19,16 @@ badgeforge walks you through seven steps. You can jump between them freely.
    made: on your own desktop printer, by a manufacturer, or undecided. Choosing a specific
    printer or supplier limits later steps to what it can produce. Leaving it
    open shows everything, and the list of who can make the design narrows as
-   you add things.
+   you add things. With a manufacturer you also say who adds each person's
+   name and photo: the supplier, or you, later, on your own card printer.
+   The second way is for cards that arrive from the factory with the design
+   but no names, and are finished on site when someone joins.
 2. **Technology.** Choose what opens the door. Each credential technology is
    rated from public research, with known attacks, typical card prices and what
    to ask your installer. Weak options such as 125 kHz proximity and MIFARE
-   Classic stay available with a clear warning and a suggested upgrade.
+   Classic stay available with a clear warning and a suggested upgrade. A
+   badge that will never open a door can be marked "no chip: a photo badge",
+   and the tool stops asking for one.
 3. **Security features.** Holograms, UV inks, guilloche, microtext, laser
    engraving and many more, grouped by who can check them: anyone at a glance,
    a guard with a simple tool, or a laboratory. Each has a plain explanation,
@@ -33,9 +38,14 @@ badgeforge walks you through seven steps. You can jump between them freely.
    most have a one-click fix. You can design the hologram itself here
    (background, main image, a second image that appears on tilting, tiny text
    round the edge), and plant covert checks: one deliberately misspelt copy
-   in the microtext, or a secret mark at an exact spot.
+   in the microtext, or a secret mark at an exact spot. For cards made in two
+   stages you can look at the factory print and the on-site print separately,
+   and the checks point out anything a card printer cannot add on top of the
+   factory print, such as white lettering on a coloured band.
 5. **People.** Define the fields that change per person. Optionally load a CSV
-   and photos to produce finished cards.
+   and photos to produce finished cards. Each person is checked: a missing
+   photo, a name too long for its box, or a letter the typeface cannot draw
+   is flagged before anything is exported.
 6. **Review.** Layout checks, a transparent security checklist, a cost
    estimate with sources, and every printer and supplier that can make it.
 7. **Export.** One zip for a manufacturer or one for a desktop printer, and
@@ -54,16 +64,25 @@ definition.
 
 **Manufacturer package**
 
-- Press PDF: vector artwork, CMYK with black text on the black plate only,
-  bleed, crop marks, all fonts converted to outlines
+- Press PDF: text and shapes as vector outlines, CMYK with black text and
+  greys on the black plate only, bleed to the supplier's requirement, crop
+  marks. Logos and photos are pictures, converted to CMYK; your original logo
+  file is included
 - UV inks, hologram and foil areas as named spot colours set to overprint, on
   their own PDF layers
 - A layered guide PDF with sample data, cut line, safe area and chip positions
   on a non-printing layer
 - SVG artwork and PNG proofs, including a simulated UV view
 - A specification sheet: card build, chip, feature briefs, colours, photo and
-  data requirements, and questions to settle with the supplier
+  data requirements, open design issues, and questions to settle with the
+  supplier
 - A CSV data template and the editable design file
+- If the supplier prints the names and you loaded your people: the filled-in
+  list, the photos, and a finished card for each person
+- Your security checklist and cost estimate in a separate folder, kept out of
+  what the supplier sees
+- Optionally, a copy for comparing suppliers that leaves out the hidden
+  checks and the design file
 
 - For a custom hologram: the artwork at ten times size with each part on its
   own layer, and a written brief for the hologram maker
@@ -71,7 +90,8 @@ definition.
 **Checking playbook (PDF)**
 
 - A one-page cheat sheet: the card with numbered call-outs and the routine
-  person, feel, look, tilt
+  person, feel, look and, where something on the pass changes with the light,
+  tilt
 - Every check on this card, one by one: where it is (with an enlarged
   picture), how to check it, what a genuine card shows, what gives a copy away
 - Checking a face against a photo, the tools needed, signs of tampering, and
@@ -87,11 +107,29 @@ definition.
 
 **Desktop printer package**
 
-- Card images at the printer's resolution for each side
+- Card images at the printer's resolution for each side, and a background
+  image with no sample person on it for your card software
 - Separate black (K) and UV panel images where the design uses them
+- A list of what the printer needs: two-sided printing, a UV ribbon,
+  lamination, and who encodes the chips
 - A print-at-size sample PDF
 - Optionally, one PDF of finished cards for everyone in your list
 - A specification sheet with field positions for your card software
+
+**Cards made in two stages**
+
+When a supplier prints the design and you add names and photos on site, the
+two packages split the card between them:
+
+- The factory package holds the card as it leaves the factory, with no names,
+  photos or anything else you marked as added on site. The guide PDF outlines
+  the areas you will print on later, the proofs show the card both as
+  delivered and finished, and the read-me lists what to settle with the
+  supplier first.
+- The on-site printing package holds only what your printer adds, with the
+  rest of the card left white. It includes an alignment test to print on one
+  pre-printed card before the real ones, a picture of the finished card for
+  comparison, and, if you loaded a list, one PDF of everyone's details.
 
 ## Limits you should know about
 
@@ -101,6 +139,17 @@ definition.
 - **The press PDF is not certified PDF/X.** It follows the common requirements
   (vector, CMYK, spot colours, bleed, outlined fonts) and separates correctly
   in Ghostscript, but a supplier's prepress team may still ask for changes.
+  Colours are a plain conversion with no colour profile, and Pantone
+  references are passed on as text.
+- **Names in scripts other than Latin, Greek and Cyrillic cannot be printed.**
+  Polish, Vietnamese, Turkish and similar names print correctly. Chinese,
+  Japanese, Korean, Arabic and others are flagged, not drawn.
+- **The security checklist counts what is on the design.** It cannot see how
+  keys are managed, how readers are set up or whether a supplier has
+  confirmed a feature, so "met" means met on paper.
+- **Tested by role-play, not yet by a supplier.** A round of five simulated
+  users is written up in `docs/testing/2026-12-personas.md`, with what was
+  fixed and what was left.
 - **Security artwork is a starting point.** The generated guilloche, microtext
   and UV art are real vector artwork, but features made with factory tooling
   (holograms, optically variable inks, laser engraving) are specified in a

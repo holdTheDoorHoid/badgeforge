@@ -508,5 +508,127 @@
   ],
   "value": 12.7,
   "unit": "mm"
+ },
+ {
+  "id": "onsite-light-ink",
+  "title": "Light lettering cannot be added on site",
+  "topic": "production",
+  "severity": "error",
+  "message": "This light lettering is added on site, over a darker factory colour.",
+  "rationale": "A colour ribbon for a card printer has yellow, magenta, cyan, black and clear panels and no white: white on a printed card is the bare card showing where no dye was put down. So a card printer with a colour ribbon cannot put white or pale lettering on top of a colour the factory has already printed. Print the wording at the factory if it is the same on every card, or make it dark on a blank window. Some printers take a separate white resin ribbon; how well it covers a dark print is not published, so test it before relying on it.",
+  "sources": [
+   {
+    "title": "What is dye sublimation printing (Magicard, archived copy)",
+    "url": "http://web.archive.org/web/20251118105745/https://magicard.com/what-is-dye-sublimation-printing/",
+    "retrieved": "2026-12-15"
+   },
+   {
+    "title": "Evolis ribbons brochure (Evolis, 12/2024, copy hosted by a reseller)",
+    "url": "https://cdn.aptika.com/pdf/evolis-brochure-ribbons-eng.pdf",
+    "retrieved": "2026-12-15"
+   }
+  ]
+ },
+ {
+  "id": "onsite-over-colour",
+  "title": "On-site printing needs a blank space",
+  "topic": "production",
+  "severity": "warning",
+  "message": "This item is added on site over a factory-printed colour.",
+  "rationale": "Dye-sublimation colour is absorbed into the card surface, and the lightest tone it can make is the bare card. Printed over a factory colour, a photo or coloured text can only darken what is already there. Card printer makers advise leaving a blank spot in the pre-print for the picture.",
+  "sources": [
+   {
+    "title": "Pigment ink retransfer printing, white paper (Entrust, 2021, archived copy)",
+    "url": "http://web.archive.org/web/20240518141550/https://www.entrust.com/sites/default/files/documentation/whitepapers/dp17-9011-001-repigment-wp-v7.pdf",
+    "retrieved": "2026-12-15"
+   },
+   {
+    "title": "What is dye sublimation printing (Magicard, archived copy)",
+    "url": "http://web.archive.org/web/20251118105745/https://magicard.com/what-is-dye-sublimation-printing/",
+    "retrieved": "2026-12-15"
+   },
+   {
+    "title": "Select printer ribbons based on application (Campus ID News, 27 June 2008)",
+    "url": "https://www.campusidnews.com/select-printer-ribbons-based-on-application/",
+    "retrieved": "2026-12-15",
+    "note": "Trade press, quoting an Evolis product manager."
+   },
+   {
+    "title": "My printer isn't working: half-printed cards (Magicard, archived copy)",
+    "url": "http://web.archive.org/web/20260216091226/https://magicard.com/my-printer-isnt-working-half-printed-cards/",
+    "retrieved": "2026-12-15"
+   }
+  ]
+ },
+ {
+  "id": "onsite-over-foil",
+  "title": "Keep on-site printing clear of a stamped foil",
+  "topic": "production",
+  "severity": "warning",
+  "message": "This item is added on site and overlaps a foil or hologram that is already on the card.",
+  "rationale": "A foil or hologram stamped onto the card at the factory stands slightly above the surface. HID says the design must leave a clear space around its hot-stamped marks and cannot print flush to the foil; it gives no distance. A foil built into the card, below the surface, can be printed over.",
+  "sources": [
+   {
+    "title": "Visual Security Solutions: holographic foil cards and high security overlaminates (HID, 2019, copy hosted by a reseller)",
+    "url": "https://landing.jobrien.com/hubfs/Content%20-%20ID%20Card%20Printer%20and%20Supplies/Fargo%20HID%20Content/FARGO%20Technical%20Documents/FARGO%20Visual%20Security%20Brochure.pdf",
+    "retrieved": "2026-12-15"
+   }
+  ]
+ },
+ {
+  "id": "onsite-registration",
+  "title": "Leave room between factory print and on-site print",
+  "topic": "production",
+  "severity": "tip",
+  "value": 2.0,
+  "unit": "mm",
+  "message": "This item is added on site within 2 mm of factory-printed artwork.",
+  "rationale": "The factory print sits in a slightly different place on each card, and the card printer places its image separately. Thales gives 2 mm from pre-printed data as an example keep-out for dye-sublimation printing on its PVC cards. No printer maker publishes a figure, so print the alignment test on a real card before the run.",
+  "sources": [
+   {
+    "title": "Technical and quality card guide (Thales, March 2023)",
+    "url": "https://cpl.thalesgroup.com/sites/default/files/content/brochures/field_document/2023-03/technical-and-quality-card-guide.pdf",
+    "retrieved": "2026-12-15",
+    "note": "Given by Thales as an example of the limits for its own PVC smart cards."
+   },
+   {
+    "title": "Card design guide, Sigma DS4 direct-to-card printer (Entrust, 2022, archived copy)",
+    "url": "http://web.archive.org/web/20240611103035/https://www.entrust.com/sites/default/files/documentation/buyersguide/card-design-guide-sigma-ds4-bg.pdf",
+    "retrieved": "2026-12-15"
+   },
+   {
+    "title": "Card print quality: direct-to-card and retransfer card printers, white paper (Zebra, 2019)",
+    "url": "https://www.zebra.com/content/dam/zebra_dam/en/white-paper/card-print-quality-white-paper-en-us.pdf",
+    "retrieved": "2026-12-15"
+   }
+  ]
+ },
+ {
+  "id": "shell-stock",
+  "title": "Pre-printed cards are blank passes",
+  "topic": "verification",
+  "severity": "tip",
+  "message": "Cards that arrive without names are blank passes: lock them away and count them.",
+  "rationale": "A stolen pre-printed card needs only a name and a photo to pass a visual check. Standards for identity cards require every blank and every spoiled card to be accounted for, with destruction of rejects recorded, and card stock to be received, stored and destroyed only by authorised people. Card offices are advised to keep cards and ribbons in a locked cabinet and log what is taken.",
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard (2025), section B.5",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-15",
+    "note": "Written for driving licences; applied to staff badges by analogy."
+   },
+   {
+    "title": "NIST SP 800-79-2, Guidelines for the Authorization of PIV Card Issuers (2015), control FP-8",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-79-2.pdf",
+    "retrieved": "2026-12-15",
+    "note": "Written for US federal card issuers."
+   },
+   {
+    "title": "Locking consumables (Campus ID News, 24 November 2015)",
+    "url": "https://www.campusidnews.com/locking-consumables/",
+    "retrieved": "2026-12-15",
+    "note": "Trade press."
+   }
+  ]
  }
 ]

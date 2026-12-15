@@ -12,9 +12,21 @@ export function hexToRgb(hex: string): [number, number, number] {
  * only, which is what keeps small text and barcodes sharp. Brand colours should be confirmed
  * against a Pantone reference; the specification sheet says so.
  */
+/**
+ * Screen colour to press inks, with no colour profile. Two choices keep the result printable:
+ * greys and near-blacks use black ink alone (so small dark text sits on one plate), and black
+ * is only mixed into colours that are darker than mid-tone (so pale tints stay clean).
+ */
 export function hexToCmyk(hex: string): [number, number, number, number] {
   const [r, g, b] = hexToRgb(hex)
-  const k = 1 - Math.max(r, g, b)
+  return rgbToCmyk(r, g, b)
+}
+
+/** The same conversion for colour given as red, green and blue from 0 to 1. */
+export function rgbToCmyk(r: number, g: number, b: number): [number, number, number, number] {
+  const hi = Math.max(r, g, b)
+  if (hi - Math.min(r, g, b) <= 0.06) return [0, 0, 0, +(1 - (0.299 * r + 0.587 * g + 0.114 * b)).toFixed(4)]
+  const k = Math.max(0, (1 - hi - 0.5) * 2)
   if (k >= 0.9999) return [0, 0, 0, 1]
   const c = (1 - r - k) / (1 - k)
   const m = (1 - g - k) / (1 - k)

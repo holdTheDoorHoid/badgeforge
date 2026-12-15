@@ -36,6 +36,18 @@ export interface RenderCtx {
    * can switch it off. In a finished card it is printed on its real layer.
    */
   final?: boolean
+  /**
+   * Draw only part of the card: `shell` is what the factory prints, `onsite` is what is added
+   * later on the organisation's own printer. Left out draws everything.
+   */
+  part?: 'shell' | 'onsite'
+  /** Keep sample personal data on its real layer (for a black-panel image of the sample card). */
+  trueLayers?: boolean
+  /**
+   * For files a supplier opens: a film over the whole card is drawn as an outline, so the tint
+   * that stands for it on screen does not hide the artwork underneath.
+   */
+  filmOutline?: boolean
 }
 
 export function exportLayer(el: Element): ExportLayer {
@@ -63,6 +75,22 @@ export function isVariable(el: Element): boolean {
   if (el.type === 'barcode') return HAS_FIELD.test(el.value)
   return false
 }
+
+/**
+ * True for anything added at the second stage when cards are made in two stages: whatever
+ * changes per person, plus fixed items the designer has marked as added on site.
+ */
+export function addedOnSite(el: Element, design: Pick<Design, 'personalise'>): boolean {
+  if (isVariable(el)) return true
+  if (design.personalise !== 'onsite') return false
+  return !!el.onsite || (el.type === 'hologram' && APPLIED_AFTER_PRINT.has(el.feature ?? ''))
+}
+
+/**
+ * Features that go on top of a finished print: a sticker, a laminate patch, an overlay film.
+ * On a card made in two stages they are applied on site, after the name and photo.
+ */
+export const APPLIED_AFTER_PRINT = new Set(['holographic-sticker', 'printer-watermark-overlay', 'clear-patch-laminate', 'stock-holographic-overlaminate', 'holographic-retransfer-film', 'custom-holographic-overlaminate'])
 
 /** Field keys referenced by an element. */
 export function fieldsUsed(el: Element): string[] {
@@ -172,7 +200,7 @@ function localPrims(el: Element, ctx: RenderCtx, layer: ExportLayer): Prim[] {
         out.push({ t: 'image', layer, href: src.href, m, clip, opacity, grey: el.ghost })
       } else {
         out.push({ t: 'path', layer, segs: clip, fill: '#dde1e7', opacity })
-        out.push({ t: 'path', layer, segs: silhouette(el.w, el.h), fill: '#aab2bd', opacity })
+        out.push({ t: 'path', layer, segs: silhouette(el.w, el.h), fill: '#aab2bd', opacity, clip: el.shape === 'ellipse' ? clip : undefined })
       }
       if (el.border > 0 && !el.ghost) out.push({ t: 'path', layer, segs: clip, stroke: el.borderColor, strokeW: el.border })
       return out
@@ -221,9 +249,9 @@ function localPrims(el: Element, ctx: RenderCtx, layer: ExportLayer): Prim[] {
     case 'hologram': {
       if (!el.art) {
         const segs = el.shape === 'ellipse' ? ellipsePath(el.w / 2, el.h / 2, el.w / 2, el.h / 2) : rectPath(0, 0, el.w, el.h, el.shape === 'full-face' ? CR80.radius : 0.6)
-        return [{ t: 'path', layer: 'Hologram', segs, fill: '#b9c4d6' }]
+        return ctx.filmOutline && el.shape === 'full-face' ? [filmOutline(el)] : [{ t: 'path', layer: 'Hologram', segs, fill: '#b9c4d6' }]
       }
-      return holoPrims(el, ctx)
+      return ctx.filmOutline && el.shape === 'full-face' ? [filmOutline(el), ...holoPrims(el, ctx).slice(1)] : holoPrims(el, ctx)
     }
     case 'mark': {
       if (el.style === 'letter') {
@@ -244,6 +272,9 @@ function localPrims(el: Element, ctx: RenderCtx, layer: ExportLayer): Prim[] {
  * an undesigned one) and each part of the artwork on its own layer, so the supplier receives
  * them as separate plates.
  */
+/** A film over the whole card, as a line just inside its edge. */
+const filmOutline = (el: HologramEl): Prim => ({ t: 'path', layer: 'Hologram', segs: rectPath(0.6, 0.6, el.w - 1.2, el.h - 1.2, Math.max(0, CR80.radius - 0.6)), stroke: '#b9c4d6', strokeW: 0.3, dash: [3, 1.5] })
+
 export function holoPrims(el: HologramEl, ctx: Pick<RenderCtx, 'fonts' | 'design'>): Prim[] {
   const art = el.art!
   const parts = hologramParts(ctx.fonts, art, el.w, el.h, el.shape, ctx.design.brand?.font ?? 'inter')
@@ -268,7 +299,8 @@ export function holoPrims(el: HologramEl, ctx: Pick<RenderCtx, 'fonts' | 'design
 export function elementPrims(el: Element, ctx: RenderCtx): Prim[] {
   if (el.hidden) return []
   const variable = isVariable(el)
-  const layer: ExportLayer = variable && !ctx.final && el.layer !== 'uv' ? 'Placeholder' : exportLayer(el)
+  const later = variable || addedOnSite(el, ctx.design)
+  const layer: ExportLayer = later && !ctx.final && !ctx.part && !ctx.trueLayers && el.layer !== 'uv' && el.type !== 'hologram' ? 'Placeholder' : exportLayer(el)
 
   // Position and rotation are applied after generation, so dragging does not regenerate.
   const { x, y, rot, ...shapeOnly } = el
@@ -298,12 +330,13 @@ export function elementPrims(el: Element, ctx: RenderCtx): Prim[] {
       const b = [m[0] * g.x1 + m[2] * g.y1 + m[4], m[1] * g.x1 + m[3] * g.y1 + m[5]]
       gradient = { ...g, x0: a[0], y0: a[1], x1: b[0], y1: b[1] }
     }
-    return { ...p, segs: transformSegs(p.segs, m), gradient, opacity }
+    return { ...p, segs: transformSegs(p.segs, m), clip: p.clip && transformSegs(p.clip, m), gradient, opacity }
   })
 }
 
 export function sidePrims(side: SideId, ctx: RenderCtx): Prim[] {
-  return ctx.design.sides[side].flatMap((el) => elementPrims(el, ctx))
+  const els = ctx.part ? ctx.design.sides[side].filter((el) => addedOnSite(el, ctx.design) === (ctx.part === 'onsite')) : ctx.design.sides[side]
+  return els.flatMap((el) => elementPrims(el, ctx))
 }
 
 export interface FrameSpec {

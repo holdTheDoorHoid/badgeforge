@@ -4,6 +4,7 @@
 
 import { manufacturers, printers, manufacturer as mfrById, printer as printerById, feature as featureById, tech as techById, ROUTE_CLASS_LABEL } from '../data'
 import type { CredentialTech, Design, Manufacturer, Material, Printer, PrinterFlag, Route, RouteClass, SecurityFeature } from '../model/types'
+import { addedOnSite, APPLIED_AFTER_PRINT } from '../render/elements'
 
 export interface RouteSpec {
   key: string
@@ -51,6 +52,21 @@ export function routeKey(r: Route): string {
   return r.kind === 'undecided' ? 'undecided' : r.kind === 'generic' ? `generic:${r.cls}` : `${r.kind}:${r.id}`
 }
 
+/** The route as it reads inside a sentence: "the Evolis Primacy 2", or "a retransfer desktop printer" when no model is chosen. */
+export function routeWords(spec: Pick<RouteSpec, 'label' | 'cls' | 'printer' | 'manufacturer'>): string {
+  if (spec.printer || spec.manufacturer || !spec.cls) return spec.label
+  const words: Record<RouteClass, string> = {
+    'desktop-dtc': 'a direct-to-card desktop printer',
+    'desktop-retransfer': 'a retransfer desktop printer',
+    'desktop-inkjet': 'an inkjet card printer',
+    'desktop-laser': 'a desktop laser engraver',
+    bureau: 'a print bureau',
+    commercial: 'a card manufacturer',
+    'high-security': 'a high-security manufacturer',
+  }
+  return words[spec.cls]
+}
+
 export function routeSpec(route: Route): RouteSpec {
   let cls: RouteClass | null = null
   let label = 'Not decided yet'
@@ -94,6 +110,24 @@ export function routeSpec(route: Route): RouteSpec {
   }
 }
 
+// --- Two-stage production ---------------------------------------------------------------------
+// A supplier makes the cards with the fixed artwork and security print ("shells"), and the
+// organisation adds each person's details later on its own desktop printer.
+
+export const DEFAULT_ONSITE: Route = { kind: 'generic', cls: 'desktop-dtc' }
+
+export function twoStage(design: Pick<Design, 'route' | 'personalise'>): boolean {
+  return design.personalise === 'onsite' && design.route.kind !== 'undecided' && !routeSpec(design.route).desktop
+}
+
+export function onsiteRoute(design: Pick<Design, 'onsite'>): Route {
+  const r = design.onsite
+  return r && r.kind !== 'undecided' && routeSpec(r).desktop ? r : DEFAULT_ONSITE
+}
+
+/** Features that only exist once a person's own data is on the card, so they are made on site. */
+const PERSONAL_FEATURES = new Set(['ghost-image', 'redundant-data', 'uv-personal-data', 'signed-2d-barcode', 'variable-microtext', 'variable-security-background', 'text-built-portrait', 'ipi'])
+
 export type Availability =
   | { state: 'yes'; note?: string }
   /** Possible with an add-on module for this printer. */
@@ -127,7 +161,7 @@ export function featureAvailability(f: SecurityFeature, route: Route, design?: P
   if (!f.routes.includes(cls)) {
     // Bureaus run the same machines sold as desktop printers, but none publishes a feature list
     // we could cite. So a feature those machines can make is "ask", never a silent yes or no.
-    if (cls === 'bureau' && route.kind === 'generic' && (f.routes.includes('desktop-dtc') || f.routes.includes('desktop-retransfer'))) {
+    if (cls === 'bureau' && route.kind === 'generic' && !madeInCard(f) && (f.routes.includes('desktop-dtc') || f.routes.includes('desktop-retransfer'))) {
       return { state: 'ask', note: 'Print bureaus use the same kind of machines as desktop card printers, so some can do this. It depends on their equipment: ask before you order.' }
     }
     const where = f.routes.map((c) => ROUTE_CLASS_LABEL[c].toLowerCase())
@@ -154,6 +188,44 @@ export function featureAvailability(f: SecurityFeature, route: Route, design?: P
     return { state: 'ask', note: `${m.name} does not say publicly whether they offer this. Ask them.` }
   }
   return { state: 'yes' }
+}
+
+const RANK = { yes: 0, option: 1, ask: 2, no: 3 } as const
+
+/** Features the card maker builds into or stamps onto the card, as opposed to ones a printer adds. */
+export const madeInCard = (f: SecurityFeature) => f.origin === 'brief' && (f.category === 'ovd' || f.category === 'substrate') && !APPLIED_AFTER_PRINT.has(f.id)
+
+/**
+ * Whether a feature can be made when the card is produced in two stages: by the supplier of
+ * the shell, or by the printer used on site. `stage` says which of the two would make it.
+ */
+export function featureAvailabilityTwo(f: SecurityFeature, shell: Route, site: Route, design?: Pick<Design, 'card' | 'features'>): Availability & { stage: 'factory' | 'onsite' } {
+  const a = featureAvailability(f, shell, design)
+  const b = featureAvailability(f, site, design)
+  const siteLabel = routeSpec(site).label
+  if (PERSONAL_FEATURES.has(f.id)) {
+    if (b.state === 'yes') return { state: 'yes', note: 'Added on site with each person’s details.', stage: 'onsite' }
+    return { ...b, note: `Made on site with each person’s details, and ${siteLabel.toLowerCase().startsWith('any') ? 'not every printer of that kind can do it' : `${siteLabel} may not be able to`}. ${b.note}`, stage: 'onsite' }
+  }
+  if (APPLIED_AFTER_PRINT.has(f.id) && b.state !== 'no') {
+    return { ...b, note: `Applied on site, over the finished print.${b.note ? ' ' + b.note : ''}`, stage: 'onsite' } as Availability & { stage: 'onsite' }
+  }
+  // A foil or other feature built into the card by its maker cannot be added by a card printer,
+  // even though cards carrying it can be bought for one.
+  if (a.state === 'yes' || madeInCard(f)) return { ...a, stage: 'factory' }
+  // Only when the supplier cannot make it at all does it move to the on-site printer. A supplier
+  // that has not said either way is still the one to ask.
+  if (a.state === 'no' && RANK[b.state] < RANK[a.state]) {
+    return { ...b, note: `Not from this supplier, but it can be added on site.${b.state !== 'yes' && b.note ? ' ' + b.note : ''}`, stage: 'onsite' } as Availability & { stage: 'onsite' }
+  }
+  if (b.state === 'yes' && !a.note.includes('on site')) return { ...a, note: `${a.note} If they cannot, it can be added on site.`, stage: 'factory' }
+  return { ...a, stage: 'factory' }
+}
+
+/** A feature's availability for the design as it will actually be produced. */
+export function featureAvailabilityIn(design: Pick<Design, 'route' | 'personalise' | 'onsite' | 'card' | 'features'>, f: SecurityFeature, card = design.card): Availability {
+  const ctx = { card, features: design.features.filter((id) => id !== f.id) }
+  return twoStage(design) ? featureAvailabilityTwo(f, design.route, onsiteRoute(design), ctx) : featureAvailability(f, design.route, ctx)
 }
 
 /** Flags every printer of a class has by definition. */
@@ -215,19 +287,29 @@ function fit(route: Route, design: Design): RouteFit {
   const spec = routeSpec(route)
   const blockers: string[] = []
   const cautions: string[] = []
+  // In two-stage production a supplier is judged together with the on-site printer, and a
+  // printer together with the supplier, since between them they make the card.
+  const two = twoStage(design)
+  const shell = two && spec.desktop ? design.route : route
+  const site = two ? (spec.desktop ? route : onsiteRoute(design)) : null
+  const siteSpec = site ? routeSpec(site) : null
   for (const id of design.features) {
     const f = featureById(id)
     if (!f) continue
-    const a = featureAvailability(f, route, { card: design.card, features: design.features.filter((x) => x !== id) })
+    const ctx = { card: design.card, features: design.features.filter((x) => x !== id) }
+    const a = site ? featureAvailabilityTwo(f, shell, site, ctx) : featureAvailability(f, route, ctx)
     if (a.state === 'no') blockers.push(`${f.name}: ${a.note}`)
     else if (a.state !== 'yes') cautions.push(`${f.name}: ${a.note}`)
   }
   for (const id of design.techs) {
     const t = techById(id)
     if (!t) continue
-    const a = techAvailability(t, route)
+    const a = techAvailability(t, shell)
     if (a.state === 'no') blockers.push(`${t.name}: ${a.note}`)
     else if (a.note) cautions.push(`${t.name}: ${a.note}`)
+    // The on-site printer still has to print over the chip and antenna.
+    const b = site ? techAvailability(t, site) : null
+    if (b?.note && b.note !== a.note) cautions.push(`${t.name}, printing on site: ${b.note}`)
   }
   const mats = spec.printer?.materials ?? spec.manufacturer?.materials ?? []
   if (mats.length && !mats.includes(design.card.material)) {
@@ -237,9 +319,15 @@ function fit(route: Route, design: Design): RouteFit {
   if (spec.manufacturer?.moq && design.quantity < spec.manufacturer.moq) {
     blockers.push(`Minimum order is ${spec.manufacturer.moq.toLocaleString()} cards; you want ${design.quantity.toLocaleString()}.`)
   }
-  if (spec.printer && design.card.sides === 2 && !spec.printer.flags.includes('dual-sided')) {
-    if (spec.printer.optionalFlags.includes('dual-sided')) cautions.push('Two-sided printing needs the dual-sided option (or flip each card by hand).')
+  const sitePrinter = two ? siteSpec?.printer : spec.printer
+  // In two-stage production the printer only handles the sides that carry personal details.
+  const sidesPrinted = two ? (['front', 'back'] as const).filter((s) => (s === 'front' || design.card.sides === 2) && design.sides[s].some((el) => !el.hidden && el.type !== 'hologram' && addedOnSite(el, design))).length : design.card.sides
+  if (sitePrinter && sidesPrinted === 2 && !sitePrinter.flags.includes('dual-sided')) {
+    if (sitePrinter.optionalFlags.includes('dual-sided')) cautions.push('Two-sided printing needs the dual-sided option (or flip each card by hand).')
     else cautions.push('This printer is single-sided; each card has to be turned over and fed again for the back.')
+  }
+  if (two && siteSpec?.printer?.materials.length && !siteSpec.printer.materials.includes(design.card.material)) {
+    cautions.push(`Card body: ${MATERIAL_LABEL[design.card.material]} is not in the published list for ${siteSpec.label}, which has to print on it. Check before ordering cards.`)
   }
   return { route, key: spec.key, label: spec.label, cls: spec.cls!, blockers, cautions }
 }

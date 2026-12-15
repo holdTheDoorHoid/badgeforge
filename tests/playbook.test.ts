@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest'
 import { checkpoints } from '../src/lib/export/checks'
 import { playbookPdf, withoutSecrets } from '../src/lib/export/playbook'
 import { microtext } from '../src/lib/gen/microtext'
+import { features as securityFeatures } from '../src/lib/data'
 import { DEFAULT_BRAND } from '../src/lib/model/brand'
 import { defaultHoloArt, featureElements, fromTemplate, hologramEl, markEl } from '../src/lib/model/templates'
 import type { Design } from '../src/lib/model/types'
@@ -133,4 +134,50 @@ describe('checking playbook', () => {
     // Vector artwork keeps the files small enough to email.
     expect(guard.length).toBeLessThan(6_000_000)
   }, 120_000)
+
+  /** The lowest and highest baseline of any text on each page, in points from the bottom. */
+  async function textExtent(bytes: Uint8Array): Promise<{ low: number; high: number; height: number }[]> {
+    const doc = await PDFDocument.load(bytes)
+    return doc.getPages().map((page) => {
+      const c = page.node.Contents()
+      const streams = c instanceof PDFArray ? c.asArray().map((r) => doc.context.lookup(r)) : [c]
+      let low = Infinity
+      let high = -Infinity
+      for (const st of streams) {
+        if (!(st instanceof PDFRawStream)) continue
+        const ops = new TextDecoder('latin1').decode(decodePDFRawStream(st).decode())
+        for (const m of ops.matchAll(/1 0 0 1 (-?[\d.]+) (-?[\d.]+) Tm/g)) {
+          low = Math.min(low, +m[2])
+          high = Math.max(high, +m[2])
+        }
+      }
+      return { low, high, height: page.getHeight() }
+    })
+  }
+
+  it('keeps the cheat sheet on the page however many checks there are', async () => {
+    for (const load of ['normal', 'heavy', 'extreme'] as const) {
+      const d = richDesign()
+      // A pale brand colour and a logo, to exercise the brand handling as well.
+      d.brand = { ...d.brand!, primary: '#f2c94c', accent: '#1d6fa5', logo: 'logo1' }
+      d.assets.logo1 = { id: 'logo1', name: 'logo.png', mime: 'image/png', dataUrl: 'data:image/png;base64,AAAA', w: 300, h: 120 }
+      if (load !== 'normal') {
+        for (const f of securityFeatures) if (!d.features.includes(f.id) && (load === 'extreme' || f.level === 1)) d.features.push(f.id)
+        for (let i = 0; i < 3; i++) d.sides.front.push(hologramEl('Hologram', 6 + i * 14, 50, 10, 10))
+      }
+      for (const paper of ['a4', 'letter'] as const) {
+        const bytes = await playbookPdf({ design: d, fonts, image, edition: 'supervisor', date: '2026-12-15', paper })
+        writeFileSync(join(OUT, `playbook-${load}-${paper}.pdf`), bytes)
+        const pages = await textExtent(bytes)
+        // Nothing may be written below the footer line or above the header line.
+        for (const [i, pg] of pages.entries()) {
+          expect(pg.low, `${load} ${paper} page ${i + 1}`).toBeGreaterThanOrEqual(26)
+          expect(pg.high, `${load} ${paper} page ${i + 1}`).toBeLessThanOrEqual(pg.height - 20)
+        }
+        const t = await text(bytes)
+        if (load !== 'extreme') expect(t).not.toContain('Cheat sheet, continued')
+      }
+    }
+  }, 60_000)
 })
+

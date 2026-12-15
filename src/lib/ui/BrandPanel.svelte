@@ -1,6 +1,7 @@
 <script lang="ts">
   // The brand kit: organisation name, logo, three colours and a typeface. Everything built from
   // a template follows these, so changing one restyles the card.
+  import { sizedSvg } from '../model/assets'
   import { DEFAULT_BRAND, dominantColours } from '../model/brand'
   import { newId } from '../model/templates'
   import type { Asset, BrandKit } from '../model/types'
@@ -36,12 +37,15 @@
       note = 'Use a PNG, JPEG, WebP or SVG image.'
       return
     }
-    const dataUrl = await new Promise<string>((res, rej) => {
+    const read = await new Promise<string>((res, rej) => {
       const r = new FileReader()
       r.onload = () => res(r.result as string)
       r.onerror = () => rej(r.error)
       r.readAsDataURL(file)
     })
+    // An SVG with no stated size would not draw on the card; give it the size of its drawing area.
+    const svg = file.type === 'image/svg+xml' ? sizedSvg(read) : null
+    const dataUrl = svg?.dataUrl ?? read
     const img = new Image()
     const ok = await new Promise<boolean>((res) => {
       img.onload = () => res(true)
@@ -67,6 +71,7 @@
     }
     if (file.type !== 'image/svg+xml' && asset.w < 600) note = `“${file.name}” is ${asset.w} pixels wide, which may print soft. An SVG, or a PNG at least 600 pixels wide, prints sharply.`
     else if (file.type !== 'image/svg+xml') note = 'If you have the logo as an SVG, use that: manufacturers prefer logos as vector artwork.'
+    else if (svg?.liveText) note = 'The logo contains live text, which is drawn with whatever typeface this computer has. Ask your designer for a copy with the text converted to outlines so the wording prints exactly as designed.'
   }
 
   function useSuggested() {

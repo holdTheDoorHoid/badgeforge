@@ -3,7 +3,8 @@
   import { csvTemplate } from '../export/template'
   import { download, preparePhoto } from '../export/raster'
   import type { PersonRecord, VariableField } from '../model/types'
-  import { fieldsUsed, lookupPhoto } from '../render/elements'
+  import { fieldsUsed } from '../render/elements'
+  import { personProblems } from '../engine/people'
   import { app } from '../state.svelte'
   import CardPreview from '../ui/CardPreview.svelte'
   import Explain from '../ui/Explain.svelte'
@@ -22,17 +23,22 @@
   const person = $derived(app.people[Math.min(current, app.people.length - 1)])
   const portrait = $derived(app.design.sides.front.find((e) => e.type === 'photo' && !e.ghost))
 
-  function problems(p: PersonRecord): string[] {
-    const out: string[] = []
-    for (const f of fields) {
-      if (f.required && usedKeys.has(f.key) && !p[f.key]?.trim()) out.push(`${f.label} is empty`)
+  const problems = (p: PersonRecord): string[] => personProblems(app.design, p, app.photos, app.fontsReady ? app.fonts : null)
+  /** A list waiting for the answer to "replace or add?". */
+  let pending = $state<{ people: PersonRecord[]; note: string } | null>(null)
+
+  function takeList(mode: 'replace' | 'add') {
+    if (!pending) return
+    const n = pending.people.length
+    if (mode === 'replace') {
+      app.people = pending.people
+      current = 0
+    } else {
+      current = app.people.length
+      app.people.push(...pending.people)
     }
-    if (photoField && usedKeys.has(photoField.key) && p[photoField.key]?.trim()) {
-      const ph = lookupPhoto(app.photos, p[photoField.key])
-      if (!ph) out.push(`photo “${p[photoField.key]}” not loaded`)
-      else if (portrait && ph.w / (portrait.w / 25.4) < 300) out.push(`photo is only ${Math.round(ph.w / (portrait.w / 25.4))} dpi at print size`)
-    }
-    return out
+    message = `${mode === 'replace' ? 'Loaded' : 'Added'} ${n} ${n === 1 ? 'person' : 'people'}.` + pending.note
+    pending = null
   }
   const withProblems = $derived(app.people.filter((p) => problems(p).length).length)
 
@@ -51,16 +57,19 @@
     }
     const unmatched = headers.filter((hd) => !map.has(hd))
     const missing = fields.filter((f) => f.required && usedKeys.has(f.key) && ![...map.values()].includes(f.key))
-    app.people = res.data.map((row) => {
+    const loaded = res.data.map((row) => {
       const p: PersonRecord = {}
+      for (const f of fields) p[f.key] = ''
       for (const [hd, key] of map) p[key] = (row[hd] ?? '').trim()
       return p
     })
-    current = 0
-    message =
-      `Loaded ${app.people.length} ${app.people.length === 1 ? 'person' : 'people'}.` +
-      (unmatched.length ? ` Ignored columns that match no field: ${unmatched.join(', ')}.` : '') +
-      (missing.length ? ` Missing columns: ${missing.map((f) => f.key).join(', ')}.` : '')
+    pending = {
+      people: loaded,
+      note: (unmatched.length ? ` Ignored columns that match no field: ${unmatched.join(', ')}.` : '') + (missing.length ? ` Missing columns: ${missing.map((f) => f.key).join(', ')}.` : ''),
+    }
+    // Nothing here yet: just load. Otherwise ask, so typed-in people are never lost silently.
+    if (!app.people.length) takeList('replace')
+    else message = null
   }
 
   async function loadPhotos(e: Event) {
@@ -186,6 +195,21 @@
         <button class="btn quiet" onclick={clearPeople}>Clear people and photos</button>
       {/if}
       <input bind:this={csvInput} type="file" accept=".csv,text/csv" hidden onchange={loadCsv} />
+    </div>
+    {#if pending}
+      <div class="warnbox stack" role="alertdialog" aria-label="Replace or add people">
+        <p>
+          The list has {pending.people.length} {pending.people.length === 1 ? 'person' : 'people'}, and there {app.people.length === 1 ? 'is 1 person' : `are ${app.people.length} people`} here already.
+          Photos already loaded stay either way.
+        </p>
+        <div class="row">
+          <button class="btn primary" onclick={() => takeList('replace')}>Replace {app.people.length === 1 ? 'the 1 person' : `the ${app.people.length} people`} here</button>
+          <button class="btn" onclick={() => takeList('add')}>Add to them</button>
+          <button class="btn quiet" onclick={() => (pending = null)}>Cancel</button>
+        </div>
+      </div>
+    {/if}
+    <div class="row hiddenrow">
       <input bind:this={photoInput} type="file" accept="image/*" multiple hidden onchange={loadPhotos} />
     </div>
     <p class="small muted">
@@ -246,6 +270,7 @@
         {:else}
           <span class="chip good">All {app.people.length} ready to print</span>
         {/if}
+        <span class="muted">People and photos stay in this page only: they are gone when you close or reload it, so keep your list file to add new starters later.</span>
       </p>
     {/if}
   </section>

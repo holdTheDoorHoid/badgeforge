@@ -53,7 +53,7 @@ export const pricing = pricingJson as unknown as PricingData
 /** Advice on checking passes and on visitor and contractor passes, each item with its sources. */
 export interface Guidance {
   id: string
-  group: 'routine' | 'face' | 'tools' | 'tamper' | 'failed' | 'secrets' | 'visitor' | 'contractor' | 'hologram'
+  group: 'routine' | 'face' | 'tools' | 'tamper' | 'failed' | 'secrets' | 'visitor' | 'contractor' | 'hologram' | 'shell'
   title: string
   text: string
   sources: Source[]
@@ -69,6 +69,8 @@ export interface FeaturePreset {
   features: string[]
   /** Card body the set needs. Applying the set switches the design to it. */
   material?: Material
+  /** Kinds of production route the set is meant for. */
+  routes: RouteClass[]
 }
 export const presets = presetsJson as unknown as FeaturePreset[]
 

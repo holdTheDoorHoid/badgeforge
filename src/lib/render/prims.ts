@@ -20,6 +20,7 @@ export type ExportLayer =
   | 'Holo-Image-B'
   | 'Holo-Microtext'
   | 'Technical'
+  | 'Reserved'
   | 'Placeholder'
 
 export interface LayerInfo {
@@ -49,6 +50,7 @@ export const LAYERS: LayerInfo[] = [
   { id: 'Holo-Image-B', label: 'Hologram artwork: second image', instruction: 'Image that replaces the main image when the card is tilted (second channel). Artwork for the hologram maker; see the hologram brief.', spot: 'Holo-Image-B', preview: '#2fb36a', alt: [0.75, 0, 0.8, 0], printing: true },
   { id: 'Holo-Microtext', label: 'Hologram artwork: microtext', instruction: 'Very small lettering inside the custom hologram. Artwork for the hologram maker; see the hologram brief.', spot: 'Holo-Microtext', preview: '#6b4fd6', alt: [0.6, 0.7, 0, 0], printing: true },
   { id: 'Technical', label: 'Technical (do not print)', instruction: 'Cut line, bleed, safe area and keep-out zones. For reference only. Do not print.', spot: 'Technical', preview: '#e6007e', alt: [0, 1, 0, 0], printing: false },
+  { id: 'Reserved', label: 'Printed on site (do not print)', instruction: 'Outlines of the areas that are printed later, on site. Keep them clear as the specification describes. For reference only. Do not print.', spot: 'Reserved', preview: '#00a3e0', alt: [1, 0.2, 0, 0], printing: false },
   { id: 'Placeholder', label: 'Variable data sample', instruction: 'Sample personal data showing where each person\'s name and photo go. Replace per card.', spot: null, preview: '#000000', alt: [0, 0, 0, 1], printing: true },
 ]
 
@@ -76,6 +78,8 @@ export interface PathPrim {
   evenOdd?: boolean
   opacity?: number
   dash?: number[]
+  /** Draw only inside this outline (same coordinates as `segs`). */
+  clip?: Seg[]
 }
 
 export interface ImagePrim {

@@ -28,8 +28,9 @@
     return out
   })
 
-  const KINDS: { kind: BadgeKind; blurb: string }[] = [
+  const KINDS: { kind: BadgeKind; creative?: boolean; title?: string; blurb: string }[] = [
     { kind: 'staff', blurb: 'For employees. The portrait and first name dominate; category and expiry are on the front.' },
+    { kind: 'staff', creative: true, title: 'Staff, with more character', blurb: 'The same rules in a less ordinary shape: curves, slopes, colour blends and fine line work. Every shape prints on any card printer; the fine line work only counts as a security feature when a factory prints it.' },
     { kind: 'contractor', blurb: 'For people who work on site but are employed elsewhere. A different colour, a named sponsor and a real end date.' },
     { kind: 'visitor', blurb: 'For people who are let in for a visit. Made to look unlike a staff badge from a distance, and valid for a stated day or days.' },
     { kind: 'temporary', blurb: 'For staff without their badge today.' },
@@ -64,14 +65,14 @@
 </script>
 
 <div class="gallery stack">
-  {#each KINDS as k (k.kind)}
+  {#each KINDS as k (k.kind + (k.creative ? '+' : ''))}
     <section class="stack kind">
       <div>
-        <h3>{KIND_LABEL[k.kind]}</h3>
+        <h3>{k.title ?? KIND_LABEL[k.kind]}</h3>
         <p class="small muted">{k.blurb}</p>
       </div>
       <ul class="grid">
-        {#each samples.filter((s) => s.t.kind === k.kind) as s (s.t.id + s.orientation)}
+        {#each samples.filter((s) => s.t.kind === k.kind && (s.t.style === 'creative') === !!k.creative) as s (s.t.id + s.orientation)}
           {@const here = pending?.id === s.t.id && pending.orientation === s.orientation}
           <li class:current={isCurrent(s.t, s.orientation)} class:wide={s.orientation === 'landscape'}>
             <button class="pick" onclick={() => pick(s.t, s.orientation)} aria-pressed={isCurrent(s.t, s.orientation)}>

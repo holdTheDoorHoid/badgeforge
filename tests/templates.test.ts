@@ -1,4 +1,6 @@
 // Every starting template must be a sound design in its own right, in any brand.
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { lint } from '../src/lib/engine/lint'
 import { rate } from '../src/lib/engine/security'
@@ -8,6 +10,8 @@ import { fromTemplate, reorient, TEMPLATES } from '../src/lib/model/templates'
 import type { BrandKit } from '../src/lib/model/types'
 import { contrast } from '../src/lib/render/colour'
 import { fieldsUsed, sidePrims } from '../src/lib/render/elements'
+import { cardSize } from '../src/lib/model/card'
+import { buildPdf } from '../src/lib/render/pdf'
 import { loadFonts } from './helpers'
 
 const BRANDS: BrandKit[] = [
@@ -92,4 +96,22 @@ describe('brand kit', () => {
     expect(found.length).toBe(2)
     expect(found[0]).toMatch(/^#c[0-9a-f]1[0-9a-f]2[0-9a-f]$/)
   })
+
+  it('draws every template as a proof sheet', async () => {
+    const out = process.env.BF_TEST_OUT ?? join(process.cwd(), 'node_modules', '.bf-test')
+    mkdirSync(out, { recursive: true })
+    const fonts = loadFonts()
+    const pages = []
+    for (const brand of BRANDS) {
+      for (const t of TEMPLATES) {
+        const d = fromTemplate(t.id, brand)
+        const { w, h } = cardSize(d.card)
+        pages.push({ w, h, bleedMm: 3, prims: sidePrims('front', { fonts, design: d, final: true }) })
+      }
+    }
+    const bytes = await buildPdf({ title: 'Template proofs', pages, colour: 'rgb', marks: false, layered: false, image: async () => ({ bytes: new Uint8Array(), kind: 'png' as const }) })
+    writeFileSync(join(out, 'templates.pdf'), bytes)
+    expect(bytes.length).toBeGreaterThan(20000)
+  })
 })
+

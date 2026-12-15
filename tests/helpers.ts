@@ -8,9 +8,11 @@ let cached: FontSet | null = null
 export function loadFonts(): FontSet {
   if (cached) return cached
   const set = new FontSet()
-  for (const [key, file] of Object.entries(FONT_FILES)) {
-    const buf = readFileSync(resolve('node_modules', file))
-    set.add(key as FontKey, buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer)
+  for (const [key, files] of Object.entries(FONT_FILES)) {
+    for (const file of files) {
+      const buf = readFileSync(resolve('node_modules', file))
+      set.add(key as FontKey, buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength) as ArrayBuffer)
+    }
   }
   cached = set
   return set

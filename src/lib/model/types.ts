@@ -306,6 +306,11 @@ interface ElBase {
   hidden?: boolean
   /** Id of the security feature this element was added for; removed with the feature. */
   feature?: string
+  /**
+   * Fixed artwork that is added on site instead of at the factory. Only has an effect when the
+   * cards are made in two stages; anything that changes per person is added on site regardless.
+   */
+  onsite?: boolean
   /** Brand colour this element follows. Changing the brand kit recolours it. */
   tint?: Tint
   /** Brand colour for the element's second colour (blend end, alternate guilloche curve). */
@@ -328,6 +333,8 @@ export type Tint =
   | 'secondary-soft'
   | 'primary-pale'
   | 'secondary-pale'
+  /** The brand colour for lettering on white: the first of main, second and near-black that is dark enough to read. */
+  | 'primary-ink'
 
 /** What the organisation looks like: the answers a brand guide would give. */
 export interface BrandKit {
@@ -548,6 +555,16 @@ export interface Design {
   template?: string
   brand?: BrandKit
   route: Route
+  /**
+   * Who puts each person's details on the card when a supplier makes it. `onsite`: the supplier
+   * delivers cards with the fixed artwork only, and names and photos are added later on the
+   * organisation's own printer (`onsite`). Left out means the supplier does it.
+   */
+  /** The owner has said this is a photo badge checked by eye, with no chip, and accepts what that means. */
+  visualOnly?: boolean
+  personalise?: 'supplier' | 'onsite'
+  /** The desktop printer used on site, for two-stage production. */
+  onsite?: Route
   /** Number of cards to order or print; drives pricing. */
   quantity: number
   /** Whether a desktop printer is already owned (hardware then excluded from the estimate). */

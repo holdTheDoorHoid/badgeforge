@@ -1,5 +1,17 @@
 [
  {
+  "id": "small-order",
+  "label": "Small order from a print bureau",
+  "description": "What any print bureau can add without special equipment: a second, faded copy of the photo and the holder’s details repeated on the back. This makes a quick photo swap harder to hide. It does not stop a copy made on another card printer.",
+  "features": [
+   "ghost-image",
+   "redundant-data"
+  ],
+  "routes": [
+   "bureau"
+  ]
+ },
+ {
   "id": "in-house",
   "label": "Printed in-house",
   "description": "The most a desktop card printer can add: a second faded photo, an ultraviolet mark, a holographic protective film, repeated details and a deliberate error known only to you. Raises the effort for casual copies; a determined forger with the same printer can still match it.",
@@ -9,6 +21,12 @@
    "uv-ink",
    "stock-holographic-overlaminate",
    "deliberate-error"
+  ],
+  "routes": [
+   "desktop-dtc",
+   "desktop-retransfer",
+   "desktop-inkjet",
+   "desktop-laser"
   ]
  },
  {
@@ -23,6 +41,10 @@
    "embedded-holographic-foil",
    "ghost-image",
    "redundant-data"
+  ],
+  "routes": [
+   "commercial",
+   "high-security"
   ]
  },
  {
@@ -40,6 +62,9 @@
    "guilloche",
    "microtext",
    "uv-multicolour"
+  ],
+  "routes": [
+   "high-security"
   ]
  }
 ]

@@ -12,6 +12,7 @@
   let {
     side,
     view = 'normal',
+    part = 'all',
     record,
     pad = 2,
     showInvisible = false,
@@ -21,6 +22,8 @@
   }: {
     side: SideId
     view?: 'normal' | 'uv' | 'technical'
+    /** For cards made in two stages: only the factory print, or only what is added on site. */
+    part?: 'all' | 'shell' | 'onsite'
     record?: PersonRecord
     /** Space around the card, in mm. The editor uses more, to show the bleed. */
     pad?: number
@@ -43,6 +46,7 @@
       record,
       photo: (name) => lookupPhoto(app.photos, name),
       final: !!record,
+      part: part === 'all' ? undefined : part,
     })
   })
 

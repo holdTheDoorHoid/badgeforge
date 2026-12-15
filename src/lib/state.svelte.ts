@@ -4,9 +4,10 @@
 import { feature as featureById } from './data'
 import { lint } from './engine/lint'
 import { estimate } from './engine/pricing'
-import { allFits, currentFit, routeSpec } from './engine/routes'
+import { allFits, currentFit, DEFAULT_ONSITE, featureAvailabilityIn, onsiteRoute, routeSpec, twoStage } from './engine/routes'
 import { rate } from './engine/security'
 import { applyBrand, DEFAULT_BRAND, tintElement } from './model/brand'
+import { repairAssets } from './model/assets'
 import { defaultDesign, defaultHoloArt, featureElements, fromTemplate, newId, reorient, template as templateById } from './model/templates'
 import type { Asset, BadgeKind, BrandKit, CardSpec, Design, Element, PersonRecord, Route, SideId } from './model/types'
 import type { PhotoSource } from './render/elements'
@@ -97,6 +98,8 @@ class App {
   theme = $state<Theme>('auto')
   /** Viewing angle for hologram previews, 0 to 1. */
   tilt = $state(0.25)
+  /** Which production stage the editor shows, for cards made in two stages. */
+  part = $state<'all' | 'shell' | 'onsite'>('all')
   step = $state<StepId>('start')
   visited = $state<StepId[]>(['start'])
   /** Explanations shown inline for newcomers; experts can switch them off. */
@@ -113,6 +116,28 @@ class App {
   photos = $state<Record<string, PhotoSource>>({})
 
   saveError = $state<string | null>(null)
+  /** Who puts names and photos on cards a supplier makes. */
+  setPersonalise(who: 'supplier' | 'onsite') {
+    this.design.personalise = who
+    if (who === 'onsite' && !this.design.onsite) this.design.onsite = { ...DEFAULT_ONSITE }
+    if (who !== 'onsite') this.part = 'all'
+    this.commit()
+  }
+
+  /** The desktop printer that adds names and photos on site. */
+  setOnsite(route: Route) {
+    this.design.onsite = route
+    this.commit()
+  }
+
+  /** People and photos of the designs not on screen, so switching designs does not lose them. In memory only. */
+  private shelved = new Map<string, { people: PersonRecord[]; photos: Record<string, PhotoSource> }>()
+  /** The last printer and the last supplier chosen, so changing your mind and back does not forget them. */
+  private lastRoute: { desktop?: Route; supplier?: Route } = {}
+  routeFor(kind: 'desktop' | 'supplier'): Route | undefined {
+    return this.lastRoute[kind]
+  }
+
   private undoStack: string[] = []
   private redoStack: string[] = []
   canUndo = $state(false)
@@ -120,6 +145,9 @@ class App {
   private lastSnapshot = ''
 
   spec = $derived(routeSpec(this.design.route))
+  /** True when a supplier makes the cards and names are added on site. */
+  twoStage = $derived(twoStage(this.design))
+  siteSpec = $derived(routeSpec(onsiteRoute(this.design)))
   rating = $derived(rate(this.design))
   price = $derived(estimate(this.design))
   fits = $derived(allFits(this.design))
@@ -133,6 +161,7 @@ class App {
     this.visited = prefs.visited
     this.theme = prefs.theme
     this.applyTheme()
+    repairAssets(this.design)
     this.lastSnapshot = JSON.stringify(this.design)
     this.persist(this.lastSnapshot)
   }
@@ -150,13 +179,22 @@ class App {
   }
 
   async loadFonts() {
-    const entries = Object.entries(FONT_URLS) as [FontKey, string][]
-    await Promise.all(
-      entries.map(async ([key, url]) => {
-        const res = await fetch(url)
-        if (res.ok) this.fonts.add(key, await res.arrayBuffer())
+    const entries = Object.entries(FONT_URLS) as [FontKey, string[]][]
+    // Files of one face must be added in order (Latin first), so fetch them all, then add.
+    const loaded = await Promise.all(
+      entries.map(async ([key, urls]) => {
+        const bufs = await Promise.all(urls.map(async (url) => {
+          try {
+            const res = await fetch(url)
+            return res.ok ? await res.arrayBuffer() : null
+          } catch {
+            return null
+          }
+        }))
+        return [key, bufs] as const
       }),
     )
+    for (const [key, bufs] of loaded) for (const b of bufs) if (b) this.fonts.add(key, b)
     this.fontsReady = this.fonts.size > 0
   }
 
@@ -251,13 +289,18 @@ class App {
 
   /** Make `d` the design being edited, as a new entry in the library. */
   private open(d: Design, id: string, startAt: StepId | null = 'start') {
+    // Keep the list of people and their photos with the design they were loaded for.
+    if (this.designId !== id && (this.people.length || Object.keys(this.photos).length)) this.shelved.set(this.designId, { people: this.people, photos: this.photos })
+    repairAssets(d)
     this.design = d
     this.designId = id
     this.selected = null
     this.side = 'front'
     this.view = 'normal'
-    this.people = []
-    this.photos = {}
+    const kept = this.shelved.get(id)
+    this.shelved.delete(id)
+    this.people = kept?.people ?? []
+    this.photos = kept?.photos ?? {}
     this.undoStack = []
     this.redoStack = []
     this.canUndo = false
@@ -300,6 +343,10 @@ class App {
     // Carry the practical choices across: a visitor pass is usually printed on the same printer.
     d.route = $state.snapshot(this.design.route) as Route
     d.ownsPrinter = this.design.ownsPrinter
+    d.quantity = this.design.quantity
+    // A visitor or temporary pass is printed where it is handed out, whoever makes the staff card.
+    if ((d.kind === 'visitor' || d.kind === 'temporary') && !routeSpec(d.route).desktop && d.route.kind !== 'undecided') d.route = this.lastRoute.desktop ?? (this.design.onsite ? ($state.snapshot(this.design.onsite) as Route) : { kind: 'generic', cls: 'desktop-dtc' })
+    d.features = d.features.filter((fid) => this.canMake(d, fid))
     this.add(d)
   }
 
@@ -333,6 +380,7 @@ class App {
       /* nothing to remove */
     }
     this.library = this.library.filter((e) => e.id !== id)
+    this.shelved.delete(id)
     if (id !== this.designId) {
       this.persist(this.lastSnapshot)
       return
@@ -375,7 +423,8 @@ class App {
     this.design.fields = structuredClone(t.fields)
     this.design.sides = { front: t.front(card, b), back: t.back(card, b) }
     if (!sameKind || /^(Staff badge|Contractor badge|Visitor pass|Temporary pass)/.test(this.design.name)) this.design.name = this.freeName(t.name)
-    this.design.features = []
+    // What the layout supplies itself comes first, so it is not added a second time.
+    this.design.features = (templateById(this.design.template)?.features ?? []).filter((fid) => this.canMake(this.design, fid))
     for (const id of kept) this.addFeature(id, false)
     this.selected = null
     this.people = []
@@ -383,6 +432,16 @@ class App {
   }
 
   // --- Brand kit -------------------------------------------------------------------------------
+
+  /**
+   * Whether the design's production route can make a feature at all. A layout's fine lines and
+   * tiny lettering stay in the artwork either way, but only count as security features on a
+   * route that can print them as such.
+   */
+  private canMake(d: Design, fid: string): boolean {
+    const f = featureById(fid)
+    return !!f && (d.route.kind === 'undecided' || featureAvailabilityIn(d, f).state !== 'no')
+  }
 
   /** Designs from before brand kits get one made from their colours, and their blocks linked to it. */
   ensureBrand(): BrandKit {
@@ -438,6 +497,7 @@ class App {
   setRoute(route: Route) {
     this.design.route = route
     const spec = routeSpec(route)
+    if (route.kind !== 'undecided') this.lastRoute[spec.desktop ? 'desktop' : 'supplier'] = $state.snapshot(route) as Route
     // A single-sided printer still prints two sides by hand; leave `sides` to the user.
     if (spec.desktop && !this.design.ownsPrinter && route.kind === 'printer') this.design.ownsPrinter = false
     this.commit()
@@ -449,7 +509,8 @@ class App {
     this.ensureBrand()
     this.design = reorient($state.snapshot(this.design) as Design, o)
     // Re-place the drawn features on the new layout.
-    this.design.features = []
+    // What the layout supplies itself comes first, so it is not added a second time.
+    this.design.features = (templateById(this.design.template)?.features ?? []).filter((fid) => this.canMake(this.design, fid))
     for (const id of kept) this.addFeature(id, false)
     this.selected = null
     this.commit()
@@ -458,7 +519,19 @@ class App {
   toggleTech(id: string) {
     const i = this.design.techs.indexOf(id)
     if (i >= 0) this.design.techs.splice(i, 1)
-    else this.design.techs.push(id)
+    else {
+      this.design.techs.push(id)
+      delete this.design.visualOnly
+    }
+    this.commit()
+  }
+
+  /** A photo badge checked by eye: no chip, and the owner knows what that means. */
+  setVisualOnly(on: boolean) {
+    if (on) {
+      this.design.visualOnly = true
+      this.design.techs = []
+    } else delete this.design.visualOnly
     this.commit()
   }
 
@@ -494,6 +567,15 @@ class App {
             el.y -= 2
             el.w = 16
             el.h = 16
+          }
+        }
+        if (el.type === 'hologram' && el.shape !== 'full-face') {
+          // A second patch must not land on top of the first.
+          const taken = this.design.sides[side].filter((e) => e.type === 'hologram' && e.shape !== 'full-face')
+          const hits = () => taken.some((e) => Math.abs(e.x - el.x) < Math.min(e.w, el.w) * 0.8 && Math.abs(e.y - el.y) < Math.min(e.h, el.h) * 0.8)
+          for (let n = 0; n < 6 && hits(); n++) {
+            if (el.x - el.w - 2 >= 3) el.x -= el.w + 2
+            else el.y = Math.max(3, el.y - el.h - 2)
           }
         }
         if (f.generator === 'uv' && el.layer === 'uv' && id !== 'uv-multicolour') {

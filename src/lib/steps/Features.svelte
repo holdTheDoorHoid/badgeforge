@@ -1,7 +1,7 @@
 <script lang="ts">
   import { features, presets, type FeaturePreset } from '../data'
   import { formatMoney } from '../engine/pricing'
-  import { featureAvailability, MATERIAL_LABEL, type Availability } from '../engine/routes'
+  import { featureAvailabilityIn, MATERIAL_LABEL, type Availability } from '../engine/routes'
   import type { FeatureCategory, Material, SecurityFeature } from '../model/types'
   import { app } from '../state.svelte'
   import Explain from '../ui/Explain.svelte'
@@ -42,7 +42,15 @@
     high: { label: 'Hard to imitate', chip: 'good' },
   }
 
-  const avail = (f: SecurityFeature): Availability => featureAvailability(f, app.design.route, { card: app.design.card, features: app.design.features.filter((id) => id !== f.id) })
+  /** Features that are only real once something on the layout carries them. */
+  const NEEDS_ITEM: Record<string, string> = {
+    'deliberate-error': 'Not on the card yet: in the Layout step, add microtext or a hologram and type the deliberate error into it, or place a secret mark.',
+    'redundant-data': 'In the Layout step, make sure a detail from the front (name or card number) is repeated on the back.',
+    'uv-personal-data': 'In the Layout step, add UV ink text that uses a personal field, such as the surname.',
+    'serial-numbered-blanks': 'Ask the card supplier to number the blank cards. A serial printed together with the name does not count.',
+  }
+
+  const avail = (f: SecurityFeature): Availability => featureAvailabilityIn(app.design, f)
 
   const visible = $derived.by(() => {
     const q = query.trim().toLowerCase()
@@ -51,25 +59,29 @@
       .filter(({ f, a, on }) => {
         if (category !== 'all' && f.category !== category) return false
         if (q && ![f.name, ...f.aka, f.summary].some((s) => s.toLowerCase().includes(q))) return false
-        if (onlyPossible && a.state === 'no' && !on) return false
+        if (onlyPossible && !on && (a.state === 'no' || tooFew(f))) return false
         return true
       })
   })
-  const hiddenCount = $derived(features.filter((f) => avail(f).state === 'no' && !app.design.features.includes(f.id)).length)
+  /** Made to order by a supplier, and only from a larger order than this one. */
+  const tooFew = (f: SecurityFeature) => !app.spec.desktop && app.design.route.kind !== 'undecided' && f.minQuantity > app.design.quantity
+  const hiddenCount = $derived(features.filter((f) => (avail(f).state === 'no' || tooFew(f)) && !app.design.features.includes(f.id)).length)
+  const myPresets = $derived(presets.filter((p) => app.design.route.kind === 'undecided' || (app.spec.cls && p.routes.includes(app.spec.cls)) || (app.twoStage && p.id === 'manufactured')))
+  const stage = (a: Availability) => (app.twoStage && 'stage' in a ? ((a as Availability & { stage: string }).stage === 'onsite' ? 'On site' : 'Factory') : null)
   const routeChosen = $derived(app.design.route.kind !== 'undecided')
 
   const availWith = (f: SecurityFeature, material: Material | undefined): Availability =>
-    featureAvailability(f, app.design.route, { card: material ? { ...app.design.card, material } : app.design.card, features: app.design.features.filter((id) => id !== f.id) })
+    featureAvailabilityIn(app.design, f, material ? { ...app.design.card, material } : app.design.card)
 
   function applyPreset(p: FeaturePreset) {
     if (p.material) app.design.card.material = p.material
     for (const id of p.features) {
       const f = features.find((x) => x.id === id)
-      if (f && !app.hasFeature(id) && avail(f).state !== 'no') app.addFeature(id, false)
+      if (f && !app.hasFeature(id) && avail(f).state !== 'no' && !tooFew(f)) app.addFeature(id, false)
     }
     app.commit()
   }
-  const presetCount = (p: FeaturePreset) => p.features.filter((id) => features.some((f) => f.id === id && !app.hasFeature(id) && availWith(f, p.material).state !== 'no')).length
+  const presetCount = (p: FeaturePreset) => p.features.filter((id) => features.some((f) => f.id === id && !app.hasFeature(id) && availWith(f, p.material).state !== 'no' && !tooFew(f))).length
 </script>
 
 <div class="stack">
@@ -86,12 +98,16 @@
     </p>
   </Explain>
 
-  {#if presets.length}
+  {#if app.design.visualOnly || (app.spec.cls === 'bureau' && app.design.quantity <= 50)}
+    <p class="small muted">For a simple name badge you can skip this step. Nothing here is required, and the set below costs nothing extra.</p>
+  {/if}
+
+  {#if myPresets.length}
     <section class="card stack">
       <h2>Start from a recommended set</h2>
       <p class="small muted">Each set adds features that your production route can make. You can add or remove individual features afterwards.</p>
       <div class="presets">
-        {#each presets as p (p.id)}
+        {#each myPresets as p (p.id)}
           <div class="preset">
             <strong>{p.label}</strong>
             <p class="small">{p.description}</p>
@@ -122,7 +138,7 @@
     {#if routeChosen}
       <label class="check">
         <input type="checkbox" bind:checked={onlyPossible} />
-        Only show what {app.spec.label} can make
+        Only show what {app.spec.label}{app.twoStage ? ` and ${app.siteSpec.label}` : ''} can make
         {#if onlyPossible && hiddenCount}<span class="muted">({hiddenCount} hidden)</span>{/if}
       </label>
     {/if}
@@ -150,6 +166,7 @@
               </span>
               <span class={`chip ${RESIST[f.resistance].chip}`}>{RESIST[f.resistance].label}</span>
               {#if f.minQuantity > app.design.quantity}<span class="chip warn">From about {f.minQuantity.toLocaleString()} cards</span>{/if}
+              {#if stage(a)}<span class="chip">{stage(a)}</span>{/if}
               {#if f.leadTimeWeeks}<span class="chip">Adds {f.leadTimeWeeks[0]}–{f.leadTimeWeeks[1]} weeks</span>{/if}
             {/snippet}
             {f.summary}
@@ -160,6 +177,8 @@
             {/if}
             {#if on && f.generator}
               <span class="added">Added to the layout. Adjust it in the Layout step.</span>
+            {:else if on && NEEDS_ITEM[f.id]}
+              <span class="added">{NEEDS_ITEM[f.id]}</span>
             {/if}
           </OptionCard>
           <details class="more">

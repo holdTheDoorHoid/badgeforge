@@ -44,6 +44,15 @@ function orient(card: CardSpec, r: { x: number; y: number; w: number; h: number 
   return { x: CR80.short - r.y - r.h, y: r.x, w: r.h, h: r.w }
 }
 
+/**
+ * `orient` works in the front view. Seen from the back the card is flipped left to right, so
+ * a zone that sits on the back swaps sides. On a landscape card the stripe spans the full
+ * width and is unchanged; on a portrait card it moves to the other long edge.
+ */
+function mirrorX(card: CardSpec, r: { x: number; y: number; w: number; h: number }) {
+  return { ...r, x: cardSize(card).w - r.x - r.w }
+}
+
 /** Standard lanyard slot, about 14 x 3 mm, centred on an edge. */
 export const SLOT = { w: 14, h: 3, inset: 4.5 }
 
@@ -81,7 +90,7 @@ export function zones(card: CardSpec, tech: TechPhysical): Zone[] {
     out.push({
       id: 'contact',
       label: 'Contact chip',
-      reason: 'The gold contact module sits here (ISO/IEC 7816-2). It cannot be printed over.',
+      reason: 'The gold contact module sits here (ISO/IEC 7816-2). Keep text, photos and codes clear of it.',
       side: 'front',
       kind: 'hardware',
       ...orient(card, { x: 9.0, y: 17.9, w: 13.0, h: 12.0 }),
@@ -92,10 +101,10 @@ export function zones(card: CardSpec, tech: TechPhysical): Zone[] {
     out.push({
       id: 'magstripe',
       label: 'Magnetic stripe',
-      reason: 'The stripe runs the full length of the back (ISO/IEC 7811). Leave it unprinted.',
+      reason: 'The stripe runs the full length of the back (ISO/IEC 7811). Anything placed here is hidden by it.',
       side: 'back',
       kind: 'hardware',
-      ...orient(card, { x: 0, y: 4.0, w: CR80.long, h: 12.7 }),
+      ...mirrorX(card, orient(card, { x: 0, y: 4.0, w: CR80.long, h: 12.7 })),
     })
   }
   return out

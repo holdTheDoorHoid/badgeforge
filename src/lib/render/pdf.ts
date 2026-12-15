@@ -12,8 +12,8 @@
 // The content stream is written directly; pdf-lib is used for the file container and for
 // embedding images.
 
-import { PDFDocument, PDFName, PDFRef, PDFString, type PDFDict, type PDFImage } from 'pdf-lib'
-import { hexToCmyk, hexToRgb } from './colour'
+import { PDFDocument, PDFName, PDFRef, PDFString, type PDFDict } from 'pdf-lib'
+import { hexToCmyk, hexToRgb, rgbToCmyk } from './colour'
 import type { Seg } from './path'
 import { LAYERS, layerInfo, type ExportLayer, type Prim } from './prims'
 
@@ -27,10 +27,10 @@ export interface PdfPage {
   prims: Prim[]
 }
 
-export interface ResolvedImage {
-  bytes: Uint8Array
-  kind: 'jpg' | 'png'
-}
+export type ResolvedImage =
+  | { bytes: Uint8Array; kind: 'jpg' | 'png' }
+  /** Plain pixels, four bytes each (red, green, blue, opacity). Asked for with `raw`. */
+  | { bytes: Uint8Array; kind: 'rgba'; w: number; h: number }
 
 export interface PdfOpts {
   title: string
@@ -48,7 +48,12 @@ export interface PdfOpts {
   /** Set to false to leave out the named layers (optional content), for pages embedded elsewhere. */
   layered?: boolean
   /** Supplies image bytes as JPEG or PNG. Other formats must be converted by the caller. */
-  image: (href: string, opts: { grey: boolean }) => Promise<ResolvedImage>
+  /**
+   * Supplies image bytes as JPEG or PNG. Other formats must be converted by the caller. For a
+   * CMYK document `raw` is set: a supplier that can return plain pixels should, so the picture
+   * is converted to press inks the same way as the flat colours around it.
+   */
+  image: (href: string, opts: { grey: boolean; raw?: boolean }) => Promise<ResolvedImage>
 }
 
 const f = (v: number) => {
@@ -131,16 +136,41 @@ export async function buildPdf(opts: PdfOpts): Promise<Uint8Array> {
     return { ref, name: `GA${key}` }
   }
 
-  const images = new Map<string, PDFImage>()
-  const imageFor = async (href: string, grey: boolean) => {
+  const images = new Map<string, PDFRef>()
+  const imageFor = async (href: string, grey: boolean): Promise<PDFRef> => {
     const key = (grey ? 'g:' : 'c:') + href
-    let img = images.get(key)
-    if (!img) {
-      const r = await opts.image(href, { grey })
-      img = r.kind === 'jpg' ? await doc.embedJpg(r.bytes) : await doc.embedPng(r.bytes)
-      images.set(key, img)
+    let ref = images.get(key)
+    if (!ref) {
+      const r = await opts.image(href, { grey, raw: cmyk })
+      if (r.kind === 'rgba') {
+        // Pixel by pixel into the same inks as the vector colours, with opacity as a soft mask.
+        const n = r.w * r.h
+        const inks = new Uint8Array(n * 4)
+        const alpha = new Uint8Array(n)
+        let seeThrough = false
+        let last = -1
+        let c: number[] = [0, 0, 0, 0]
+        for (let i = 0; i < n; i++) {
+          const o = i * 4
+          const packed = (r.bytes[o] << 16) | (r.bytes[o + 1] << 8) | r.bytes[o + 2]
+          if (packed !== last) {
+            c = rgbToCmyk(r.bytes[o] / 255, r.bytes[o + 1] / 255, r.bytes[o + 2] / 255)
+            last = packed
+          }
+          inks[o] = Math.round(c[0] * 255)
+          inks[o + 1] = Math.round(c[1] * 255)
+          inks[o + 2] = Math.round(c[2] * 255)
+          inks[o + 3] = Math.round(c[3] * 255)
+          alpha[i] = r.bytes[o + 3]
+          if (alpha[i] < 255) seeThrough = true
+        }
+        const dict: Record<string, unknown> = { Type: 'XObject', Subtype: 'Image', Width: r.w, Height: r.h, ColorSpace: 'DeviceCMYK', BitsPerComponent: 8 }
+        if (seeThrough) dict.SMask = ctx.register(ctx.flateStream(alpha, { Type: 'XObject', Subtype: 'Image', Width: r.w, Height: r.h, ColorSpace: 'DeviceGray', BitsPerComponent: 8 }))
+        ref = ctx.register(ctx.flateStream(inks, dict as Parameters<typeof ctx.flateStream>[1]))
+      } else ref = (r.kind === 'jpg' ? await doc.embedJpg(r.bytes) : await doc.embedPng(r.bytes)).ref
+      images.set(key, ref)
     }
-    return img
+    return ref
   }
 
   for (const pg of opts.pages) {
@@ -161,7 +191,7 @@ export async function buildPdf(opts: PdfOpts): Promise<Uint8Array> {
     }
     let shadeSeq = 0
     let imgSeq = 0
-    const imgNames = new Map<PDFImage, string>()
+    const imgNames = new Map<PDFRef, string>()
 
     // Millimetres, origin at the top-left corner of the trimmed card, y down.
     let s = `q\n${f(K)} 0 0 ${f(-K)} ${f(off * K)} ${f((pg.h + off) * K)} cm\n1 J 1 j\n`
@@ -184,6 +214,8 @@ export async function buildPdf(opts: PdfOpts): Promise<Uint8Array> {
       const info = flat === undefined ? layerInfo(p.layer) : { ...layerInfo(p.layer), spot: null }
       const opacity = p.opacity ?? 1
       s += 'q\n'
+      // Artwork may run far past the card (a large circle, a turned block); it stops at the bleed.
+      if (p.layer !== 'Technical' && p.layer !== 'Reserved') s += `${f(-pg.bleedMm)} ${f(-pg.bleedMm)} ${f(pg.w + 2 * pg.bleedMm)} ${f(pg.h + 2 * pg.bleedMm)} re W n\n`
 
       // Colour setup. `stroking` picks the upper-case (stroke) or lower-case (fill) operator.
       const setColour = (hex: string, stroking: boolean) => {
@@ -211,15 +243,15 @@ export async function buildPdf(opts: PdfOpts): Promise<Uint8Array> {
         s += `/${a.name} gs\n`
       }
 
+      if (p.clip) s += pathOps(p.clip) + 'W n\n'
       if (p.t === 'image') {
         const img = await imageFor(p.href, !!p.grey)
         let name = imgNames.get(img)
         if (!name) {
           name = `Im${imgSeq++}`
           imgNames.set(img, name)
-          res.XObject.set(PDFName.of(name), img.ref)
+          res.XObject.set(PDFName.of(name), img)
         }
-        if (p.clip) s += pathOps(p.clip) + 'W n\n'
         // PDF image space has y up; ours has y down, so flip inside the unit square.
         s += `${p.m.map(f).join(' ')} cm\n1 0 0 -1 0 1 cm\n/${name} Do\n`
       } else if (p.gradient && !info.spot) {

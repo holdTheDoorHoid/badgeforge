@@ -8,6 +8,7 @@
 // Writes  docs/outreach/vendors.md
 //         docs/outreach/drafts/<supplier-id>.md and drafts/printer-<brand-slug>.md
 //         the two generated checklists inside docs/outreach/questionnaire.md
+//         outreach-local/drafts/ (not committed), when outreach.local.json names the sender
 //
 // It sends nothing and uses no network. Every statement about a vendor comes from the JSON
 // records; nothing is added from outside them. The wording of the messages mirrors
@@ -587,6 +588,29 @@ write(OUT, 'vendors.md', vendorsPage(suppliers, brands))
 
 const stale = readdirSync(DRAFTS).filter((f) => f.endsWith('.md') && !written.has(f))
 
+// Sender details. The repository is public, so the sender's own name and addresses are kept
+// out of it: they are read from outreach.local.json (not committed) and the filled-in copies
+// go to outreach-local/ (not committed either). Fields left out stay as [placeholders].
+const SENDER_FILE = join(ROOT, 'outreach.local.json')
+const LOCAL = join(ROOT, 'outreach-local', 'drafts')
+let localNote = 'No outreach.local.json, so no filled-in copies were written (see docs/outreach/README.md).'
+if (existsSync(SENDER_FILE)) {
+  const sender = JSON.parse(readFileSync(SENDER_FILE, 'utf8'))
+  const fields = [['[Your name]', sender.name], ['[Your role]', sender.role], ['[Reply-to address]', sender.replyTo], ['[Postal address]', sender.postalAddress]]
+  const fill = (text) => fields.reduce((t, [mark, value]) => (typeof value === 'string' && value.trim() ? t.split(mark).join(value.trim()) : t), text)
+  mkdirSync(LOCAL, { recursive: true })
+  let n = 0
+  for (const f of readdirSync(DRAFTS).filter((x) => x.endsWith('.md') && written.has(x))) {
+    const text = fill(readFileSync(join(DRAFTS, f), 'utf8')).replace('Do not edit by hand: change the record or the script and run `npm run outreach`.', 'A local copy with the sender filled in. It is not committed. Run `npm run outreach` to refresh it.')
+    const body = /```text\n([\s\S]*?)```/.exec(text)?.[1] ?? ''
+    if (words(body) > MAX_BODY_WORDS + 6) throw new Error(`${f}: the filled-in message is ${words(body)} words; shorten the sender details`)
+    writeFileSync(join(LOCAL, f), text)
+    n++
+  }
+  const left = fields.filter(([, v]) => !(typeof v === 'string' && v.trim())).map(([mark]) => mark)
+  localNote = `Wrote ${n} filled-in drafts to outreach-local/drafts/ (not committed).${left.length ? ` Still to fill in by hand: ${left.join(', ')}.` : ''}`
+}
+
 console.log(`Wrote docs/outreach/vendors.md (${suppliers.length} suppliers, ${brands.length} printer brands).`)
 console.log(`Wrote ${draftCount} drafts to docs/outreach/drafts/ (${suppliers.length} suppliers, ${brands.length} printer brands).`)
 for (const w of [1, 2, 4]) console.log(`  Wave ${w}: ${suppliers.filter((a) => a.wave === w).length} suppliers (${WAVE_NOTE[w]}).`)
@@ -594,4 +618,5 @@ console.log(`  Wave 3: ${brands.length} printer brands.`)
 console.log(refreshQuestionnaire() + '.')
 if (stale.length) console.log(`Left alone, no longer generated (delete by hand if unwanted): ${stale.join(', ')}`)
 for (const w of styleWarnings) console.log(`Style warning, ${w}`)
+console.log(localNote)
 console.log('Nothing was sent.')

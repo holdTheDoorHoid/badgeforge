@@ -73,7 +73,7 @@
       </p>
       <p class="small muted">
         {#if app.price.total.high > 0}
-          {formatMoney(app.price.total)} for {app.price.quantity.toLocaleString()} cards{#if app.price.setup.high > 0}, including {formatMoney(app.price.setup)} one-off setup{/if}{#if app.price.unpriced}, plus {app.price.unpriced} item{app.price.unpriced > 1 ? 's' : ''} with no public price{/if}
+          {formatMoney(app.price.total)} for {app.price.quantity === 1 ? '1 card' : `${app.price.quantity.toLocaleString()} cards`}{#if app.price.setup.high > 0}, including {formatMoney(app.price.setup)} one-off setup{/if}{#if app.price.unpriced}, plus {app.price.unpriced} item{app.price.unpriced > 1 ? 's' : ''} with no public price{/if}. Paid to {app.spec.desktop ? 'whoever sells your cards and ribbons' : app.twoStage ? 'the supplier, plus your own supplies on site' : 'the supplier'}.
         {:else}
           No public prices for this combination. Ask suppliers for quotes.
         {/if}
@@ -107,7 +107,7 @@
         {#if app.design.route.kind === 'undecided'}
           <span class="muted">No route chosen yet.</span>
         {:else}
-          <strong>{app.spec.label}</strong>
+          <strong>{app.spec.label}</strong>{#if app.twoStage}, then names and photos added on site with <strong>{app.siteSpec.label}</strong>{/if}
           {#if app.fit?.blockers.length}
             <span class="chip bad">{app.fit.blockers.length} conflict{app.fit.blockers.length > 1 ? 's' : ''}</span>
           {:else if app.fit?.cautions.length}

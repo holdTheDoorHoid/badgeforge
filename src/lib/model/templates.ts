@@ -269,20 +269,20 @@ function sidebandPortrait(card: CardSpec, b: BrandKit): Element[] {
   return [
     paint(shape('Side band', -B, -B, 12 + B, h + 2 * B), b, 'primary'),
     paint(text('Category', 6 - 30, h / 2 - 3.5, 60, 7, '{{category}}', { weight: 700, size: 13, tracking: 120, align: 'center', rot: -90, font: b.font }), b, 'on-primary'),
-    ...identity(b, { x, y: 4, w: cw, h: 9 }, { x, y: 13.6, w: cw, h: 3.6, size: 6, align: 'left' }, { x, y: 6, w: cw, h: 6, size: 9, align: 'left' }, 'primary'),
+    ...identity(b, { x, y: 4, w: cw, h: 9 }, { x, y: 13.6, w: cw, h: 3.6, size: 6, align: 'left' }, { x, y: 6, w: cw, h: 6, size: 9, align: 'left' }, 'primary-ink'),
     photo('Portrait', x, 19.5, cw, 40.5),
     text('First name', x, 61.5, cw, 8, '{{first_name}}', { weight: 700, size: 16, font: b.font }),
     text('Last name', x, 68.6, cw, 5, '{{last_name}}', { size: 10, font: b.font }),
     text('Role', x, 73.4, cw, 3.6, '{{role}}', { size: 7.5, color: SOFT_INK, font: b.font }),
     paint(shape('Accent rule', x, 77.9, cw, 0.6), b, 'accent'),
-    paint(text('Expiry', x, 78.9, cw, 3.6, 'EXP {{expires}}', { weight: 700, size: 7, font: b.font }), b, 'primary'),
+    paint(text('Expiry', x, 78.9, cw, 3.6, 'EXP {{expires}}', { weight: 700, size: 7, font: b.font }), b, 'primary-ink'),
   ]
 }
 
 function cleanPortrait(card: CardSpec, b: BrandKit): Element[] {
   const { w, h } = cardSize(card)
   return [
-    ...identity(b, { x: (w - 34) / 2, y: 4, w: 34, h: 9 }, { x: 4, y: 13.4, w: w - 8, h: 3.4, size: 6, align: 'center' }, { x: 4, y: 7, w: w - 8, h: 6, size: 9.5, align: 'center' }, 'primary'),
+    ...identity(b, { x: (w - 34) / 2, y: 4, w: 34, h: 9 }, { x: 4, y: 13.4, w: w - 8, h: 3.4, size: 6, align: 'center' }, { x: 4, y: 7, w: w - 8, h: 6, size: 9.5, align: 'center' }, 'primary-ink'),
     paint(shape('Accent rule', -B, 17.6, w + 2 * B, 0.9), b, 'accent'),
     photo('Portrait', (w - 32) / 2, 20.5, 32, 39),
     text('First name', 4, 60.4, w - 8, 8, '{{first_name}}', { weight: 700, size: 17, align: 'center', font: b.font }),
@@ -303,7 +303,105 @@ function splitLandscape(card: CardSpec, b: BrandKit): Element[] {
     paint(photo('Portrait', 4, 6, 23.5, 30, { border: 0.6 }), b, 'on-primary'),
     paint(text('Category', 2, 38.6, 27.5, 5, '{{category}}', { weight: 700, size: 9, tracking: 60, align: 'center', font: b.font }), b, 'on-primary'),
     paint(text('Expiry', 2, 44, 27.5, 3.8, 'EXP {{expires}}', { weight: 700, size: 6.8, align: 'center', font: b.font }), b, 'on-primary'),
-    ...identity(b, { x, y: 4, w: 30, h: 9 }, { x, y: 13.6, w: cw, h: 3.4, size: 6, align: 'left' }, { x, y: 5.5, w: cw, h: 6, size: 9.5, align: 'left' }, 'primary'),
+    ...identity(b, { x, y: 4, w: 30, h: 9 }, { x, y: 13.6, w: cw, h: 3.4, size: 6, align: 'left' }, { x, y: 5.5, w: cw, h: 6, size: 9.5, align: 'left' }, 'primary-ink'),
+    text('First name', x, 20, cw, 8, '{{first_name}}', { weight: 700, size: 18, font: b.font }),
+    text('Last name', x, 28, cw, 5.4, '{{last_name}}', { size: 11.5, font: b.font }),
+    paint(shape('Accent rule', x, 35.2, 14, 0.7), b, 'accent'),
+    text('Role', x, 37.4, cw, 4, '{{role}}', { size: 8, color: SOFT_INK, font: b.font }),
+  ]
+}
+
+// --- Staff layouts with more character ---------------------------------------------------------
+// They keep the same rules as the plain ones (large portrait, first name biggest, category in a
+// word and a colour, expiry on the front) and use only shapes any card printer can reproduce.
+
+function arcPortrait(card: CardSpec, b: BrandKit): Element[] {
+  const { w, h } = cardSize(card)
+  return [
+    // A circle far larger than the card: only its lower edge shows, as a curve under the header.
+    paint(shape('Arc', -18, -46, w + 36, 84, { shape: 'ellipse' }), b, 'primary'),
+    ...identity(b, { x: (w - 26) / 2, y: 4, w: 26, h: 8 }, { x: 5, y: 12.6, w: w - 10, h: 3.4, size: 6, align: 'center' }, { x: 5, y: 6.4, w: w - 10, h: 6, size: 9, align: 'center' }, 'on-primary'),
+    photo('Portrait', (w - 32) / 2, 20, 32, 32, { shape: 'ellipse', border: 1.2, borderColor: '#ffffff' }),
+    text('First name', 4, 54.2, w - 8, 8, '{{first_name}}', { weight: 700, size: 17, align: 'center', font: b.font }),
+    text('Last name', 4, 61.6, w - 8, 5, '{{last_name}}', { size: 10.5, align: 'center', font: b.font }),
+    text('Role', 4, 66.4, w - 8, 3.6, '{{role}}', { size: 7.5, align: 'center', color: SOFT_INK, font: b.font }),
+    paint(text('Expiry', 4, 71, w - 8, 3.6, 'EXP {{expires}}', { weight: 700, size: 7, align: 'center', font: b.font }), b, 'primary-ink'),
+    paint(shape('Category pill', 9, h - 10.8, w - 18, 7.2, { radius: 3.6 }), b, 'secondary'),
+    paint(text('Category', 11, h - 9.7, w - 22, 5, '{{category}}', { weight: 700, size: 9.5, tracking: 60, align: 'center', font: b.font }), b, 'on-secondary'),
+  ]
+}
+
+function slantPortrait(card: CardSpec, b: BrandKit): Element[] {
+  const { w, h } = cardSize(card)
+  return [
+    // A block turned a few degrees, so the header ends in a slope instead of a straight line.
+    paint(shape('Slanted block', -20, -24, w + 40, 42, { rot: -11 }), b, 'primary'),
+    paint(shape('Slanted stripe', -20, 19.3, w + 40, 1.5, { rot: -11 }), b, 'accent'),
+    ...identity(b, { x: 4, y: 3.6, w: 22, h: 7.6 }, { x: 4, y: 11.8, w: 30, h: 3.4, size: 6, align: 'left' }, { x: 4, y: 5, w: w - 12, h: 6, size: 9, align: 'left' }, 'on-primary'),
+    photo('Portrait', 4, 27.5, 28, 35),
+    paint(text('Category', w - 8.4 - 17.5, 27.5 + 17.5 - 3.5, 35, 7, '{{category}}', { weight: 700, size: 12, tracking: 100, align: 'center', rot: -90, font: b.font }), b, 'primary-ink'),
+    text('First name', 4, 64, w - 8, 8, '{{first_name}}', { weight: 700, size: 17, font: b.font }),
+    text('Last name', 4, 71.2, w - 8, 5, '{{last_name}}', { size: 10.5, font: b.font }),
+    paint(shape('Rule', 4, 77.2, w - 8, 0.5), b, 'primary'),
+    text('Role', 4, 78.5, w - 30, 3.6, '{{role}}', { size: 7.2, color: SOFT_INK, font: b.font }),
+    paint(text('Expiry', w - 26, 78.5, 22, 3.6, 'EXP {{expires}}', { weight: 700, size: 7, align: 'right', font: b.font }), b, 'primary-ink'),
+  ]
+}
+
+function panelPortrait(card: CardSpec, b: BrandKit): Element[] {
+  const { w, h } = cardSize(card)
+  // The background runs from one brand colour to the other, top to bottom. A blend is drawn
+  // left to right, so the block is laid on its side and turned a quarter turn.
+  const bw = h + 2 * B
+  const bh = w + 2 * B
+  return [
+    paint(shape('Background blend', w / 2 - bw / 2, h / 2 - bh / 2, bw, bh, { rot: 90, fill2: '#000000' }), b, 'primary', 'secondary'),
+    ...identity(b, { x: (w - 26) / 2, y: 4.4, w: 26, h: 8 }, { x: 5, y: 13, w: w - 10, h: 3.4, size: 6, align: 'center' }, { x: 5, y: 6.8, w: w - 10, h: 6, size: 9, align: 'center' }, 'on-primary'),
+    // The details sit on a white panel, so they stay readable whatever the brand colours are.
+    shape('Panel', 4, 38, w - 8, h - 42, { fill: '#ffffff', radius: 3 }),
+    photo('Portrait', (w - 30) / 2, 19.5, 30, 30, { shape: 'ellipse', border: 1.2, borderColor: '#ffffff' }),
+    text('First name', 6, 51.4, w - 12, 8, '{{first_name}}', { weight: 700, size: 17, align: 'center', font: b.font }),
+    text('Last name', 6, 58.8, w - 12, 5, '{{last_name}}', { size: 10.5, align: 'center', font: b.font }),
+    text('Role', 6, 63.6, w - 12, 3.6, '{{role}}', { size: 7.5, align: 'center', color: SOFT_INK, font: b.font }),
+    paint(shape('Accent rule', (w - 12) / 2, 68.6, 12, 0.7), b, 'accent'),
+    paint(text('Category', 6, 70.6, w - 12, 5, '{{category}}', { weight: 700, size: 10, tracking: 60, align: 'center', font: b.font }), b, 'primary-ink'),
+    text('Expiry', 6, 75.8, w - 12, 3.6, 'EXP {{expires}}', { weight: 700, size: 7, align: 'center', color: INK, font: b.font }),
+  ]
+}
+
+function engravedPortrait(card: CardSpec, b: BrandKit): Element[] {
+  const { w, h } = cardSize(card)
+  const frame: Element = { ...guillocheEl('Guilloche frame', 2.6, 2.6, w - 5.2, h - 5.2, { style: 'border', curves: 5, waves: 28, strokeW: 0.07, opacity: 0.9 }), tint: 'primary-soft', tint2: 'secondary-soft', feature: 'guilloche' }
+  const rosette: Element = { ...guillocheEl('Guilloche rosette', (w - 46) / 2, 15, 46, 46, { style: 'rosette', curves: 10, waves: 16, strokeW: 0.07, opacity: 0.6 }), tint: 'primary-soft', tint2: 'secondary-soft', feature: 'guilloche' }
+  tintElement(frame, b)
+  tintElement(rosette, b)
+  return [
+    frame,
+    rosette,
+    ...identity(b, { x: (w - 26) / 2, y: 6.4, w: 26, h: 7.4 }, { x: 7, y: 14.2, w: w - 14, h: 3.2, size: 5.8, align: 'center' }, { x: 7, y: 8, w: w - 14, h: 6, size: 8.5, align: 'center' }, 'primary-ink'),
+    paint(photo('Portrait', (w - 27) / 2, 20.5, 27, 34.5, { shape: 'ellipse', border: 0.5 }), b, 'primary'),
+    text('First name', 7, 56.6, w - 14, 8, '{{first_name}}', { weight: 700, size: 16, align: 'center', font: b.font }),
+    text('Last name', 7, 63.6, w - 14, 5, '{{last_name}}', { size: 10, align: 'center', font: b.font }),
+    text('Role', 7, 68.2, w - 14, 3.6, '{{role}}', { size: 7.2, align: 'center', color: SOFT_INK, font: b.font }),
+    paint(shape('Rule above', 14, 72.6, w - 28, 0.3), b, 'primary'),
+    paint(text('Category', 7, 73.5, w - 14, 4.4, '{{category}}', { weight: 700, size: 8.5, tracking: 120, align: 'center', font: b.font }), b, 'primary-ink'),
+    paint(shape('Rule below', 14, 78.1, w - 28, 0.3), b, 'primary'),
+    text('Expiry', 7, 78.8, w - 14, 3.2, 'EXP {{expires}}', { weight: 700, size: 6.4, align: 'center', color: INK, font: b.font }),
+  ]
+}
+
+function orbitLandscape(card: CardSpec, b: BrandKit): Element[] {
+  const { w, h } = cardSize(card)
+  const x = 46
+  const cw = w - x - 4
+  return [
+    // A large circle running off the left edge, with the portrait and category inside it.
+    paint(shape('Orbit', -30, -18, 72, h + 36, { shape: 'ellipse' }), b, 'primary'),
+    paint(shape('Orbit ring', -32.6, -20.6, 77.2, h + 41.2, { shape: 'ellipse', fill: null, stroke: '#000000', strokeW: 0.5 }), b, 'accent'),
+    photo('Portrait', 5, 6.5, 28, 28, { shape: 'ellipse', border: 1.1, borderColor: '#ffffff' }),
+    paint(text('Category', 3, 37, 32, 5, '{{category}}', { weight: 700, size: 8.5, tracking: 60, align: 'center', font: b.font }), b, 'on-primary'),
+    paint(text('Expiry', 3, 42.4, 32, 3.8, 'EXP {{expires}}', { weight: 700, size: 6.6, align: 'center', font: b.font }), b, 'on-primary'),
+    ...identity(b, { x: w - 4 - 26, y: 4, w: 26, h: 8 }, { x, y: 12.8, w: cw, h: 3.4, size: 6, align: 'right' }, { x, y: 5, w: cw, h: 6, size: 9, align: 'right' }, 'primary-ink'),
     text('First name', x, 20, cw, 8, '{{first_name}}', { weight: 700, size: 18, font: b.font }),
     text('Last name', x, 28, cw, 5.4, '{{last_name}}', { size: 11.5, font: b.font }),
     paint(shape('Accent rule', x, 35.2, 14, 0.7), b, 'accent'),
@@ -318,7 +416,7 @@ function visitorDayLandscape(card: CardSpec, b: BrandKit): Element[] {
   return [
     shape('Visitor band', -B, -B, 18 + B, h + 2 * B, { fill: VISITOR }),
     text('Visitor', 9 - 24, h / 2 - 4.5, 48, 9, 'VISITOR', { weight: 700, size: 22, tracking: 120, align: 'center', rot: -90, color: '#ffffff', font: b.font }),
-    ...identity(b, { x: w - 30, y: 3.6, w: 26, h: 7.6 }, { x, y: 4.6, w: cw - 28, h: 4, size: 6.5, align: 'left' }, { x, y: 4.2, w: cw, h: 5, size: 8, align: 'left' }, 'primary'),
+    ...identity(b, { x: w - 30, y: 3.6, w: 26, h: 7.6 }, { x, y: 4.6, w: cw - 28, h: 4, size: 6.5, align: 'left' }, { x, y: 4.2, w: cw, h: 5, size: 8, align: 'left' }, 'primary-ink'),
     text('Visitor name', x, 12.6, cw, 9, '{{visitor_name}}', { weight: 700, size: 19, font: b.font }),
     text('Visitor organisation', x, 22.2, cw, 5, '{{company}}', { size: 10, font: b.font }),
     text('Host', x, 28.6, cw, 4.6, 'Visiting: {{host}}', { size: 8.5, color: '#2b313a', font: b.font }),
@@ -354,7 +452,7 @@ function visitorNumberedPortrait(card: CardSpec, b: BrandKit): Element[] {
     text('Visitor', 4, 9.4, w - 8, 9, 'VISITOR', { weight: 700, size: 22, tracking: 120, align: 'center', color: '#ffffff', font: b.font }),
     text('Pass number', 4, 28, w - 8, 17, '{{badge_no}}', { font: 'plex-mono', weight: 700, size: 34, align: 'center', color: INK }),
     text('Escort notice', 4, 48.5, w - 8, 11, 'ESCORT REQUIRED\nAT ALL TIMES', { weight: 700, size: 10, align: 'center', color: VISITOR, font: b.font }),
-    ...identity(b, { x: (w - 32) / 2, y: 62.5, w: 32, h: 9 }, { x: 4, y: 72.2, w: w - 8, h: 3.6, size: 6.5, align: 'center' }, { x: 4, y: 65, w: w - 8, h: 6, size: 9, align: 'center' }, 'primary'),
+    ...identity(b, { x: (w - 32) / 2, y: 62.5, w: 32, h: 9 }, { x: 4, y: 72.2, w: w - 8, h: 3.6, size: 6.5, align: 'center' }, { x: 4, y: 65, w: w - 8, h: 6, size: 9, align: 'center' }, 'primary-ink'),
     text('Return notice', 4, 78.4, w - 8, 3.6, 'Hand this pass back at reception before you leave', { size: 6.2, align: 'center', color: '#2b313a', font: b.font }),
   ]
 }
@@ -418,6 +516,10 @@ export interface Template {
   id: string
   label: string
   kind: BadgeKind
+  /** `creative` layouts are listed apart from the plain ones. */
+  style?: 'creative'
+  /** Security features the layout itself supplies (their elements carry the feature id). */
+  features?: string[]
   description: string
   orientations: CardSpec['orientation'][]
   /** Name given to a new design made from this template. */
@@ -475,6 +577,72 @@ export const TEMPLATES: Template[] = [
     fields: DEFAULT_FIELDS,
     sides: 2,
     front: splitLandscape,
+    back: (c, b) => staffBack(c, b),
+  },
+  {
+    id: 'arc',
+    label: 'Arc',
+    kind: 'staff',
+    style: 'creative',
+    description: 'A curved header with a round portrait sitting across it, and the category in a pill at the foot.',
+    orientations: ['portrait'],
+    name: 'Staff badge',
+    fields: DEFAULT_FIELDS,
+    sides: 2,
+    front: arcPortrait,
+    back: (c, b) => staffBack(c, b),
+  },
+  {
+    id: 'slant',
+    label: 'Slant',
+    kind: 'staff',
+    style: 'creative',
+    description: 'A sloping block of brand colour with an accent stripe, and the category running up the side of the portrait.',
+    orientations: ['portrait'],
+    name: 'Staff badge',
+    fields: DEFAULT_FIELDS,
+    sides: 2,
+    front: slantPortrait,
+    back: (c, b) => staffBack(c, b),
+  },
+  {
+    id: 'panel',
+    label: 'Panel',
+    kind: 'staff',
+    style: 'creative',
+    description: 'A full-colour card that blends from one brand colour to the other, with the details on a white panel so they stay readable.',
+    orientations: ['portrait'],
+    name: 'Staff badge',
+    fields: DEFAULT_FIELDS,
+    sides: 2,
+    front: panelPortrait,
+    back: (c, b) => staffBack(c, b),
+  },
+  {
+    id: 'engraved',
+    label: 'Engraved',
+    kind: 'staff',
+    style: 'creative',
+    description: 'A fine-line frame and rosette in the manner of a banknote, with an oval portrait. The line work is also a security feature (guilloche).',
+    orientations: ['portrait'],
+    name: 'Staff badge',
+    fields: DEFAULT_FIELDS,
+    sides: 2,
+    features: ['guilloche'],
+    front: engravedPortrait,
+    back: (c, b) => staffBack(c, b),
+  },
+  {
+    id: 'orbit',
+    label: 'Orbit',
+    kind: 'staff',
+    style: 'creative',
+    description: 'Wide card: a large circle of brand colour runs off one edge and holds a round portrait, with the name on white.',
+    orientations: ['landscape'],
+    name: 'Staff badge',
+    fields: DEFAULT_FIELDS,
+    sides: 2,
+    front: orbitLandscape,
     back: (c, b) => staffBack(c, b),
   },
   {
@@ -560,7 +728,7 @@ export function fromTemplate(id: string, brand: BrandKit = DEFAULT_BRAND, orient
     ownsPrinter: true,
     card,
     techs: [],
-    features: [],
+    features: [...(t.features ?? [])],
     sides: { front: t.front(card, b), back: t.back(card, b) },
     fields: structuredClone(t.fields),
     assets: {},

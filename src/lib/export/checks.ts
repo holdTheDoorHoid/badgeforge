@@ -53,6 +53,8 @@ export interface CheckPoint {
   how: string[]
   /** What a genuine card shows. */
   genuine: string
+  /** A one-line version for the cheat sheet, where `genuine` is too long to use there. */
+  short?: string
   /** What tends to give a copy away. */
   suspect: string[]
   /** How the picture of this check should be drawn. */
@@ -79,6 +81,27 @@ function toCard(el: Element, x: number, y: number): { x: number; y: number } {
   const p = el.rot ? apply(rotate(el.rot, el.x + el.w / 2, el.y + el.h / 2), el.x + x, el.y + y) : [el.x + x, el.y + y]
   return { x: p[0], y: p[1] }
 }
+
+/** The design with every restricted check removed, for pictures in the guard copy. */
+export function withoutSecrets(design: Design): Design {
+  const d = structuredClone(design)
+  for (const side of ['front', 'back'] as SideId[]) {
+    d.sides[side] = d.sides[side]
+      .filter((e) => e.type !== 'mark')
+      .map((e) => {
+        if (e.type === 'microtext') return { ...e, deliberateError: '', errorAt: undefined }
+        if (e.type === 'hologram' && e.art) return { ...e, art: { ...e.art, ringError: '', covert: '', nanotext: '' } }
+        return e
+      })
+  }
+  return d
+}
+
+/**
+ * Features that only protect while few people know about them. Their checks go in the
+ * supervisor copy alone, whether or not the feature has an item on the layout.
+ */
+export const SECRET_FEATURES = new Set(['deliberate-error', 'hologram-covert-laser-image', 'nanotext', 'taggant', 'scrambled-indicia', 'digital-watermark', 'ir-metameric-inks', 'anti-stokes-ink'])
 
 export function placeWords(design: Design, side: SideId, b: Box): string {
   const { w, h } = cardSize(design.card)
@@ -270,9 +293,11 @@ export function checkpoints(design: Design, fonts: FontSet): CheckPoint[] {
             }
           }
           if (art.covert.trim()) {
+            covered.add('hologram-covert-laser-image')
             out.push({ ...base, id: id(), title: 'Hidden image in the hologram', level: 2, restricted: true, tool: 'laser', how: ['Use the laser pointer or viewer supplied by the hologram maker, as they instruct.'], genuine: art.covert.trim(), suspect: ['Nothing appears.'], view: 'normal' })
           }
           if (art.nanotext.trim()) {
+            covered.add('nanotext')
             out.push({ ...base, id: id(), title: 'Nanotext in the hologram', level: 3, restricted: true, tool: 'lab', how: ['Needs a microscope: send the card to whoever handles your investigations.'], genuine: `The text “${art.nanotext.trim()}”, where the hologram maker placed it.`, suspect: ['No text at that position.'], view: 'normal' })
           }
         }
@@ -390,7 +415,10 @@ export function checkpoints(design: Design, fonts: FontSet): CheckPoint[] {
       const x1 = Math.max(...uv.map((e) => bounds(e).x + bounds(e).w))
       const y1 = Math.max(...uv.map((e) => bounds(e).y + bounds(e).h))
       const b = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }
-      const seen = uv.map((e) => `${describe(e, design)} glowing ${UV_COLOUR[e.uvInk ?? 'UV-Blue']}`)
+      // Wording that changes from card to card is described by what it is, not by the sample's value.
+      const own = (e: Element) => (e.type === 'text' ? fieldsUsed(e).map((k) => design.fields.find((f) => f.key === k)?.label.toLowerCase() ?? k) : [])
+      const personal = uv.some((e) => own(e).length)
+      const seen = uv.map((e) => `${own(e).length ? `this holder’s own ${own(e).join(' and ')}` : describe(e, design)} glowing ${UV_COLOUR[e.uvInk ?? 'UV-Blue']}`)
       for (const e of uv) if (e.feature) covered.add(e.feature)
       out.push({
         id: id(),
@@ -403,7 +431,7 @@ export function checkpoints(design: Design, fonts: FontSet): CheckPoint[] {
         where: placeWords(design, side, b),
         how: ['Shade the card from bright light and shine a UV lamp on it.', `You should see: ${seen.join('; ')}.`],
         genuine: `${uv.length > 1 ? 'Each item' : 'It'} glows in the colour listed and is invisible in normal light. The rest of the card stays dull.`,
-        suspect: ['Nothing glows.', 'The whole card glows bright blue-white, as ordinary paper and cheap plastic do.', 'The artwork glows in the wrong colour, or can be seen without the lamp.'],
+        suspect: ['Nothing glows.', 'The whole card glows bright blue-white, as ordinary paper and cheap plastic do.', 'The artwork glows in the wrong colour, or can be seen without the lamp.', ...(personal ? ['The glowing details do not match what is printed on the card.'] : [])],
         view: 'uv',
       })
     }
@@ -415,21 +443,37 @@ export function checkpoints(design: Design, fonts: FontSet): CheckPoint[] {
     const f = featureById(fid)
     if (!f) continue
     const text = `${f.howToCheck} ${f.name}`.toLowerCase()
+    const handsOnly: CheckTool | null = /tilt|angle|rotate/.test(text) ? 'tilt' : /feel|touch|finger|raised|tactile/.test(text) ? 'touch' : null
+    // A level 1 feature is checked with no equipment, even if its description mentions a lamp
+    // or a magnifier in passing.
     const tool: CheckTool =
-      f.level === 3 ? 'lab' : /\buv\b|ultraviolet|fluoresc/.test(text) ? 'uv' : /loupe|magnif/.test(text) ? 'loupe' : /tilt|angle|rotate/.test(text) ? 'tilt' : /feel|touch|finger|raised|tactile/.test(text) ? 'touch' : /scan|phone|reader app/.test(text) ? 'scanner' : f.level === 1 ? 'eyes' : 'loupe'
+      f.level === 3 ? 'lab' : f.level === 1 ? (handsOnly ?? 'eyes') : /laser pointer/.test(text) ? 'laser' : /\buv\b|ultraviolet|fluoresc/.test(text) ? 'uv' : /loupe|magnif/.test(text) ? 'loupe' : (handsOnly ?? (/scan|phone|reader app/.test(text) ? 'scanner' : 'loupe'))
     out.push({
       id: id(),
       title: f.name,
       level: f.level,
-      restricted: fid === 'deliberate-error' || f.level === 3,
+      restricted: SECRET_FEATURES.has(fid) || f.level === 3,
       tool,
-      where: 'See your card specification for the position',
+      where: 'Not marked on the picture: whoever issued this playbook can show you where',
       how: [f.howToCheck],
       genuine: f.summary,
+      short: /^.*?[.!?](?=\s|$)/.exec(f.howToCheck)?.[0] ?? f.howToCheck,
       suspect: ['The feature is missing or does not behave as described.'],
       view: 'normal',
       featureId: fid,
     })
+  }
+
+  // Two items of the same kind (two fine-line patterns, say) would give two checks with the
+  // same title; tell them apart by where they are.
+  const titles = new Map<string, number>()
+  for (const c of out) titles.set(c.title, (titles.get(c.title) ?? 0) + 1)
+  const seen = new Map<string, number>()
+  for (const c of out) {
+    if ((titles.get(c.title) ?? 0) < 2) continue
+    const n = (seen.get(c.title) ?? 0) + 1
+    seen.set(c.title, n)
+    c.title = `${c.title} (${n} of ${titles.get(c.title.replace(/ \(\d+ of \d+\)$/, ''))})`
   }
 
   // --- Checks that apply to every card ---------------------------------------------------------

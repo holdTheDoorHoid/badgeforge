@@ -60,7 +60,7 @@ describe('datasets', () => {
       const w = `guidance ${g.id}`
       text(w, 'title', g.title, 3, 80)
       text(w, 'text', g.text, 40, 520)
-      if (!['routine', 'face', 'tools', 'tamper', 'failed', 'secrets', 'visitor', 'contractor', 'hologram'].includes(g.group)) bad(w, `group "${g.group}"`)
+      if (!['routine', 'face', 'tools', 'tamper', 'failed', 'secrets', 'visitor', 'contractor', 'hologram', 'shell'].includes(g.group)) bad(w, `group "${g.group}"`)
       sources(w, g.sources)
     }
 

@@ -781,5 +781,173 @@
     "retrieved": "2026-12-14"
    }
   ]
+ },
+ {
+  "id": "shell-blank-space",
+  "group": "shell",
+  "title": "Leave a blank space for the photo and name",
+  "text": "The factory print should be blank wherever your printer will add something. Dye-sublimation colour soaks into the card and white is the bare card, so a photo printed over a factory colour only gets darker. The Layout step can show the factory print and the on-site print separately, and warns when the two collide.",
+  "sources": [
+   {
+    "title": "Select printer ribbons based on application (Campus ID News, 27 June 2008)",
+    "url": "https://www.campusidnews.com/select-printer-ribbons-based-on-application/",
+    "retrieved": "2026-12-15",
+    "note": "Trade press, quoting an Evolis product manager."
+   },
+   {
+    "title": "My printer isn't working: half-printed cards (Magicard, archived copy)",
+    "url": "http://web.archive.org/web/20260216091226/https://magicard.com/my-printer-isnt-working-half-printed-cards/",
+    "retrieved": "2026-12-15"
+   },
+   {
+    "title": "What is dye sublimation printing (Magicard, archived copy)",
+    "url": "http://web.archive.org/web/20251118105745/https://magicard.com/what-is-dye-sublimation-printing/",
+    "retrieved": "2026-12-15"
+   }
+  ]
+ },
+ {
+  "id": "shell-surface",
+  "group": "shell",
+  "title": "Ask for a surface your printer can print on",
+  "text": "Tell the supplier which kind of printer you will use. Card printer makers ask for a polished PVC surface, or a polished PVC overlaminate, for direct-to-card printing, and a smooth polished or satin surface for retransfer. Entrust lists varnished and matte cards among those to test before choosing. One card manufacturer says the overlay it laminates over offset print is what lets the card be personalised later. Ask for printed samples and run them through your own printer before the full order.",
+  "sources": [
+   {
+    "title": "Card design guide, Sigma DS4 direct-to-card printer (Entrust, 2022, archived copy)",
+    "url": "http://web.archive.org/web/20240611103035/https://www.entrust.com/sites/default/files/documentation/buyersguide/card-design-guide-sigma-ds4-bg.pdf",
+    "retrieved": "2026-12-15"
+   },
+   {
+    "title": "FARGO DTC1250e, DTC1000Me, DTC4250e and DTCii card printer user guide, PLT-01668 v1.2 (HID, 2016, copy hosted by a reseller)",
+    "url": "https://cdn.shopify.com/s/files/1/0420/6310/2120/files/HID_Fargo_DTC1250e_User_Guide.pdf",
+    "retrieved": "2026-12-15"
+   },
+   {
+    "title": "Card stock requirements guide, Artista CR805, CR825 and CR875 retransfer printers, 527944-001 Rev. C (Entrust, 2021, archived copy)",
+    "url": "http://web.archive.org/web/20220816212328/https://www.entrust.com/-/media/documentation/productsupport/527944-001b_cr_desktopretransfer_cardstock_requirements.pdf",
+    "retrieved": "2026-12-15"
+   },
+   {
+    "title": "Offset printing (A3M)",
+    "url": "https://www.a3m.eu/en/offset-printing",
+    "retrieved": "2026-12-15"
+   }
+  ]
+ },
+ {
+  "id": "shell-no-overcoat",
+  "group": "shell",
+  "title": "Do not make the pre-printed cards on a card printer",
+  "text": "A card printer finishes each card with a clear overcoat that seals it. Magicard says that if such a card is printed again, the dye film sticks to the overcoat and tears. Cards meant for a second printing should come from a card manufacturer.",
+  "sources": [
+   {
+    "title": "Why does my dye film tear? (Magicard, archived copy)",
+    "url": "http://web.archive.org/web/20260216081259/https://magicard.com/why-does-my-dye-film-tear/",
+    "retrieved": "2026-12-15"
+   }
+  ]
+ },
+ {
+  "id": "shell-clearance",
+  "group": "shell",
+  "title": "Leave room for the two prints to drift",
+  "text": "The factory print shifts a little from card to card, and your printer places its image separately. Thales gives 2 mm from pre-printed data, and 2.5 mm from the card edge, as example limits for dye-sublimation printing on its PVC cards. Direct-to-card printers cannot print to the card edge at all. The on-site printing package includes an alignment test to print on one real card first.",
+  "sources": [
+   {
+    "title": "Technical and quality card guide (Thales, March 2023)",
+    "url": "https://cpl.thalesgroup.com/sites/default/files/content/brochures/field_document/2023-03/technical-and-quality-card-guide.pdf",
+    "retrieved": "2026-12-15",
+    "note": "Given by Thales as an example of the limits for its own PVC smart cards."
+   },
+   {
+    "title": "Card design guide, Sigma DS4 direct-to-card printer (Entrust, 2022, archived copy)",
+    "url": "http://web.archive.org/web/20240611103035/https://www.entrust.com/sites/default/files/documentation/buyersguide/card-design-guide-sigma-ds4-bg.pdf",
+    "retrieved": "2026-12-15"
+   },
+   {
+    "title": "Card print quality: direct-to-card and retransfer card printers, white paper (Zebra, 2019)",
+    "url": "https://www.zebra.com/content/dam/zebra_dam/en/white-paper/card-print-quality-white-paper-en-us.pdf",
+    "retrieved": "2026-12-15"
+   }
+  ]
+ },
+ {
+  "id": "shell-black-only",
+  "group": "shell",
+  "title": "Black-only personalisation costs least",
+  "text": "If you add only black text and a barcode, a monochrome ribbon is far cheaper than a colour one: HID lists 3,000 prints for a black resin ribbon against 500 for a full-colour ribbon on the same printer, and Evolis describes monochrome printing as very cost-competitive for personalising pre-printed cards. A colour photo needs a colour ribbon. A half-panel ribbon, which prints colour on only part of the card, sits in between.",
+  "sources": [
+   {
+    "title": "Evolis ribbons brochure (Evolis, 12/2024, copy hosted by a reseller)",
+    "url": "https://cdn.aptika.com/pdf/evolis-brochure-ribbons-eng.pdf",
+    "retrieved": "2026-12-15"
+   },
+   {
+    "title": "FARGO DTC1500 FAQ (HID, October 2017, copy hosted by a reseller)",
+    "url": "https://cdn.shopify.com/s/files/1/0276/5945/files/DTC1500_FAQ.pdf",
+    "retrieved": "2026-12-15"
+   },
+   {
+    "title": "My printer isn't working: half-printed cards (Magicard, archived copy)",
+    "url": "http://web.archive.org/web/20260216091226/https://magicard.com/my-printer-isnt-working-half-printed-cards/",
+    "retrieved": "2026-12-15"
+   }
+  ]
+ },
+ {
+  "id": "shell-stock-control",
+  "group": "shell",
+  "title": "Treat the pre-printed cards like blank cheques",
+  "text": "A card with your design and no name is most of the way to a pass. Keep the stock locked away with a short list of people who may take it, log what goes out, and count spoiled cards as carefully as good ones so that a missing card cannot be passed off as a misprint. Record the destruction of rejects.",
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard (2025), section B.5",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-15",
+    "note": "Written for driving licences; applied to staff badges by analogy."
+   },
+   {
+    "title": "NIST SP 800-79-2, Guidelines for the Authorization of PIV Card Issuers (2015), control FP-8",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-79-2.pdf",
+    "retrieved": "2026-12-15",
+    "note": "Written for US federal card issuers."
+   },
+   {
+    "title": "Locking consumables (Campus ID News, 24 November 2015)",
+    "url": "https://www.campusidnews.com/locking-consumables/",
+    "retrieved": "2026-12-15",
+    "note": "Trade press."
+   },
+   {
+    "title": "Protect and manage your ID consumables with a SecureVault or a secure process (Campus ID News, 7 October 2005)",
+    "url": "https://www.campusidnews.com/protect-and-manage-your-id-consumables-with-a-securevault-or-a-secure-process/",
+    "retrieved": "2026-12-15",
+    "note": "Trade press."
+   }
+  ]
+ },
+ {
+  "id": "shell-minimums",
+  "group": "shell",
+  "title": "Expect a minimum order and a wait",
+  "text": "Published minimums for custom pre-printed cards run from a few hundred to a few thousand. Hirsch asks for at least 1,000 cards and five to six weeks after artwork approval for offset-printed proximity cards. HID's 2019 brochure lists 1,000 cards and six to eight weeks for cards with a foil built in and a security pre-print. One reseller gives 500 cards as its minimum. Order enough to cover new starters and replacements until the next run.",
+  "sources": [
+   {
+    "title": "Hirsch proximity card custom art ordering guide",
+    "url": "https://go.hirschsecure.com/hubfs/PACs/Credentials/Hirsch-Proximity-Card-Custom-Art-Ordering-Guide.pdf",
+    "retrieved": "2026-12-15"
+   },
+   {
+    "title": "Visual Security Solutions: holographic foil cards and high security overlaminates (HID, 2019, copy hosted by a reseller)",
+    "url": "https://landing.jobrien.com/hubfs/Content%20-%20ID%20Card%20Printer%20and%20Supplies/Fargo%20HID%20Content/FARGO%20Technical%20Documents/FARGO%20Visual%20Security%20Brochure.pdf",
+    "retrieved": "2026-12-15"
+   },
+   {
+    "title": "Pre-printed cards (ID Wholesaler learning centre)",
+    "url": "https://www.idwholesaler.com/learning-center/pre-printed-cards-2",
+    "retrieved": "2026-12-15",
+    "note": "Reseller."
+   }
+  ]
  }
 ]

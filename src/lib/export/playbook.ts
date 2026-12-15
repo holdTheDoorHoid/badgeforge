@@ -26,19 +26,23 @@ import {
   rgb,
   type PDFEmbeddedPage,
   type PDFFont,
+  type PDFImage,
   type PDFPage,
 } from 'pdf-lib'
 import { guidance, guidanceFor, type Guidance } from '../data'
 import { CR80, cardSize } from '../model/card'
 import { KIND_LABEL } from '../model/templates'
 import type { BadgeKind, Design, SideId, Source } from '../model/types'
-import { hexToRgb, readableOn } from '../render/colour'
-import { sidePrims, type RenderCtx } from '../render/elements'
+import { contrast, hexToRgb, mix, readableOn } from '../render/colour'
+import { twoStage } from '../engine/routes'
+import { addedOnSite, fillTemplate, layoutText, sidePrims, type RenderCtx } from '../render/elements'
 import type { FontSet } from '../render/fonts'
 import { rectPath } from '../render/path'
 import { buildPdf, type PdfOpts, type PdfPage } from '../render/pdf'
 import { isHolo, layerInfo, type ExportLayer, type Prim } from '../render/prims'
-import { checkpoints, TOOL_LABEL, type Box, type CheckPoint, type CheckTool } from './checks'
+import { checkpoints, TOOL_LABEL, withoutSecrets, type Box, type CheckPoint, type CheckTool } from './checks'
+
+export { withoutSecrets }
 
 export type Edition = 'guard' | 'supervisor'
 
@@ -76,21 +80,6 @@ const KIND_RULE: Record<BadgeKind, string> = {
   temporary: 'A short-term stand-in, for example when someone’s own badge is missing or not yet made. Check the date: it is valid for a short time only.',
 }
 
-/** The design with every restricted check removed, for pictures in the guard copy. */
-export function withoutSecrets(design: Design): Design {
-  const d = structuredClone(design)
-  for (const side of ['front', 'back'] as SideId[]) {
-    d.sides[side] = d.sides[side]
-      .filter((e) => e.type !== 'mark')
-      .map((e) => {
-        if (e.type === 'microtext') return { ...e, deliberateError: '', errorAt: undefined }
-        if (e.type === 'hologram' && e.art) return { ...e, art: { ...e.art, ringError: '', covert: '', nanotext: '' } }
-        return e
-      })
-  }
-  return d
-}
-
 const sidesOf = (d: Design): SideId[] => (d.card.sides === 2 ? ['front', 'back'] : ['front'])
 
 /** How the special layers are drawn in each picture. `undefined` leaves a layer out. */
@@ -120,6 +109,9 @@ class Layout {
   readonly pages: { page: PDFPage; section: string }[] = []
   private charset: Set<number>
   section = ''
+  /** Colour of headings, bullets and numbered discs: the brand colour when it is dark enough to read. */
+  accent = NAVY
+  pale = PALE
 
   constructor(
     readonly pdf: PDFDocument,
@@ -229,7 +221,7 @@ class Layout {
 
   heading(text: string, size = 20) {
     this.ensure(size * 2.4)
-    this.line(text, this.M, this.y, size, { font: this.bold, color: NAVY })
+    this.line(text, this.M, this.y, size, { font: this.bold, color: this.accent })
     this.y += size * 1.5
   }
 
@@ -260,7 +252,7 @@ class Layout {
   disc(cx: number, cyTop: number, label: string, o: { r?: number; fill?: string } = {}) {
     const r = o.r ?? 8
     this.page.drawCircle({ x: cx, y: this.H - cyTop, size: r + 1.1, color: rgb(1, 1, 1) })
-    this.page.drawCircle({ x: cx, y: this.H - cyTop, size: r, color: this.colour(o.fill ?? NAVY) })
+    this.page.drawCircle({ x: cx, y: this.H - cyTop, size: r, color: this.colour(o.fill ?? this.accent) })
     const size = label.length > 2 ? r * 0.9 : r * 1.15
     const w = this.width(label, size, this.bold)
     this.page.drawText(label, { x: cx - w / 2, y: this.H - cyTop - size * 0.36, size, font: this.bold, color: rgb(1, 1, 1) })
@@ -277,7 +269,7 @@ class Layout {
     const h = 13 + this.block(text, 0, 0, w, 9.6, { draw: false })
     this.ensure(h + 6)
     if (o.number) this.disc(x + 6, this.y + 5.5, o.number, { r: 6 })
-    else this.page.drawCircle({ x: x + 5, y: this.H - this.y - 5.5, size: 2, color: this.colour(NAVY) })
+    else this.page.drawCircle({ x: x + 5, y: this.H - this.y - 5.5, size: 2, color: this.colour(this.accent) })
     this.line(title, x + 16, this.y, 10.3, { font: this.bold })
     this.block(text, x + 16, this.y + 13.5, w, 9.6, { color: '#2c3440' })
     this.y += h + 7
@@ -390,6 +382,35 @@ export async function playbookPdf(input: PlaybookInput): Promise<Uint8Array> {
   const [W, H] = input.paper === 'letter' ? [612, 792] : [595.28, 841.89]
   const L = new Layout(pdf, font, bold, W, H)
 
+  // --- Brand: the organisation's own colour and logo, where they stay readable ----------------
+  const brandHex = /^#[0-9a-f]{6}$/i.test(truth.brand?.primary ?? '') ? truth.brand!.primary : NAVY
+  // Headings and discs carry white or sit on white, so a pale brand colour falls back to navy.
+  if (contrast(brandHex, '#ffffff') >= 4.5) {
+    L.accent = brandHex
+    L.pale = mix(brandHex, '#ffffff', 0.93)
+  }
+  const accentHex = /^#[0-9a-f]{6}$/i.test(truth.brand?.accent ?? '') ? truth.brand!.accent : brandHex
+  let logo: { img: PDFImage; w: number; h: number } | undefined
+  const logoAsset = truth.brand?.logo ? truth.assets[truth.brand.logo] : undefined
+  if (logoAsset?.dataUrl) {
+    try {
+      const r = await input.image(logoAsset.dataUrl, { grey: false })
+      const img = r.kind === 'jpg' ? await pdf.embedJpg(r.bytes) : await pdf.embedPng(r.bytes)
+      logo = { img, w: img.width, h: img.height }
+    } catch {
+      // A logo that cannot be read is left out; the playbook is still complete without it.
+    }
+  }
+  /** Draws the logo inside a box, keeping its shape. `align` is where it sits across the box. */
+  const drawLogo = (x: number, yTop: number, boxW: number, boxH: number, align: 'left' | 'right' | 'centre' = 'centre') => {
+    if (!logo) return
+    const k = Math.min(boxW / logo.w, boxH / logo.h)
+    const w = logo.w * k
+    const h = logo.h * k
+    const dx = align === 'left' ? 0 : align === 'right' ? boxW - w : (boxW - w) / 2
+    L.page.drawImage(logo.img, { x: x + dx, y: H - yTop - (boxH - h) / 2 - h, width: w, height: h })
+  }
+
   // --- Card pictures: every side of every design, in each way it needs to be seen -------------
   const others = (input.others ?? []).map((d) => (supervisor ? d : withoutSecrets(d)))
   const wanted: { key: string; page: PdfPage; spotAs: (l: ExportLayer) => string | undefined }[] = []
@@ -424,13 +445,20 @@ export async function playbookPdf(input: PlaybookInput): Promise<Uint8Array> {
 
   // ============================== Cover ==============================
   L.newPage('')
-  const brandHex = truth.brand?.primary ?? NAVY
   L.rect(0, 0, W, 150, { fill: brandHex })
+  L.rect(0, 150, W, 5, { fill: accentHex })
   const on = readableOn(brandHex)
+  if (logo) {
+    // A white panel, because a logo drawn for a white page may vanish on the brand colour.
+    const pw = 132
+    const ph = 86
+    L.page.drawRectangle({ x: W - L.M - pw, y: H - 32 - ph, width: pw, height: ph, color: rgb(1, 1, 1) })
+    drawLogo(W - L.M - pw + 10, 32 + 8, pw - 20, ph - 16)
+  }
   L.line(org || 'Security', L.M, 46, 12, { font: bold, color: on })
   L.line('Badge checking playbook', L.M, 70, 30, { font: bold, color: on })
   L.line(`${truth.name}  ·  ${KIND_LABEL[kind]} pass`, L.M, 112, 13, { color: on })
-  L.y = 172
+  L.y = 177
   if (supervisor) {
     L.rect(L.M, L.y, L.inner, 58, { fill: '#fbe9e7', stroke: BAD })
     L.line('SUPERVISOR COPY: RESTRICTED', L.M + 12, L.y + 10, 12, { font: bold, color: BAD })
@@ -462,7 +490,7 @@ export async function playbookPdf(input: PlaybookInput): Promise<Uint8Array> {
   if (supervisor) contents.push(`Supervisors only: ${secret.length} hidden check${secret.length === 1 ? '' : 's'}`)
   contents.push('Where the advice comes from')
   for (const c of contents) {
-    L.page.drawCircle({ x: L.M + 5, y: H - L.y - 5, size: 2, color: L.colour(NAVY) })
+    L.page.drawCircle({ x: L.M + 5, y: H - L.y - 5, size: 2, color: L.colour(L.accent) })
     L.line(c, L.M + 16, L.y, 10.5)
     L.y += 16
   }
@@ -470,78 +498,228 @@ export async function playbookPdf(input: PlaybookInput): Promise<Uint8Array> {
   L.block(`Edition of ${input.date}. It describes the pass as designed on that date; print a new edition whenever the design changes. Made with badgeforge from the design file, so the positions and wording match the artwork sent to the printer.`, L.M, L.y, L.inner, 8.5, { color: MUTED })
 
   // ============================== Cheat sheet ==============================
+  // One page, whatever the design. The list of checks is measured first, and the page is laid
+  // out more tightly (smaller card, more columns, shorter wording) until it fits.
   L.newPage('Cheat sheet')
   L.heading('Cheat sheet')
-  L.para(`${truth.name}. Four steps, in this order, every time.`, { size: 10.5, color: MUTED, gap: 8 })
-  {
-    const steps = guidanceFor('routine').slice(0, 4)
-    const gap = 8
-    const bw = (L.inner - gap * 3) / 4
-    const bh = 92
-    steps.forEach((g, i) => {
-      const x = L.M + i * (bw + gap)
-      L.rect(x, L.y, bw, bh, { fill: PALE, stroke: LINE })
-      L.disc(x + 15, L.y + 15, String(i + 1), { r: 8 })
-      L.line(g.title.toUpperCase(), x + 29, L.y + 9, 11.5, { font: bold, color: NAVY })
-      L.block(g.text, x + 8, L.y + 30, bw - 16, 7.6, { color: '#2c3440', lead: 1.28 })
-    })
-    L.y += bh + 14
-  }
+  if (logo) drawLogo(W - L.M - 110, L.M + 14, 110, 30, 'right')
   const glance = open.filter((c) => c.level === 1)
+  // Tilting is only a step when something on this pass changes when it is tilted.
+  const routine = guidanceFor('routine')
+    .slice(0, 4)
+    .filter((g) => g.id !== 'routine-tilt' || glance.some((c) => c.tool === 'tilt'))
+  L.para(`${truth.name}. ${routine.length === 4 ? 'Four' : 'Three'} steps, in this order, every time.`, { size: 10.5, color: MUTED, gap: 8 })
   {
-    const sides = sidesOf(shown)
-    const gap = 30
-    const maxH = glance.length > 6 ? 210 : 250
-    const s = Math.min((L.inner * 0.9 - gap * (sides.length - 1)) / (card.w * sides.length), maxH / card.h)
-    const total = card.w * s * sides.length + gap * (sides.length - 1)
-    let x = L.M + (L.inner - total) / 2
-    const top = L.y
-    for (const side of sides) {
-      L.card(pic(side), card, x, top, card.w * s, undefined, { rounded: true })
-      const placed: { x: number; y: number }[] = []
-      for (const c of glance.filter((g) => g.side === side && g.box && g.view !== 'tilted' && g.box.w * g.box.h < 0.6 * card.w * card.h)) {
-        const b = c.box!
-        let px = x + Math.min(Math.max(b.x + Math.min(b.w / 2, 6), 3), card.w - 3) * s
-        const py = top + Math.min(Math.max(b.y + b.h / 2, 3), card.h - 3) * s
-        while (placed.some((p) => Math.hypot(p.x - px, p.y - py) < 19)) px += 19
-        placed.push({ x: px, y: py })
-        L.disc(px, py, label.get(c.id)!, { r: 8.5, fill: BAD })
-      }
-      L.line(side === 'front' ? 'Front' : 'Back', x, top + card.h * s + 5, 8.5, { color: MUTED })
-      x += card.w * s + gap
+    // Several of the same thing (three stock holograms, say) share one line of the list.
+    const rowsBy = new Map<string, { ids: string[]; c: CheckPoint }>()
+    for (const c of glance) {
+      const key = `${c.title}|${c.genuine}`
+      const row = rowsBy.get(key)
+      if (row) row.ids.push(label.get(c.id)!)
+      else rowsBy.set(key, { ids: [label.get(c.id)!], c })
     }
-    L.y = top + card.h * s + 24
-  }
-  {
-    // The at-a-glance checks, in two columns.
-    const colW = (L.inner - 18) / 2
-    const rows = glance.map((c) => ({ c, h: 13 + L.block(c.genuine, 0, 0, colW - 24, 8.6, { draw: false, lead: 1.3 }) + 6 }))
-    const half = Math.ceil(rows.length / 2)
-    const top = L.y
-    let maxY = top
-    rows.forEach((r, i) => {
-      const col = i < half ? 0 : 1
-      if (i === half) L.y = top
-      const x = L.M + col * (colW + 18)
-      L.disc(x + 8, L.y + 7, label.get(r.c.id)!, { r: 7, fill: BAD })
-      L.line(r.c.title, x + 22, L.y + 1, 10, { font: bold })
-      const tw = L.width(L.clean(r.c.title), 10, bold)
-      L.line(TOOL_LABEL[r.c.tool].toUpperCase(), x + 28 + tw, L.y + 2.6, 7, { font: bold, color: MUTED })
-      L.block(r.c.genuine, x + 22, L.y + 14, colW - 24, 8.6, { color: '#2c3440', lead: 1.3 })
-      L.y += r.h
-      maxY = Math.max(maxY, L.y)
-    })
-    L.y = maxY + 4
-  }
-  {
+    const rows = [...rowsBy.values()]
     const closer = open.filter((c) => c.level > 1)
-    if (closer.length) {
-      const tools = [...new Set(closer.map((c) => TOOL_LABEL[c.tool].replace(/^[A-Z](?=[a-z])/, (m) => m.toLowerCase())))]
-      L.para(`Still not sure? ${closer.length} closer check${closer.length === 1 ? '' : 's'} follow${closer.length === 1 ? 's' : ''} in this playbook (${tools.join(', ')}): numbers ${label.get(closer[0].id)} to ${label.get(closer[closer.length - 1].id)}.`, { size: 9.5, color: MUTED })
+    const tools = [...new Set(closer.map((c) => TOOL_LABEL[c.tool].replace(/^[A-Z](?=[a-z])/, (m) => m.toLowerCase())))]
+    const closerText = closer.length
+      ? `Still not sure? ${closer.length} closer check${closer.length === 1 ? '' : 's'} follow${closer.length === 1 ? 's' : ''} in this playbook (${tools.join(', ')}): number${closer.length === 1 ? '' : 's'} ${label.get(closer[0].id)}${closer.length === 1 ? '' : ` to ${label.get(closer[closer.length - 1].id)}`}.`
+      : ''
+    const closerH = closerText ? L.block(closerText, 0, 0, L.inner, 9, { draw: false }) + 8 : 0
+    const boxH = 54
+    const sides = sidesOf(shown)
+    const first = (text: string) => {
+      const one = /^.*?[.!?](?=\s|$)/.exec(text)?.[0] ?? text
+      return one
     }
-    const bh = 54
-    const yb = Math.max(L.y + 4, L.bottom - bh)
-    L.rect(L.M, yb, L.inner, bh, { fill: '#fbe9e7', stroke: BAD })
+
+    interface Plan {
+      steps: number
+      card: number
+      cols: number
+      body: 'full' | 'first' | 'none'
+    }
+    const plans: Plan[] = [
+      { steps: 92, card: glance.length > 6 ? 210 : 250, cols: 2, body: 'full' },
+      { steps: 92, card: 190, cols: 2, body: 'first' },
+      { steps: 84, card: 165, cols: 3, body: 'first' },
+      { steps: 84, card: 150, cols: 3, body: 'none' },
+      { steps: 84, card: 125, cols: 4, body: 'none' },
+    ]
+    const colGap = 16
+    const startY = L.y
+    const layout = (p: Plan) => {
+      const s = Math.min((L.inner * 0.9 - 30 * (sides.length - 1)) / (card.w * sides.length), p.card / card.h)
+      const cardTop = startY + p.steps + 14
+      const listTop = cardTop + card.h * s + 24
+      const colW = (L.inner - colGap * (p.cols - 1)) / p.cols
+      const r = p.cols > 2 ? 6 : 7
+      const titleSize = p.cols > 2 ? 9 : 10
+      const bodySize = p.cols > 2 ? 7.8 : 8.6
+      const items = rows.map((row) => {
+        const tx = row.ids.length * (2 * r + 2) + 6
+        const textW = colW - tx
+        const titleLines = L.wrap(row.c.title, titleSize, textW, bold)
+        const tag = TOOL_LABEL[row.c.tool].toUpperCase()
+        const lastW = L.width(titleLines[titleLines.length - 1] ?? '', titleSize, bold)
+        // The tool goes after the title when there is room on the line, otherwise on its own line.
+        const tagInline = lastW + 6 + L.width(tag, 6.8, bold) <= textW
+        const source = row.c.short ?? row.c.genuine
+        const body = p.body === 'full' ? source : p.body === 'first' ? first(source) : ''
+        const titleH = titleLines.length * titleSize * 1.22 + (tagInline ? 0 : 8.5)
+        const bodyH = body ? L.block(body, 0, 0, textW, bodySize, { draw: false, lead: 1.3 }) : 0
+        return { row, tx, textW, titleLines, tag, tagInline, lastW, body, titleH, bodyH, h: titleH + bodyH + (body ? 7 : 5) }
+      })
+      // The shortest column height that takes every row, in order, in the columns allowed.
+      const total = items.reduce((n, it) => n + it.h, 0)
+      const colsNeeded = (limit: number) => {
+        let cols = 1
+        let y = 0
+        for (const it of items) {
+          if (y > 0 && y + it.h > limit) {
+            cols++
+            y = 0
+          }
+          y += it.h
+        }
+        return cols
+      }
+      let colH = Math.max(total / p.cols, ...items.map((it) => it.h), 1)
+      while (colsNeeded(colH) > p.cols) colH += 2
+      const floor = L.bottom - boxH - 8 - closerH
+      return { p, s, cardTop, listTop, colW, r, titleSize, bodySize, items, colH, floor, fits: listTop + colH <= floor }
+    }
+    const tried = plans.map(layout)
+    const lay = tried.find((t) => t.fits) ?? tried[tried.length - 1]
+
+    // The four steps.
+    {
+      const steps = routine
+      const gap = 8
+      const bw = (L.inner - gap * (steps.length - 1)) / steps.length
+      steps.forEach((g, i) => {
+        const x = L.M + i * (bw + gap)
+        L.rect(x, L.y, bw, lay.p.steps, { fill: L.pale, stroke: LINE })
+        L.disc(x + 15, L.y + 15, String(i + 1), { r: 8 })
+        L.line(g.title.toUpperCase(), x + 29, L.y + 9, 11.5, { font: bold, color: L.accent })
+        L.block(g.text, x + 8, L.y + 29, bw - 16, lay.p.steps < 90 ? 7.3 : 7.6, { color: '#2c3440', lead: 1.26 })
+      })
+    }
+
+    // The card, with a numbered disc on each thing to look at.
+    {
+      const s = lay.s
+      const gap = 30
+      const total = card.w * s * sides.length + gap * (sides.length - 1)
+      let x = L.M + (L.inner - total) / 2
+      const top = lay.cardTop
+      const r = lay.p.card >= 200 ? 8.5 : lay.p.card >= 160 ? 7.5 : 6.5
+      const d = 2 * r + 2
+      const tries = [[0, 0], [d, 0], [-d, 0], [0, d], [0, -d], [d, d], [-d, d], [d, -d], [-d, -d], [2 * d, 0], [-2 * d, 0], [0, 2 * d], [0, -2 * d]]
+      for (const side of sides) {
+        L.card(pic(side), card, x, top, card.w * s, undefined, { rounded: true })
+        const placed: { x: number; y: number }[] = []
+        const marked = glance.filter((g) => g.side === side && g.box && g.view !== 'tilted' && g.box.w * g.box.h < 0.6 * card.w * card.h)
+        const boxes = marked.map((c) => ({ c, b: c.box!, big: c.box!.w * s > 5 * r && c.box!.h * s > 5 * r }))
+        // Lettering, codes and small pictures on the card: a marker should not sit on these either.
+        const ink: Box[] = shown.sides[side]
+          .filter((e) => !e.hidden && !e.rot && e.layer !== 'uv')
+          .flatMap((e): Box[] => {
+            if (e.type === 'text') {
+              const lines = layoutText(e, fillTemplate(e.text, { design: shown }), input.fonts).lines
+              if (!lines.length) return []
+              const x0 = Math.min(...lines.map((l) => l.x))
+              const x1 = Math.max(...lines.map((l) => l.x + l.width))
+              return [{ x: e.x + x0, y: e.y, w: x1 - x0, h: e.h }]
+            }
+            if (e.type === 'barcode' || e.type === 'image' || (e.type === 'photo' && e.ghost) || (e.type === 'hologram' && e.shape !== 'full-face')) return [{ x: e.x, y: e.y, w: e.w, h: e.h }]
+            return []
+          })
+        const hits = (q: { x: number; y: number }, b: Box) => q.x + r > x + b.x * s && q.x - r < x + (b.x + b.w) * s && q.y + r > top + b.y * s && q.y - r < top + (b.y + b.h) * s
+        for (const c of marked) {
+          const b = c.box!
+          const bx = x + Math.min(Math.max(b.x + Math.min(b.w / 2, 6), 3), card.w - 3) * s
+          const by = top + Math.min(Math.max(b.y + b.h / 2, 3), card.h - 3) * s
+          // The disc sits beside what it points at, not on it: just outside the nearest edge, or
+          // in a corner when the thing is large (a portrait). It stays on the card and off the
+          // other things being pointed at where it can.
+          const L0 = x + b.x * s
+          const T0 = top + b.y * s
+          const R0 = L0 + b.w * s
+          const B0 = T0 + b.h * s
+          const midY = Math.min(Math.max((T0 + B0) / 2, top + r), top + card.h * s - r)
+          const midX = Math.min(Math.max((L0 + R0) / 2, x + r), x + card.w * s - r)
+          const big = b.w * s > 5 * r && b.h * s > 5 * r
+          const beside = [
+            ...(big ? [{ x: L0 + r + 2, y: T0 + r + 2 }] : []),
+            { x: L0 - r - 2, y: midY },
+            { x: R0 + r + 2, y: midY },
+            { x: midX, y: T0 - r - 2 },
+            { x: midX, y: B0 + r + 2 },
+            { x: L0 - r - 2, y: T0 - r - 2 },
+            { x: R0 + r + 2, y: T0 - r - 2 },
+            { x: L0 - r - 2, y: B0 + r + 2 },
+            { x: R0 + r + 2, y: B0 + r + 2 },
+            { x: L0 + r, y: T0 - r - 2 },
+            { x: R0 - r, y: T0 - r - 2 },
+            { x: L0 + r, y: B0 + r + 2 },
+            { x: R0 - r, y: B0 + r + 2 },
+          ]
+          const onCard = (q: { x: number; y: number }) => q.x >= x + r && q.x <= x + card.w * s - r && q.y >= top + r && q.y <= top + card.h * s - r && placed.every((o) => Math.hypot(o.x - q.x, o.y - q.y) >= d)
+          const covers = (q: { x: number; y: number }) =>
+            boxes.some((o) => !(o.big && o.c === c) && q.x + r > x + o.b.x * s && q.x - r < x + (o.b.x + o.b.w) * s && q.y + r > top + o.b.y * s && q.y - r < top + (o.b.y + o.b.h) * s)
+          const onInk = (q: { x: number; y: number }) => ink.some((b) => hits(q, b))
+          const free =
+            beside.find((q) => onCard(q) && !covers(q) && !onInk(q)) ??
+            beside.find((q) => onCard(q) && !covers(q)) ??
+            beside.find(onCard) ??
+            tries.map(([dx, dy]) => ({ x: bx + dx, y: by + dy })).find(onCard)
+          const at = free ?? { x: bx, y: by }
+          placed.push(at)
+          L.disc(at.x, at.y, label.get(c.id)!, { r, fill: BAD })
+        }
+        L.line(side === 'front' ? 'Front' : 'Back', x, top + card.h * s + 5, 8.5, { color: MUTED })
+        x += card.w * s + gap
+      }
+    }
+
+    // The at-a-glance checks, in balanced columns. If even the tightest layout is too long,
+    // the list runs on to a second page instead of off the bottom of this one.
+    {
+      let top = lay.listTop
+      let limit = lay.fits ? lay.colH : lay.floor - lay.listTop
+      let col = 0
+      let y = 0
+      let lowest = top
+      for (const it of lay.items) {
+        if (y > 0 && y + it.h > limit + 0.01) {
+          col++
+          y = 0
+          if (col >= lay.p.cols) {
+            L.newPage('Cheat sheet')
+            L.line('Cheat sheet, continued', L.M, L.y, 14, { font: bold, color: L.accent })
+            top = L.y + 26
+            limit = L.bottom - top
+            col = 0
+            lowest = top
+          }
+        }
+        const x = L.M + col * (lay.colW + colGap)
+        const yy = top + y
+        it.row.ids.forEach((id, k) => L.disc(x + lay.r + 1 + k * (2 * lay.r + 2), yy + lay.r, id, { r: lay.r, fill: BAD }))
+        it.titleLines.forEach((t, k) => L.line(t, x + it.tx, yy + 1 + k * lay.titleSize * 1.22, lay.titleSize, { font: bold }))
+        const titleBottom = yy + 1 + it.titleLines.length * lay.titleSize * 1.22
+        if (it.tagInline) L.line(it.tag, x + it.tx + it.lastW + 6, titleBottom - lay.titleSize * 1.22 + lay.titleSize * 0.26, 6.8, { font: bold, color: MUTED })
+        else L.line(it.tag, x + it.tx, titleBottom, 6.8, { font: bold, color: MUTED })
+        if (it.body) L.block(it.body, x + it.tx, yy + 1 + it.titleH + 1.5, it.textW, lay.bodySize, { color: '#2c3440', lead: 1.3 })
+        y += it.h
+        lowest = Math.max(lowest, top + y)
+      }
+      L.y = lowest + 4
+    }
+
+    if (closerText) L.para(closerText, { size: 9, color: MUTED })
+    const yb = Math.max(L.y + 2, L.bottom - boxH)
+    L.rect(L.M, yb, L.inner, boxH, { fill: '#fbe9e7', stroke: BAD })
     L.line('Something wrong?', L.M + 10, yb + 8, 11, { font: bold, color: BAD })
     L.block('Stay calm and do not accuse. Keep the card in sight. No entry until it is settled. Do not block anyone who wants to leave. Call your supervisor.', L.M + 10, yb + 23, L.inner - 200, 8.8, { color: '#5a1711', lead: 1.3 })
     L.line('Supervisor / control room:', W - L.M - 180, yb + 10, 8.5, { font: bold, color: '#5a1711' })
@@ -592,7 +770,7 @@ export async function playbookPdf(input: PlaybookInput): Promise<Uint8Array> {
     L.ensure(height)
     const top = L.y
     // Heading row.
-    L.disc(L.M + 9, top + 8, label.get(c.id)!, { r: 9, fill: c.restricted ? BAD : NAVY })
+    L.disc(L.M + 9, top + 8, label.get(c.id)!, { r: 9, fill: c.restricted ? BAD : L.accent })
     L.line(c.title, L.M + 26, top + 1, 12.5, { font: bold })
     const tag = c.tool === 'lab' ? 'SPECIALIST' : `${TOOL_LABEL[c.tool].toUpperCase()}  ·  ${LEVEL_LABEL[c.level].toUpperCase()}`
     L.line(tag, W - L.M - L.width(tag, 7.5, bold), top + 4, 7.5, { font: bold, color: MUTED })
@@ -653,6 +831,15 @@ export async function playbookPdf(input: PlaybookInput): Promise<Uint8Array> {
   L.heading('Signs that a pass has been tampered with')
   L.para('A forger rarely makes a whole card. More often a real card is altered: a new photo over the old one, a changed date. These signs apply to any card.', { color: MUTED, gap: 10 })
   for (const g of guidanceFor('tamper')) L.point(g.title, g.text)
+  if (twoStage(truth)) {
+    // Which parts were added to this pass after the factory print: those are what a forger changes.
+    const added = [...new Set((['front', 'back'] as SideId[]).flatMap((sd) => truth.sides[sd].filter((e) => !e.hidden && addedOnSite(e, truth) && (e.type === 'text' || e.type === 'photo' || e.type === 'barcode')).map((e) => (e.type === 'photo' ? 'the photo' : e.type === 'barcode' ? 'the code' : `“${e.name.toLowerCase()}”`))))]
+    if (added.length)
+      L.point(
+        'On this pass',
+        `The background design is printed at the factory and is the same on every pass. ${added.slice(0, 6).join(', ')}${added.length > 6 ? ' and other details' : ''} ${added.length === 1 ? 'is' : 'are'} added afterwards for each person, so ${added.length === 1 ? 'that is' : 'those are'} what a forger would change. Look hardest there, and compare the background with a pass you know is genuine.`,
+      )
+  }
 
   // ============================== When a check fails ==============================
   L.y += 8
@@ -664,7 +851,7 @@ export async function playbookPdf(input: PlaybookInput): Promise<Uint8Array> {
     const fields = ['Supervisor or control room', 'Out of hours', 'Where a suspect card is handed in', 'Where incidents are recorded']
     const bh = 26 + fields.length * 22
     L.ensure(bh + 10)
-    L.rect(L.M, L.y, L.inner, bh, { fill: PALE, stroke: LINE })
+    L.rect(L.M, L.y, L.inner, bh, { fill: L.pale, stroke: LINE })
     L.line('At this site (fill in by hand)', L.M + 10, L.y + 9, 10.5, { font: bold })
     fields.forEach((f, i) => {
       const yy = L.y + 30 + i * 22

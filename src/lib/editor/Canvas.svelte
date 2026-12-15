@@ -6,6 +6,7 @@
   // move, Shift+arrows to resize) and with the number fields in the inspector.
   import { cardSize } from '../model/card'
   import type { Element } from '../model/types'
+  import { tick } from 'svelte'
   import { app } from '../state.svelte'
   import CardPreview from '../ui/CardPreview.svelte'
 
@@ -120,12 +121,18 @@
       app.commit()
     } else if (e.key === 'Delete' || e.key === 'Backspace') {
       e.preventDefault()
+      const all = [...document.querySelectorAll<SVGElement>('[data-el]')]
+      const next = all[all.findIndex((n) => n.dataset.el === el.id) - 1] ?? all[1]
       app.deleteElement(el.id)
+      next?.focus()
     } else if (e.key === 'Escape') {
       app.selected = null
     } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') {
       e.preventDefault()
       app.duplicateElement(el.id)
+      // Focus follows the copy, so the next key acts on it and not on the original.
+      const id = app.selected
+      void tick().then(() => document.querySelector<SVGElement>(`[data-el="${id}"]`)?.focus())
     } else if (e.key === ']') {
       app.reorder(el.id, 'up')
     } else if (e.key === '[') {
@@ -150,7 +157,7 @@
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="canvas" style:width={`${zoom * 100}%`} onpointerdown={() => (app.selected = null)}>
-  <CardPreview bind:svg side={app.side} view={app.view} pad={PAD} showInvisible label={`Editing the ${app.side} of the card`}>
+  <CardPreview bind:svg side={app.side} view={app.view} part={app.twoStage ? app.part : 'all'} pad={PAD} showInvisible label={`Editing the ${app.side} of the card`}>
     <g class="hits">
       {#each els as el (el.id)}
         <rect
@@ -164,6 +171,7 @@
           class:selected={el.id === app.selected}
           role="button"
           tabindex="0"
+          data-el={el.id}
           aria-label={`${el.name}, ${el.type}${el.locked ? ', locked' : ''}`}
           aria-pressed={el.id === app.selected}
           onpointerdown={(e) => down(e, el)}

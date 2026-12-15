@@ -3,7 +3,7 @@
 
 import { feature as featureById, pricing, tech as techById, type PricePoint } from '../data'
 import type { Basis, Design, Money } from '../model/types'
-import { routeSpec } from './routes'
+import { onsiteRoute, routeSpec, twoStage } from './routes'
 
 export interface PriceLine {
   id: string
@@ -83,6 +83,7 @@ export function estimate(design: Design): Estimate {
   const caveats: string[] = []
   // With no route chosen, price as a commercial manufacturer run: the middle of the range.
   const cls = spec.cls ?? 'commercial'
+  const two = twoStage(design)
 
   const base = pricing.base[cls]
   const priced = base.points.length > 0
@@ -95,7 +96,7 @@ export function estimate(design: Design): Estimate {
   }
   lines.push({
     id: 'base',
-    label: spec.desktop ? (cls === 'desktop-retransfer' ? 'Ribbon and film' : cls === 'desktop-laser' ? 'Running cost' : 'Ribbon or ink') : design.card.sides === 2 ? 'Card printed both sides' : 'Card printed one side',
+    label: spec.desktop ? (cls === 'desktop-retransfer' ? 'Ribbon and film' : cls === 'desktop-laser' ? 'Running cost' : 'Ribbon or ink') : `${two ? 'Pre-printed card without names,' : 'Card'} printed ${design.card.sides === 2 ? 'both sides' : 'one side'}`,
     perCard: baseMoney,
     note: baseNote,
   })
@@ -139,7 +140,19 @@ export function estimate(design: Design): Estimate {
     lines.push(line)
   }
 
-  if (!spec.desktop && cls !== 'bureau') {
+  const site = two ? routeSpec(onsiteRoute(design)) : null
+  if (site) {
+    // Second stage: the organisation's own printer adds the names and photos.
+    const siteCls = site.cls!
+    const sb = pricing.base[siteCls]
+    const money: Money | undefined = site.printer?.costPerCard ?? (sb.points.length ? { ...atQuantity(sb.points, q), basis: sb.basis } : undefined)
+    lines.push({
+      id: 'onsite',
+      label: `Adding names and photos on site (${siteCls === 'desktop-retransfer' ? 'ribbon and film' : 'ribbon or ink'})`,
+      perCard: money,
+      note: `${site.printer?.costPerCard?.note ?? sb.note} The figure is the supplies cost for one full-colour side.`,
+    })
+  } else if (!spec.desktop && cls !== 'bureau') {
     const pz = pricing.personalisation
     lines.push({ id: 'personalisation', label: 'Printing each person’s name and photo', perCard: pz, note: pz ? pz.note : 'Quote only. Many organisations buy pre-printed cards and add names and photos on their own desktop printer.' })
   }
@@ -157,9 +170,11 @@ export function estimate(design: Design): Estimate {
   if (spec.desktop && !design.ownsPrinter) {
     hardware = spec.printer?.price ?? pricing.printerHardware[cls]
   }
+  if (site && !design.ownsPrinter) hardware = site.printer?.price ?? pricing.printerHardware[site.cls!]
 
   caveats.push('Shipping, taxes and reader or software costs are not included.')
   if (lines.some((l) => !l.perCard && !l.setup)) caveats.push('Items marked "quote only" have no public price and are not in the total, so the real cost is higher.')
+  if (two) caveats.push('Cards are made in two stages: the supplier’s price is for cards without names, and the on-site line is your own printing.')
   if (design.route.kind === 'undecided') caveats.push('No production route chosen yet, so this assumes a card manufacturer.')
 
   const unpriced = lines.filter((l) => !l.perCard && !l.setup).length
@@ -169,6 +184,8 @@ export function estimate(design: Design): Estimate {
 /** The one-line cost shown in summaries: says so when part or all of the cost is unknown. */
 export function headline(e: Estimate): string {
   if (e.total.high === 0) return e.unpriced ? 'Quote only' : '$0.00'
+  // With most of the lines unpriced, a figure would read as the price when it is a small part of it.
+  if (e.unpriced > e.lines.length - e.unpriced) return 'Quote only'
   return formatMoney(e.effectivePerCard, { perCard: true }) + (e.unpriced ? ' + quotes' : '')
 }
 

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { guidanceFor, manufacturers, printers, ROUTE_CLASS_HELP, ROUTE_CLASS_LABEL } from '../data'
   import { formatMoney } from '../engine/pricing'
+  import { onsiteRoute, routeSpec } from '../engine/routes'
   import type { Manufacturer, Route, RouteClass } from '../model/types'
   import { KIND_LABEL, template as templateById } from '../model/templates'
   import { app } from '../state.svelte'
@@ -29,6 +30,7 @@
     if (m.leadTimeUnit === 'calendar') return `${span} days (about ${Math.round(a / 7) === Math.round(b / 7) ? Math.round(a / 7) : `${Math.round(a / 7)} to ${Math.round(b / 7)}`} weeks)`
     return `${span} days (working or calendar days not stated)`
   }
+  const REGION: Record<string, string> = { 'north-america': 'North America', europe: 'Europe', uk: 'United Kingdom', 'asia-pacific': 'Asia Pacific', 'latin-america': 'Latin America', 'middle-east-africa': 'Middle East and Africa', global: 'Worldwide', unknown: 'Location not stated' }
   const regions = $derived([...new Set(manufacturers.map((m) => m.region))].sort())
   const makers = $derived(manufacturers.filter((m) => region === 'any' || m.region === region || m.region === 'global'))
 
@@ -43,13 +45,17 @@
     const q = app.design.quantity
     if (q <= 50) return 'For a few dozen cards, an online print bureau is usually cheapest: no equipment, and you can reorder singles for new starters.'
     if (q <= 1500) return 'At this size most organisations print in-house on a desktop printer, so that new starters and replacements get a card the same day. Blank cards with the chip already inside can be bought in boxes.'
-    return 'At this volume, having a manufacturer pre-print the secure background (special inks, hologram, microtext) and then adding each person’s name and photo on a desktop printer gives the best security for the money.'
+    return 'At this volume, having a manufacturer pre-print the secure background (special inks, hologram, microtext) and then adding each person’s name and photo on a desktop printer gives the best security for the money. Choose “Order from a manufacturer”, then “We do, on site”.'
   })
 
   const kind = $derived(app.design.kind ?? 'staff')
   const tpl = $derived(templateById(app.design.template))
   // Open the gallery for a design nobody has touched yet; afterwards it stays out of the way.
   let galleryOpen = $state(!app.canUndo && app.design.features.length === 0)
+
+  const onsite = $derived(app.design.personalise === 'onsite')
+  const siteRoute = $derived(onsiteRoute(app.design))
+  const siteSpec = $derived(routeSpec(siteRoute))
 
   const selectedPrinter = $derived(route.kind === 'printer' ? app.spec.printer : undefined)
   const selectedMaker = $derived(route.kind === 'manufacturer' ? app.spec.manufacturer : undefined)
@@ -133,9 +139,9 @@
 
   <div class="stack" role="radiogroup" aria-label="Production route">
     <h3>Production route</h3>
-    <p class="small suggestion"><strong>For {app.design.quantity.toLocaleString()} cards:</strong> {suggestion}</p>
+    <p class="small suggestion"><strong>For {app.design.quantity === 1 ? '1 card' : `${app.design.quantity.toLocaleString()} cards`}:</strong> {suggestion}</p>
 
-    <OptionCard selected={mode === 'desktop'} onselect={() => mode !== 'desktop' && pick({ kind: 'generic', cls: 'desktop-dtc' })} title="Print them myself on a desktop card printer">
+    <OptionCard selected={mode === 'desktop'} onselect={() => mode !== 'desktop' && pick(app.routeFor('desktop') ?? { kind: 'generic', cls: 'desktop-dtc' })} title="Print them myself on a desktop card printer">
       A machine about the size of a shoebox that prints one card at a time. Best when you issue cards regularly.
     </OptionCard>
     {#if mode === 'desktop'}
@@ -183,7 +189,7 @@
       </div>
     {/if}
 
-    <OptionCard selected={mode === 'supplier'} onselect={() => mode !== 'supplier' && pick({ kind: 'generic', cls: 'commercial' })} title="Order from a manufacturer or print bureau">
+    <OptionCard selected={mode === 'supplier'} onselect={() => mode !== 'supplier' && pick(app.routeFor('supplier') ?? { kind: 'generic', cls: app.design.quantity <= 100 ? 'bureau' : 'commercial' })} title="Order from a manufacturer or print bureau">
       You send files; they send cards. Needed for holograms, special inks and anything else a desktop printer cannot do.
     </OptionCard>
     {#if mode === 'supplier'}
@@ -220,7 +226,7 @@
             <select bind:value={region}>
               <option value="any">Anywhere</option>
               {#each regions as r (r)}
-                <option value={r}>{r === 'unknown' ? 'Location not stated' : r.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase())}</option>
+                <option value={r}>{REGION[r] ?? r}</option>
               {/each}
             </select>
           </label>
@@ -246,6 +252,72 @@
           {/if}
           <Sources sources={selectedMaker.sources} />
         {/if}
+
+        <fieldset class="field who">
+          <legend class="label">Who adds each person’s name and photo?</legend>
+          <label class="radio">
+            <input type="radio" name="personalise" checked={!onsite} onchange={() => app.setPersonalise('supplier')} />
+            <span><strong>The supplier.</strong> You send a list and photos, and finished cards come back.</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="personalise" checked={onsite} onchange={() => app.setPersonalise('onsite')} />
+            <span><strong>We do, on site.</strong> The supplier delivers cards with the design but no names. You add the name, role and photo on your own card printer when someone joins.</span>
+          </label>
+        </fieldset>
+        {#if onsite}
+          <div class="sub stack">
+            {#if app.explain}
+              <p class="small muted">
+                The factory print carries the parts a desktop printer cannot make (fine line patterns, special inks, a hologram), and a new starter still gets
+                a card the same day. The design needs a blank space wherever a name or photo will go, because a card printer’s colour ribbon has no white: white
+                is the bare card. The Layout step lets you see the two stages separately, and the checks point out anything that will not work.
+              </p>
+            {/if}
+            <label class="check">
+              <input type="checkbox" bind:checked={app.design.ownsPrinter} onchange={() => app.commit()} />
+              We already own the printer (leave its purchase price out of the estimate)
+            </label>
+            <label class="field">
+              <span>Which printer will add the names and photos?</span>
+              <select
+                value={siteRoute.kind === 'printer' ? `p:${siteRoute.id}` : siteRoute.kind === 'generic' ? `g:${siteRoute.cls}` : ''}
+                onchange={(e) => {
+                  const v = e.currentTarget.value
+                  app.setOnsite(v.startsWith('p:') ? { kind: 'printer', id: v.slice(2) } : { kind: 'generic', cls: v.slice(2) as RouteClass })
+                }}
+              >
+                <optgroup label="Not chosen yet, or not listed">
+                  {#each DESKTOP as cls (cls)}
+                    <option value={`g:${cls}`}>Any {ROUTE_CLASS_LABEL[cls].toLowerCase()}</option>
+                  {/each}
+                </optgroup>
+                {#each printerBrands as brand (brand)}
+                  <optgroup label={brand}>
+                    {#each printers.filter((p) => p.brand === brand) as p (p.id)}
+                      <option value={`p:${p.id}`}>{p.brand} {p.model}{p.status === 'discontinued' ? ' (discontinued)' : ''}</option>
+                    {/each}
+                  </optgroup>
+                {/each}
+              </select>
+            </label>
+            {#if siteSpec.cls}
+              <p class="small"><strong>{ROUTE_CLASS_LABEL[siteSpec.cls]}.</strong> {ROUTE_CLASS_HELP[siteSpec.cls]}</p>
+            {/if}
+            {#if siteSpec.printer}
+              <dl class="facts">
+                <div><dt>Resolution</dt><dd>{siteSpec.printer.dpi} dpi</dd></div>
+                <div><dt>Printer price</dt><dd>{formatMoney(siteSpec.printer.price)}</dd></div>
+                <div><dt>Supplies per card</dt><dd>{formatMoney(siteSpec.printer.costPerCard, { perCard: true })}</dd></div>
+              </dl>
+              <Sources sources={siteSpec.printer.sources} />
+            {/if}
+            <ul class="plain small">
+              {#each guidanceFor('shell') as g (g.id)}
+                <li><strong>{g.title}.</strong> {g.text} <Sources sources={g.sources} /></li>
+              {/each}
+            </ul>
+          </div>
+        {/if}
       </div>
     {/if}
 
@@ -257,6 +329,13 @@
 </div>
 
 <style>
+  .who {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .who .radio {
+    align-items: flex-start;
+  }
   .basics {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));

@@ -109,6 +109,19 @@
     </p>
   </Explain>
 
+  <section class="card stack nochip" class:on={app.design.visualOnly}>
+    <label class="check">
+      <input type="checkbox" checked={!!app.design.visualOnly} onchange={(e) => app.setVisualOnly(e.currentTarget.checked)} />
+      <strong>No chip: a photo badge that people check by eye</strong>
+    </label>
+    <p class="small muted">
+      Choose this if the badge will never open a door: a name badge for a shop, a small office or an event. You can skip the rest of this step.
+      {#if app.design.visualOnly}
+        <br />What you give up: anyone with a card printer could make a convincing copy. That is fine for showing customers and colleagues who works here, and not enough for letting someone into a locked room.
+      {/if}
+    </p>
+  </section>
+
   {#if weak.length}
     <div class="alert" role="alert">
       <strong>Weak point: {weak.map((t) => t.name).join(', ')}</strong>
@@ -225,6 +238,9 @@
 </div>
 
 <style>
+  .nochip.on {
+    border-color: var(--accent);
+  }
   .item {
     display: grid;
   }

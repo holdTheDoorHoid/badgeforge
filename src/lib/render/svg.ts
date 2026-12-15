@@ -131,7 +131,11 @@ export function primsToSvg(prims: Prim[], opts: SvgOpts = {}): string {
     }
     if (opacity < 1) a += ` opacity="${n(opacity)}"`
     if (isUv && spotMode === 'glow') a += ` filter="url(#${id}-glow)"`
-    body += `<path${a}/>`
+    if (p.clip) {
+      const cid = `${id}-c${seq++}`
+      defs += `<clipPath id="${cid}"><path d="${segsToD(p.clip)}"/></clipPath>`
+      body += `<g clip-path="url(#${cid})"><path${a}/></g>`
+    } else body += `<path${a}/>`
   }
 
   if (needGrey) defs += `<filter id="${id}-grey"><feColorMatrix type="saturate" values="0"/></filter>`

@@ -2,7 +2,7 @@
 // Templates are built from it, and elements that carry a `tint` or a `role` follow it when it
 // changes, so a design can be restyled without being rebuilt.
 
-import { mix, readableOn } from '../render/colour'
+import { contrast, mix, readableOn } from '../render/colour'
 import type { BrandKit, Design, Element, Tint } from './types'
 
 export const DEFAULT_BRAND: BrandKit = {
@@ -36,6 +36,8 @@ export function tintHex(brand: BrandKit, tint: Tint): string {
       return mix(brand.primary, '#ffffff', 0.86)
     case 'secondary-pale':
       return mix(brand.accent, '#ffffff', 0.86)
+    case 'primary-ink':
+      return [brand.primary, brand.secondary].find((c) => contrast(c, '#ffffff') >= 4.5) ?? '#1b1f24'
   }
 }
 

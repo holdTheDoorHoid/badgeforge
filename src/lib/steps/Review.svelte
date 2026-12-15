@@ -144,7 +144,7 @@
         <tfoot>
           <tr><th scope="row">Per card</th><td class="r">{app.price.perCard.high > 0 ? formatMoney(app.price.perCard, { perCard: true }) : app.price.unpriced ? 'Quote only' : '$0.00'}</td><td class="r">{app.price.setup.high > 0 ? formatMoney(app.price.setup) : ''}</td><td></td></tr>
           <tr class="total">
-            <th scope="row">Total for {app.price.quantity.toLocaleString()} cards</th>
+            <th scope="row">Total for {app.price.quantity === 1 ? '1 card' : `${app.price.quantity.toLocaleString()} cards`}</th>
             <td class="r" colspan="2">{app.price.total.high > 0 ? formatMoney(app.price.total) : app.price.unpriced ? 'Quote only' : '$0'}</td>
             <td class="small">{formatMoney(app.price.effectivePerCard, { perCard: true })} per card with one-off costs spread{#if app.price.unpriced}. Excludes {app.price.unpriced} quote-only item{app.price.unpriced > 1 ? 's' : ''}{/if}</td>
           </tr>
@@ -162,7 +162,7 @@
     {#if app.fit}
       <div class={`route ${app.fit.blockers.length ? 'bad' : 'good'}`}>
         <p>
-          <strong>{app.fit.label}</strong>
+          <strong>{app.fit.label}</strong>{#if app.twoStage}, with <strong>{app.siteSpec.label}</strong> adding names and photos on site,{/if}
           {#if app.fit.blockers.length}cannot make the design as it stands:{:else}can make this design.{/if}
         </p>
         {#if app.fit.blockers.length}<ul class="why">{#each app.fit.blockers as b (b)}<li>{b}</li>{/each}</ul>{/if}
@@ -174,7 +174,7 @@
     {/if}
 
     <details open={!app.fit || app.fit.blockers.length > 0}>
-      <summary>Desktop printers: {okPrinters.length} of {app.fits.printers.length} could make it</summary>
+      <summary>Desktop printers: {okPrinters.length} of {app.fits.printers.length} could {app.twoStage ? `add the names and photos on cards from ${app.spec.label}` : 'make it'}</summary>
       {@render fitList(okPrinters, true)}
       {#if badPrinters.length}
         <details class="inner">
@@ -184,7 +184,7 @@
       {/if}
     </details>
     <details open={!app.fit || app.fit.blockers.length > 0}>
-      <summary>Manufacturers and bureaus: {okMakers.length} of {app.fits.manufacturers.length} could make it ({sureMakers} list everything publicly)</summary>
+      <summary>Manufacturers and bureaus: {okMakers.length} of {app.fits.manufacturers.length} could make {app.twoStage ? `the cards for ${app.siteSpec.label} to finish` : 'it'} ({sureMakers} list everything publicly)</summary>
       {@render fitList(okMakers, true)}
       {#if badMakers.length}
         <details class="inner">

@@ -6,7 +6,8 @@
 // portrait, and above all a credential technology that cannot be cloned, since a look at the
 // printed card alone gives little assurance (FIPS 201-3, section 6.2.6).
 
-import { feature as featureById, tech as techById } from '../data'
+import { feature as featureById, features, tech as techById } from '../data'
+import { featureAvailabilityIn } from './routes'
 import type { CredentialTech, Design, SecurityFeature } from '../model/types'
 import { fieldsUsed } from '../render/elements'
 
@@ -153,7 +154,11 @@ function ratePass(design: Design, kind: 'visitor' | 'temporary'): Rating {
 
 export function rate(design: Design): Rating {
   if (design.kind === 'visitor' || design.kind === 'temporary') return ratePass(design, design.kind)
-  const fs = design.features.map(featureById).filter((f): f is SecurityFeature => !!f)
+  // A feature the chosen route cannot make will not be on the card, so it earns nothing.
+  const fs = design.features
+    .map(featureById)
+    .filter((f): f is SecurityFeature => !!f)
+    .filter((f) => design.route.kind === 'undecided' || featureAvailabilityIn(design, f).state !== 'no')
   const ts = design.techs.map(techById).filter((t): t is CredentialTech => !!t)
   // Only technologies a door reader talks to count. A magnetic stripe or a contact-only chip is an
   // add-on for other uses (the Technology step warns about stripes separately).
@@ -161,26 +166,28 @@ export function rate(design: Design): Rating {
   const weakest = electronic.length ? electronic.reduce((a, b) => (b.strength < a.strength ? b : a)) : null
   const strongest = electronic.length ? electronic.reduce((a, b) => (b.strength > a.strength ? b : a)) : null
 
-  const els = [...design.sides.front, ...design.sides.back]
-  const usesField = (key: string) => els.some((el) => fieldsUsed(el).includes(key))
+  const els = [...design.sides.front, ...(design.card.sides === 2 ? design.sides.back : [])].filter((el) => !el.hidden)
+  const frontUses = (key: string) => design.sides.front.some((el) => !el.hidden && fieldsUsed(el).includes(key))
   const hasPhoto = els.some((el) => el.type === 'photo' && !el.ghost)
+  const visual = !!design.visualOnly && electronic.length === 0
+  const strongOnes = features.filter((f) => f.resistance === 'high' && f.level === 1 && (design.route.kind === 'undecided' || featureAvailabilityIn(design, f).state !== 'no')).slice(0, 3).map((f) => f.name.toLowerCase())
 
   const level = (n: number) => fs.filter((f) => f.level === n)
-  const items: CheckItem[] = [
+  let items: CheckItem[] = [
     {
       id: 'tech-present',
       title: 'The card carries an electronic credential',
       ok: electronic.length > 0,
       why: 'A reader checking a chip is far more reliable than a person glancing at a card.',
-      todo: 'Add a contactless technology, or accept that this is a visual-only badge.',
+      todo: 'Add a contactless technology, or choose “No chip: a photo badge” on the Technology step if this card will never open a door.',
       step: 'technology',
       weight: 10,
     },
     {
       id: 'tech-strong',
-      title: 'The credential cannot be cloned with hobbyist tools',
+      title: 'The card technology has no known way to be copied with hobbyist tools',
       ok: !!weakest && weakest.strength >= 4,
-      why: 'Older card types can be copied in seconds with a device that costs less than a tank of fuel.',
+      why: 'Older card types can be copied in seconds with a device that costs less than a tank of fuel. Even a strong chip depends on your own keys and on readers set up to match, which this checklist cannot see.',
       todo: weakest
         ? weakest.strength >= 4
           ? undefined
@@ -221,7 +228,7 @@ export function rate(design: Design): Rating {
       title: 'At least one feature ordinary equipment cannot reproduce',
       ok: fs.some((f) => f.resistance === 'high'),
       why: 'Anything a desktop card printer can make, a forger with the same printer can make too.',
-      todo: 'Add something that needs factory tooling: a custom hologram, optically variable ink, or laser engraving.',
+      todo: strongOnes.length ? `Add something that needs specialist tooling, such as ${strongOnes.join(', ')}.` : 'Nothing your current production route offers needs specialist tooling. A manufacturer can add such a feature.',
       step: 'features',
       weight: 10,
     },
@@ -255,7 +262,7 @@ export function rate(design: Design): Rating {
     {
       id: 'expiry',
       title: 'An expiry date is printed on the front',
-      ok: usesField('expires') || usesField('valid_to'),
+      ok: frontUses('expires') || frontUses('valid_to'),
       why: 'An expiry date limits how long a lost or copied card stays plausible and forces a fresh photo.',
       todo: 'Add the expiry field to the front.',
       step: 'layout',
@@ -266,7 +273,9 @@ export function rate(design: Design): Rating {
   const max = items.reduce((s, i) => s + i.weight, 0)
   const got = items.reduce((s, i) => s + (i.ok ? i.weight : 0), 0)
   const score = Math.round((got / max) * 100)
-  const ok = (id: string) => items.find((i) => i.id === id)!.ok
+  // A photo badge by choice: the chip rows are not asked again, though the score still counts them.
+  if (visual) items = items.filter((i) => i.step !== 'technology')
+  const ok = (id: string) => items.find((i) => i.id === id)?.ok ?? false
 
   let tier: Tier = 'minimal'
   if (ok('overt') && ok('photo-present') && (ok('tech-present') || fs.length >= 2)) tier = 'basic'
@@ -274,9 +283,10 @@ export function rate(design: Design): Rating {
   if (tier === 'enhanced' && ok('hard-to-copy') && ok('photo-protected') && ok('tech-no-legacy') && ok('expiry')) tier = 'high'
 
   const firstMissing = [...items].filter((i) => !i.ok).sort((a, b) => b.weight - a.weight)[0]
-  const headline =
-    tier === 'high'
-      ? 'Layered physical features on a credential that resists cloning.'
+  const headline = visual
+    ? 'A photo badge that people check by eye. Good for showing who works here; anyone with a card printer could copy it, so do not rely on it to control a door.'
+    : tier === 'high'
+      ? 'Layered physical features on a card technology with no known hobbyist copying attack. It still depends on how keys and readers are managed.'
       : tier === 'enhanced'
         ? 'A sound design. A few additions would make forgery much harder.'
         : tier === 'basic'

@@ -2,9 +2,12 @@
   import { features } from '../data'
   import Canvas from '../editor/Canvas.svelte'
   import Inspector from '../editor/Inspector.svelte'
+  import { sizedSvg } from '../model/assets'
   import { cardSize } from '../model/card'
+  import { addedOnSite } from '../render/elements'
   import { barcodeEl, defaultHoloArt, guillocheEl, hologramEl, markEl, microtextEl, newId, patternEl, photo, shape, text, type GeneratorKind } from '../model/templates'
   import type { Asset, Element, ImageEl } from '../model/types'
+  import { tick } from 'svelte'
   import { app } from '../state.svelte'
   import BrandPanel from '../ui/BrandPanel.svelte'
   import Explain from '../ui/Explain.svelte'
@@ -12,6 +15,48 @@
 
   let zoom = $state(1)
   let addOpen = $state(false)
+  let settings: HTMLElement | undefined = $state()
+  let menu: HTMLElement | undefined = $state()
+
+  /** Chosen from the list with the keyboard: go straight to its settings instead of tabbing past every item. */
+  async function pickFromList(e: MouseEvent, id: string) {
+    app.selected = id
+    if (e.detail !== 0) return
+    await tick()
+    settings?.focus()
+  }
+
+  /** The same keys as on the card, for an item chosen in the list. */
+  function listKey(e: KeyboardEvent, el: Element) {
+    const dir: Record<string, [number, number]> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }
+    if (el.id !== app.selected) return
+    if (dir[e.key] && !el.locked) {
+      e.preventDefault()
+      const step = e.altKey ? 0.1 : 0.5
+      el.x = Math.round((el.x + dir[e.key][0] * step) * 10) / 10
+      el.y = Math.round((el.y + dir[e.key][1] * step) * 10) / 10
+      app.commit()
+    } else if (e.key === 'Delete') {
+      e.preventDefault()
+      const list = (e.currentTarget as HTMLElement).closest('ul')
+      app.deleteElement(el.id)
+      // Keep the keyboard in the list, on whatever now stands where the deleted item was.
+      void tick().then(() => list?.querySelector<HTMLElement>('button.pick')?.focus())
+    } else if (e.key === 'Escape') app.selected = null
+  }
+
+  function menuKey(e: KeyboardEvent) {
+    const items = [...(menu?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])]
+    const at = items.indexOf(document.activeElement as HTMLElement)
+    if (e.key === 'Escape') {
+      addOpen = false
+      menu?.parentElement?.querySelector<HTMLElement>('button')?.focus()
+    } else if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') {
+      e.preventDefault()
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? items.length - 1 : (at + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length
+      items[next]?.focus()
+    }
+  }
   let fileInput: HTMLInputElement | undefined = $state()
   let uploadNote = $state<string | null>(null)
 
@@ -88,12 +133,15 @@
       uploadNote = 'Use a PNG, JPEG, WebP or SVG image.'
       return
     }
-    const dataUrl = await new Promise<string>((res, rej) => {
+    const read = await new Promise<string>((res, rej) => {
       const r = new FileReader()
       r.onload = () => res(r.result as string)
       r.onerror = () => rej(r.error)
       r.readAsDataURL(file)
     })
+    // An SVG with no stated size would not draw on the card; give it the size of its drawing area.
+    const svg = file.type === 'image/svg+xml' ? sizedSvg(read) : null
+    const dataUrl = svg?.dataUrl ?? read
     const img = new Image()
     await new Promise((res, rej) => {
       img.onload = res
@@ -113,11 +161,15 @@
       uploadNote = `“${file.name}” is only ${Math.round(asset.w / (w / 25.4))} dpi at this size. Use a larger file or an SVG so the logo prints sharply.`
     } else if (file.type !== 'image/svg+xml') {
       uploadNote = 'Tip: if you have the logo as an SVG, use that. Manufacturers prefer logos as vector artwork.'
+    } else if (svg?.liveText) {
+      uploadNote = 'The picture contains live text, which is drawn with whatever typeface this computer has. Ask your designer for a copy with the text converted to outlines so the wording prints exactly as designed.'
     }
   }
 
   const TYPE_LABEL: Record<Element['type'], string> = { text: 'Text', photo: 'Portrait', image: 'Image', shape: 'Shape', barcode: 'Code', guilloche: 'Guilloche', microtext: 'Microtext', pattern: 'Pattern', hologram: 'Hologram', mark: 'Secret mark' }
 </script>
+
+<svelte:window onpointerdown={(e) => addOpen && menu && !menu.parentElement?.contains(e.target as Node) && (addOpen = false)} />
 
 <div class="stack">
   <div class="row head">
@@ -146,16 +198,24 @@
       <button aria-pressed={app.view === 'technical'} class:on={app.view === 'technical'} onclick={() => (app.view = 'technical')} title="Show cut line, bleed, safe area and keep-out zones">Guides</button>
       <button aria-pressed={app.view === 'uv'} class:on={app.view === 'uv'} onclick={() => (app.view = 'uv')} disabled={!hasUv} title={hasUv ? 'Preview under an ultraviolet lamp' : 'Add UV ink artwork to use this view'}>UV light</button>
     </div>
+    {#if app.twoStage}
+      <div class="seg" role="group" aria-label="Production stage">
+        <button aria-pressed={app.part === 'all'} class:on={app.part === 'all'} onclick={() => (app.part = 'all')} title="The finished card">Whole card</button>
+        <button aria-pressed={app.part === 'shell'} class:on={app.part === 'shell'} onclick={() => (app.part = 'shell')} title="What the supplier prints: the card as it arrives, without names or photos">From the factory</button>
+        <button aria-pressed={app.part === 'onsite'} class:on={app.part === 'onsite'} onclick={() => (app.part = 'onsite')} title={`What ${app.siteSpec.label} adds for each person`}>Added on site</button>
+      </div>
+    {/if}
     <div class="seg" role="group" aria-label="Zoom">
       <button onclick={() => (zoom = Math.max(0.5, +(zoom - 0.25).toFixed(2)))} aria-label="Zoom out">−</button>
       <button onclick={() => (zoom = 1)} aria-label="Reset zoom">{Math.round(zoom * 100)}%</button>
       <button onclick={() => (zoom = Math.min(6, +(zoom + (zoom >= 2 ? 1 : 0.25)).toFixed(2)))} aria-label="Zoom in">+</button>
     </div>
     <div class="grow"></div>
-    <div class="menu">
-      <button class="btn primary" aria-expanded={addOpen} aria-haspopup="true" onclick={() => (addOpen = !addOpen)}>+ Add</button>
+    <!-- svelte-ignore a11y_no_static_element_interactions -->
+    <div class="menu" onkeydown={menuKey}>
+      <button class="btn primary" aria-expanded={addOpen} aria-haspopup="true" onclick={async () => ((addOpen = !addOpen), await tick(), addOpen && menu?.querySelector<HTMLElement>('[role="menuitem"]')?.focus())}>+ Add</button>
       {#if addOpen}
-        <div class="drop" role="menu">
+        <div class="drop" role="menu" bind:this={menu}>
           {#each ADD as g (g.group)}
             <p class="grp">{g.group}</p>
             {#each g.items as it (it.label)}
@@ -184,10 +244,11 @@
       <ul>
         {#each [...els].reverse() as el (el.id)}
           <li class:selected={el.id === app.selected}>
-            <button class="pick" onclick={() => (app.selected = el.id)} aria-pressed={el.id === app.selected}>
+            <button class="pick" onclick={(e) => pickFromList(e, el.id)} onkeydown={(e) => listKey(e, el)} aria-pressed={el.id === app.selected}>
               <span class="kind">{TYPE_LABEL[el.type]}</span>
               <span class="nm">{el.name}</span>
               {#if el.layer === 'uv'}<span class="chip accent">UV</span>{/if}
+              {#if app.twoStage && addedOnSite(el, app.design)}<span class="chip" title="Added on site, not printed at the factory">On site</span>{/if}
               {#if app.issues.some((i) => i.elementId === el.id && i.severity !== 'tip')}<span class="chip warn" aria-label="has issues">!</span>{/if}
             </button>
             <button class="btn quiet icon" aria-label={el.hidden ? `Show ${el.name}` : `Hide ${el.name}`} aria-pressed={!!el.hidden} onclick={() => ((el.hidden = !el.hidden), app.commit())} title={el.hidden ? 'Show' : 'Hide'}>
@@ -226,7 +287,7 @@
       {/if}
     </section>
 
-    <section class="panel" aria-label="Settings for the selected item">
+    <section class="panel" aria-label="Settings for the selected item" tabindex="-1" bind:this={settings}>
       {#if app.selectedEl}
         {#key app.selectedEl.id}
           <Inspector el={app.selectedEl} />

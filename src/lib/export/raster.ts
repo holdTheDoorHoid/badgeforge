@@ -48,14 +48,14 @@ function dataUrlBytes(dataUrl: string): Uint8Array {
  * else, and anything that must be greyscale, is redrawn to PNG. SVG logos are rasterised large
  * enough to stay sharp on a card.
  */
-export async function resolveImage(href: string, opts: { grey: boolean }): Promise<ResolvedImage> {
-  if (!opts.grey && /^data:image\/jpeg/i.test(href)) return { bytes: dataUrlBytes(href), kind: 'jpg' }
-  if (!opts.grey && /^data:image\/png/i.test(href)) return { bytes: dataUrlBytes(href), kind: 'png' }
+export async function resolveImage(href: string, opts: { grey: boolean; raw?: boolean }): Promise<ResolvedImage> {
+  if (!opts.raw && !opts.grey && /^data:image\/jpeg/i.test(href)) return { bytes: dataUrlBytes(href), kind: 'jpg' }
+  if (!opts.raw && !opts.grey && /^data:image\/png/i.test(href)) return { bytes: dataUrlBytes(href), kind: 'png' }
   const img = await loadImage(href)
   const vector = /^data:image\/svg/i.test(href)
   let w = img.naturalWidth || 600
   let h = img.naturalHeight || 600
-  if (vector) {
+  if (vector || (opts.raw && Math.max(w, h) > 2400)) {
     const k = 2400 / Math.max(w, h)
     w = Math.round(w * k)
     h = Math.round(h * k)
@@ -66,6 +66,10 @@ export async function resolveImage(href: string, opts: { grey: boolean }): Promi
   const ctx = canvas.getContext('2d')!
   if (opts.grey) ctx.filter = 'grayscale(1)'
   ctx.drawImage(img, 0, 0, w, h)
+  if (opts.raw) {
+    const data = ctx.getImageData(0, 0, w, h).data
+    return { bytes: new Uint8Array(data.buffer, data.byteOffset, data.byteLength), kind: 'rgba', w, h }
+  }
   return { bytes: new Uint8Array(await (await toBlob(canvas)).arrayBuffer()), kind: 'png' }
 }
 
@@ -105,5 +109,7 @@ export function download(name: string, data: Uint8Array | string, type: string) 
   document.body.appendChild(a)
   a.click()
   a.remove()
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000)
+  // Some browsers start saving only after asking the user, so the data must outlive that wait.
+  const url = a.href
+  setTimeout(() => URL.revokeObjectURL(url), 120_000)
 }

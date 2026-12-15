@@ -23,6 +23,16 @@ That one list feeds every output:
 
 Because they share a source, what you see is what is exported.
 
+## Typefaces and letters
+
+Each bundled typeface comes as several files, one per script range (Latin,
+Latin Extended, Vietnamese, Greek, Cyrillic, where the family has them).
+`render/fonts.ts` keeps them in order and, for each letter, uses the first
+file that has it, falling back to Inter. Nothing relies on the browser's own
+font fallback, so the preview and the PDF always agree. `FontSet.missing()`
+lists the letters no file can draw; the layout checks, the People step and
+the Export step use it to flag a name before it prints as empty boxes.
+
 ## The PDF writer
 
 No JavaScript PDF library offers spot colours, overprint and layers together,
@@ -34,7 +44,13 @@ file container and image embedder. It produces:
 - overprint (`OP`, `op`, `OPM 1`) so special inks do not knock out the artwork
 - optional content groups, which appear as layers in Acrobat and Illustrator
 - `TrimBox` and `BleedBox`, and crop marks in the registration colour
-- black as K only, colours as CMYK (or RGB for suppliers that ask for it)
+- black as K only, colours as CMYK (or RGB for suppliers that ask for it).
+  The conversion in `render/colour.ts` uses no colour profile: greys and
+  near-neutral colours go to black alone, and black is mixed into a colour
+  only below mid-tone. Placed pictures are converted pixel by pixel with the
+  same function and written as CMYK images with a soft mask
+- the press file leaves out hologram artwork layers; they go in the hologram
+  folder, and only the hologram's position is on the press file
 
 A test runs the result through Ghostscript's `tiffsep` device and checks that
 each special ink lands on its own plate.
@@ -49,7 +65,53 @@ each special ink lands on its own plate.
 - `security.ts` scores the design against a published checklist, so the rating
   can always be explained item by item
 - `lint.ts` runs the layout checks; each check refers to a rule in
-  `layout-rules.json` that gives the reason and source
+  `layout-rules.json` that gives the reason and source. A check that is a
+  fact about the tool's own arithmetic (a letter the typeface lacks, a
+  picture with too few pixels, a feature the route cannot make) carries its
+  reason in the code instead
+- `people.ts` says what stands between one person's record and a card that
+  prints correctly: an empty required field, a missing photo, a letter that
+  cannot be drawn, or text that does not fit
+
+## Who each export is for
+
+`export/package.ts` builds the zips and keeps three readers apart:
+
+- the supplier gets the artwork and a specification with no security rating
+  and no budget
+- the buyer gets those two in a `for-your-records` folder, with the editable
+  design file
+- a tender copy, for comparing suppliers, is drawn from a copy of the design
+  with every hidden check removed and leaves out the design file
+
+`bleedTo()` stretches colour blocks that run off the card to the bleed the
+chosen supplier asks for, so templates drawn with a 3 mm bleed need no change.
+
+## Cards made in two stages
+
+A design can say that a supplier prints the card and the organisation adds
+names and photos later (`design.personalise === 'onsite'`, with the printer in
+`design.onsite`). `twoStage()` in `routes.ts` is the one test for it, and it
+is only true when the main route is a supplier.
+
+Each element belongs to one stage. Anything that uses a personal field, and
+any fixed element the designer ticked as "added on site", belongs to the
+second stage (`addedOnSite()` in `render/elements.ts`). So do stickers and
+laminates, which go on after printing. Nothing else is stored: the split is
+worked out from the design each time.
+
+- The renderer takes `part: 'shell' | 'onsite'` and draws only that stage, on
+  real layers. The editor's stage buttons, the factory press file and the
+  on-site printing package all use it.
+- `lint.ts` judges an on-site element by the on-site printer's limits, and
+  checks what the factory prints underneath it: light lettering, or a photo
+  over a factory colour, cannot be added by a card printer.
+- `featureAvailabilityTwo()` asks the supplier first and the on-site printer
+  second, and says which of the two would make a feature. `fit()` rates a
+  supplier together with the on-site printer, and a printer together with the
+  supplier.
+- `pricing.ts` prices the supplier's card without personalisation and adds a
+  line for the on-site supplies, plus the printer if it is not owned yet.
 
 ## The checking playbook
 
@@ -57,7 +119,8 @@ each special ink lands on its own plate.
 points: what to look at, where it is on the card in millimetres, how to check
 it, what a genuine card shows and what gives a copy away. A check is marked
 `restricted` when it only works while few people know it (a deliberate error,
-a secret mark, a hidden image).
+a secret mark, a hidden image). `SECRET_FEATURES` in the same file lists the
+features that are always restricted, however they were added.
 
 `src/lib/export/playbook.ts` turns that list into a PDF. Text is real text in
 a standard font. Card pictures are small vector PDFs made by the same PDF
