@@ -1,0 +1,12 @@
+[
+ {"term":"CR80","aka":["ID-1","credit-card size"],"definition":"The standard card size, the same as a bank card: 85.60 × 53.98 mm and about 0.76 mm thick. Nearly every card printer, reader and badge holder is built for it."},
+ {"term":"Bleed","definition":"Extra artwork that runs a few millimetres past the edge of the card. Cards are cut after printing, so the bleed hides small cutting errors that would otherwise leave a white sliver."},
+ {"term":"Safe area","aka":["safe margin"],"definition":"The part of the card far enough from the edge that nothing placed there can be trimmed off or lost in a printer’s unprinted border. Keep all text, photos and barcodes inside it."},
+ {"term":"Spot colour","aka":["separation"],"definition":"An ink printed on its own plate instead of being mixed from cyan, magenta, yellow and black. Special inks such as UV-fluorescent ink are supplied to the printer as named spot colours."},
+ {"term":"CMYK","definition":"Cyan, magenta, yellow and black: the four inks that presses mix to print colour. Screens use red, green and blue (RGB), so colours shift slightly when converted."},
+ {"term":"Variable data","aka":["personalisation"],"definition":"The parts of a card that differ for each person: name, photo, number, expiry date. Everything else is the fixed background design."},
+ {"term":"Outlined fonts","aka":["converted to curves"],"definition":"Text converted from letters into shapes, so the file prints identically even if the printer does not have the typeface. Manufacturers ask for this; badgeforge does it automatically."},
+ {"term":"Trim","aka":["cut line","die line"],"definition":"The line where the card is cut out. The finished card is everything inside it."},
+ {"term":"dpi","definition":"Dots per inch: how fine a printer can print. Desktop card printers are usually 300 dpi, where one dot is about 0.085 mm; some are 600 dpi. Presses are far finer."},
+ {"term":"Quiet zone","definition":"The blank margin a barcode needs around it so that a scanner can tell where the code starts and ends."}
+]

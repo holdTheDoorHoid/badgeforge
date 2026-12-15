@@ -1,0 +1,45 @@
+[
+ {
+  "id": "in-house",
+  "label": "Printed in-house",
+  "description": "The most a desktop card printer can add: a second faded photo, an ultraviolet mark, a holographic protective film, repeated details and a deliberate error known only to you. Raises the effort for casual copies; a determined forger with the same printer can still match it.",
+  "features": [
+   "ghost-image",
+   "redundant-data",
+   "uv-ink",
+   "stock-holographic-overlaminate",
+   "deliberate-error"
+  ]
+ },
+ {
+  "id": "manufactured",
+  "label": "Factory-made card",
+  "description": "A card printed by a manufacturer with fine-line patterns, microtext, a colour blend, two-colour ultraviolet artwork and a custom holographic foil built into the card, plus a ghost photo added when each card is personalised. Needs an order of around 1,000 cards and a few weeks of lead time.",
+  "features": [
+   "guilloche",
+   "microtext",
+   "rainbow-printing",
+   "uv-multicolour",
+   "embedded-holographic-foil",
+   "ghost-image",
+   "redundant-data"
+  ]
+ },
+ {
+  "id": "high-security",
+  "label": "High security",
+  "description": "A polycarbonate card with the photo and data laser-engraved inside the plastic, raised lettering you can feel, a tilting laser image, a transparent optical device over the portrait and colour-shifting ink. This is the level used for government credentials: expect minimum orders of thousands and long lead times.",
+  "material": "polycarbonate",
+  "features": [
+   "polycarbonate-body",
+   "laser-engraving",
+   "tactile-laser-engraving",
+   "cli-mli",
+   "transparent-dovid",
+   "ovi",
+   "guilloche",
+   "microtext",
+   "uv-multicolour"
+  ]
+ }
+]

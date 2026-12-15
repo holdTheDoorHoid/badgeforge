@@ -1,0 +1,457 @@
+// Core types for badgeforge.
+// All lengths are millimetres unless a name says otherwise. Origin is the top-left corner of the
+// finished (trimmed) card, x to the right, y down.
+
+// ---------------------------------------------------------------------------------------------
+// Reference data (src/lib/data/*.json). Every record carries its sources so that a claim shown
+// in the UI can be traced back to where it came from.
+// ---------------------------------------------------------------------------------------------
+
+export interface Source {
+  title: string
+  url: string
+  /** ISO date the page was read. */
+  retrieved: string
+  note?: string
+}
+
+/** How much trust a number deserves. Shown next to every price. */
+export type Basis = 'published' | 'derived' | 'estimate'
+
+export interface Money {
+  low: number
+  high: number
+  basis: Basis
+  note?: string
+}
+
+export type Verdict = 'avoid' | 'conditional' | 'recommended'
+
+export type TechBand = '125kHz' | '13.56MHz' | 'UHF' | 'mobile' | 'contact' | 'magstripe' | 'none'
+
+export interface CredentialTech {
+  id: string
+  name: string
+  vendor: string
+  band: TechBand
+  standard: string
+  crypto: string
+  /** Who controls the keys: the vendor, the customer, or nobody (no keys at all). */
+  keyModel: string
+  status: 'active' | 'legacy' | 'end-of-life'
+  verdict: Verdict
+  /** 0 (no security) to 5 (current best practice). Drives the security rating. */
+  strength: 0 | 1 | 2 | 3 | 4 | 5
+  /** One or two plain-language sentences for a newcomer. */
+  summary: string
+  /** Denser notes for experts: modes, key diversification, certifications. */
+  detail: string
+  /** What has been publicly broken, summarised defensively. */
+  knownIssues: { summary: string; year?: number; sourceIndex?: number }[]
+  /** Ids of technologies to move to instead, when verdict is not "recommended". */
+  upgradeTo: string[]
+  /** Price of one blank card carrying this technology, at roughly 100 and 1,000 cards. */
+  cardPrice: { q100?: Money; q1000?: Money }
+  physical: {
+    /** Direct-to-card printers print poorly over embedded electronics. */
+    dtcPrintable: 'good' | 'visible-artifacts' | 'no'
+    hasAntenna: boolean
+    hasContactPad: boolean
+    hasMagStripe: boolean
+    /** Free-text guidance on slot punching for this card family. */
+    slotPunch: string
+    thicknessMm?: number
+  }
+  sources: Source[]
+}
+
+export type FeatureCategory =
+  | 'print'
+  | 'ink'
+  | 'ovd'
+  | 'laser'
+  | 'substrate'
+  | 'personalisation'
+  | 'data'
+
+export type Threat =
+  | 'counterfeit'
+  | 'alteration'
+  | 'photo-swap'
+  | 'copying'
+  | 'blank-theft'
+  | 'impostor'
+  | 'delamination'
+
+/** Classes of production route. A feature says, for each class, whether it can be made there. */
+export type RouteClass =
+  | 'desktop-dtc'
+  | 'desktop-retransfer'
+  | 'desktop-inkjet'
+  | 'desktop-laser'
+  | 'bureau'
+  | 'commercial'
+  | 'high-security'
+
+/**
+ * Capability flags a desktop printer may have. A feature that needs one of these is only offered
+ * when the chosen printer has the flag.
+ */
+export type PrinterFlag =
+  | 'uv-panel'
+  | 'lamination'
+  | 'holo-overlay'
+  | 'custom-holo-overlay'
+  | 'tactile-impression'
+  | 'laser-engraving'
+  | 'dpi-600'
+  | 'over-the-edge'
+  | 'dual-sided'
+  | 'k-resin'
+  | 'mag-encoder'
+  | 'contact-encoder'
+  | 'contactless-encoder'
+  | 'colour-shift-ribbon'
+
+export type Material = 'pvc' | 'composite' | 'petg' | 'polycarbonate' | 'teslin' | 'eco'
+
+export interface SecurityFeature {
+  id: string
+  name: string
+  aka: string[]
+  category: FeatureCategory
+  /** 1 = seen or felt unaided; 2 = needs a simple tool (UV torch, loupe); 3 = laboratory. */
+  level: 1 | 2 | 3
+  threats: Threat[]
+  summary: string
+  detail: string
+  /** How a guard or colleague verifies it, in a sentence. */
+  howToCheck: string
+  /**
+   * Who creates the feature: `drawn` = part of the artwork this tool produces; `brief` = the
+   * supplier originates it from a written brief; `stock` = picked from the supplier's catalogue;
+   * `hardware` = a property of the printer, consumable or card body.
+   */
+  origin: 'drawn' | 'brief' | 'stock' | 'hardware'
+  /** Production classes that can make it. */
+  routes: RouteClass[]
+  /** For desktop routes: flags the printer must have (all of them). */
+  needsPrinterFlags: PrinterFlag[]
+  /** Card bodies it works on. Empty means any. */
+  materials: Material[]
+  /** Other feature ids that must not be combined with this one. */
+  conflicts: string[]
+  cost: {
+    /** One-off origination, plates or tooling. */
+    setup?: Money
+    /** Added cost per card. */
+    perCard?: Money
+    note?: string
+  }
+  leadTimeWeeks?: [number, number]
+  /** How hard it is to imitate convincingly with commercial equipment. */
+  resistance: 'low' | 'medium' | 'high'
+  /** Smallest order where this is realistic. */
+  minQuantity: number
+  /** Spot-colour layer this feature's artwork goes on in the export, if any. */
+  exportLayer?: string
+  /** Set when the editor has a generator that draws this feature. */
+  generator?: 'guilloche' | 'microtext' | 'uv' | 'ghost' | 'rainbow' | 'pattern' | 'hologram' | 'barcode'
+  /** For hologram-type features: a patch, or a film over the whole face. */
+  placement?: 'patch' | 'full-face'
+  sources: Source[]
+}
+
+export interface Printer {
+  id: string
+  brand: string
+  model: string
+  status: 'current' | 'discontinued'
+  cls: 'desktop-dtc' | 'desktop-retransfer' | 'desktop-inkjet' | 'desktop-laser'
+  dpi: number
+  /** Unprintable border on each edge. 0 for over-the-edge. */
+  marginMm: number
+  /**
+   * Bitmap the maker's driver or SDK documents for a full card, in pixels, long edge first
+   * (for example [1016, 648]). Left out when the maker does not publish one.
+   */
+  canvasPx?: [number, number]
+  flags: PrinterFlag[]
+  /** Flags available only as a factory or field option. */
+  optionalFlags: PrinterFlag[]
+  cardSizes: string[]
+  thicknessMm?: [number, number]
+  materials: Material[]
+  price?: Money
+  /** Consumables for one full-colour front with black back, where it could be worked out. */
+  costPerCard?: Money
+  notes?: string
+  sources: Source[]
+}
+
+export interface ArtworkSpec {
+  /** True when the supplier publishes artwork requirements; false means we use safe defaults. */
+  published: boolean
+  formats: string[]
+  colourMode: 'CMYK' | 'RGB' | 'either'
+  dpi?: number
+  bleedMm?: number
+  safeMm?: number
+  outlineFonts?: boolean
+  minFontPt?: number
+  minLineMm?: number
+  templateUrl?: string
+  specUrl?: string
+  notes?: string
+}
+
+export interface Manufacturer {
+  id: string
+  name: string
+  country: string
+  region: 'north-america' | 'europe' | 'uk' | 'asia-pacific' | 'latin-america' | 'middle-east-africa' | 'global'
+  cls: 'bureau' | 'commercial' | 'high-security'
+  url: string
+  summary: string
+  /** Credential technology ids offered. Empty means not stated; treat as "ask". */
+  techs: string[]
+  materials: Material[]
+  /** Security feature ids offered, where stated. */
+  features: string[]
+  /** True when `features` is known to be the full list rather than a partial one. */
+  featuresComplete: boolean
+  moq?: number
+  leadTimeDays?: [number, number]
+  artwork: ArtworkSpec
+  sources: Source[]
+}
+
+export interface LayoutRule {
+  id: string
+  title: string
+  /** What the rule protects: legibility, verification, production, privacy. */
+  topic: 'legibility' | 'verification' | 'production' | 'privacy' | 'accessibility'
+  severity: 'error' | 'warning' | 'tip'
+  /** Shown when the rule fires. */
+  message: string
+  /** Why it matters, for the explanation panel. */
+  rationale: string
+  /** Numeric threshold with unit, where the rule has one. */
+  value?: number
+  unit?: string
+  sources: Source[]
+}
+
+export interface GlossaryTerm {
+  term: string
+  aka?: string[]
+  definition: string
+}
+
+// ---------------------------------------------------------------------------------------------
+// The design document (what the user builds, saves and exports).
+// ---------------------------------------------------------------------------------------------
+
+export type Route =
+  | { kind: 'undecided' }
+  | { kind: 'generic'; cls: RouteClass }
+  | { kind: 'printer'; id: string }
+  | { kind: 'manufacturer'; id: string }
+
+export type SideId = 'front' | 'back'
+
+/**
+ * Print layers. `art` is ordinary colour; `k` is resin/pure black (barcodes, small text); `uv` is
+ * invisible fluorescent ink; `foil` marks a hologram or foil position; `tech` is never printed.
+ */
+export type LayerId = 'art' | 'k' | 'uv' | 'foil' | 'tech'
+
+export type UvInk = 'UV-Blue' | 'UV-Green' | 'UV-Yellow' | 'UV-Red'
+
+interface ElBase {
+  id: string
+  /** Label shown in the layer list. */
+  name: string
+  x: number
+  y: number
+  w: number
+  h: number
+  /** Degrees clockwise about the element centre. */
+  rot: number
+  layer: LayerId
+  /** Only for layer `uv`. */
+  uvInk?: UvInk
+  opacity: number
+  locked?: boolean
+  hidden?: boolean
+  /** Id of the security feature this element was added for; removed with the feature. */
+  feature?: string
+}
+
+export type FontId = 'inter' | 'atkinson' | 'source-sans' | 'public-sans' | 'plex-mono'
+
+export interface TextEl extends ElBase {
+  type: 'text'
+  /** May contain {{field}} placeholders. */
+  text: string
+  font: FontId
+  weight: 400 | 600 | 700
+  /** Font size in points. */
+  size: number
+  color: string
+  align: 'left' | 'center' | 'right'
+  upper: boolean
+  /** Extra letter spacing in thousandths of an em. */
+  tracking: number
+  /** Shrink long values so they fit the box width instead of overflowing. */
+  shrink: boolean
+}
+
+export interface PhotoEl extends ElBase {
+  type: 'photo'
+  /** Field that names the photo file for each person. */
+  field: string
+  shape: 'rect' | 'rounded' | 'ellipse'
+  /** Ghost images are a faded second copy of the portrait. */
+  ghost: boolean
+  border: number
+  borderColor: string
+}
+
+export interface ImageEl extends ElBase {
+  type: 'image'
+  asset: string
+  fit: 'contain' | 'cover'
+}
+
+export interface ShapeEl extends ElBase {
+  type: 'shape'
+  shape: 'rect' | 'ellipse' | 'line'
+  fill: string | null
+  /** Second colour for a left-to-right blend (rainbow / iris print). */
+  fill2: string | null
+  stroke: string | null
+  strokeW: number
+  radius: number
+}
+
+export type Symbology = 'qrcode' | 'code128' | 'pdf417' | 'datamatrix' | 'azteccode' | 'code39'
+
+export interface BarcodeEl extends ElBase {
+  type: 'barcode'
+  symbology: Symbology
+  /** May contain {{field}} placeholders. */
+  value: string
+  color: string
+}
+
+export interface GuillocheEl extends ElBase {
+  type: 'guilloche'
+  style: 'rosette' | 'band' | 'border' | 'mesh'
+  /** Number of interleaved curves. */
+  curves: number
+  /** Lobes (rosette) or waves across the width (band). */
+  waves: number
+  /** 0..1 depth of the modulation. */
+  depth: number
+  /** Secondary frequency ratio, gives the woven look. */
+  twist: number
+  seed: number
+  color: string
+  color2: string | null
+  strokeW: number
+}
+
+export interface MicrotextEl extends ElBase {
+  type: 'microtext'
+  text: string
+  /** Capital-letter height in mm. */
+  heightMm: number
+  style: 'line' | 'border' | 'wave'
+  color: string
+  /** Deliberate misspelling inserted once, as a covert check. Empty for none. */
+  deliberateError: string
+}
+
+export interface PatternEl extends ElBase {
+  type: 'pattern'
+  style: 'line-relief' | 'fine-lines' | 'anti-copy'
+  /** Line pitch in mm. */
+  pitch: number
+  strokeW: number
+  angle: number
+  /** Short word concealed in the pattern (anti-copy / relief). */
+  word: string
+  color: string
+  seed: number
+}
+
+export interface HologramEl extends ElBase {
+  type: 'hologram'
+  shape: 'rect' | 'ellipse' | 'full-face'
+  /** What the supplier should originate or which stock design to use. */
+  brief: string
+}
+
+export type Element =
+  | TextEl
+  | PhotoEl
+  | ImageEl
+  | ShapeEl
+  | BarcodeEl
+  | GuillocheEl
+  | MicrotextEl
+  | PatternEl
+  | HologramEl
+
+export interface Asset {
+  id: string
+  name: string
+  mime: string
+  dataUrl: string
+  /** Pixel size, or the viewBox size for SVG. */
+  w: number
+  h: number
+}
+
+export interface VariableField {
+  key: string
+  label: string
+  /** Sample value used in the preview and in the artwork proof. */
+  sample: string
+  kind: 'text' | 'photo' | 'date' | 'number'
+  required: boolean
+}
+
+export interface CardSpec {
+  size: 'CR80'
+  orientation: 'portrait' | 'landscape'
+  material: Material
+  sides: 1 | 2
+  /** Lanyard slot. Punching is refused when the chosen technology forbids it. */
+  slot: 'none' | 'short-edge' | 'long-edge'
+}
+
+export interface Design {
+  schema: 1
+  name: string
+  route: Route
+  /** Number of cards to order or print; drives pricing. */
+  quantity: number
+  /** Whether a desktop printer is already owned (hardware then excluded from the estimate). */
+  ownsPrinter: boolean
+  card: CardSpec
+  /** Credential technology ids inside the card. Empty means a plain visual-only card. */
+  techs: string[]
+  /** Selected security feature ids. */
+  features: string[]
+  sides: Record<SideId, Element[]>
+  fields: VariableField[]
+  assets: Record<string, Asset>
+  /** Brand colours with optional print references, listed in the spec sheet. */
+  swatches: { name: string; hex: string; pantone?: string }[]
+  notes: string
+}
+
+/** One person in a batch. Keys are VariableField keys. Never written into the saved design. */
+export type PersonRecord = Record<string, string>

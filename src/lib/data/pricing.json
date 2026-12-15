@@ -1,0 +1,188 @@
+{
+ "asOf": "2026-12-14",
+ "currency": "USD",
+ "base": {
+  "desktop-dtc": {
+   "points": [
+    {
+     "q": 1,
+     "low": 0.28,
+     "high": 0.5
+    }
+   ],
+   "basis": "derived",
+   "note": "Full-colour ribbon for one side, worked out as ribbon price divided by prints per roll at US resellers: from USD 71 for 250 prints to USD 99.99 for 200 prints. Small 100-print starter ribbons cost more per card (about USD 0.60 to 0.70); half-panel ribbons cost less. A black-only back adds one or two cents.",
+   "sources": [
+    {
+     "title": "IDSecurityOnline: IDP SMART-31/51 YMCKO ribbon, 250 cards",
+     "url": "https://www.idsecurityonline.com/idp-smart-31-51-ymcko-full-color-ribbon-cleaning-roller-250-cards.htm",
+     "retrieved": "2026-12-14",
+     "note": "USD 71.00 for 250 prints, USD 0.28 per card."
+    },
+    {
+     "title": "IDSecurityOnline: Fargo DTC1500 printer and supplies",
+     "url": "https://www.idsecurityonline.com/fargo/dtc1500-single-sided-id-card-printer.htm",
+     "retrieved": "2026-12-14",
+     "note": "YMCKO 500 ribbon at USD 148.00, USD 0.30 per card."
+    },
+    {
+     "title": "Bodno: Zebra 800300-350 YMCKO ribbon",
+     "url": "https://bodno.com/products/zebra-800300-350-ribbon",
+     "retrieved": "2026-12-14",
+     "note": "USD 99.99 for 200 prints, USD 0.50 per card."
+    }
+   ]
+  },
+  "desktop-retransfer": {
+   "points": [
+    {
+     "q": 1,
+     "low": 0.4,
+     "high": 0.65
+    }
+   ],
+   "basis": "derived",
+   "note": "Colour ribbon plus clear retransfer film for one side, worked out from US reseller prices and stated yields: about USD 0.40 at sale prices to USD 0.65 at list. A UV (fluorescent) ribbon in place of the standard one adds roughly USD 0.13 to 0.25 per card; holographic film in place of clear film costs about USD 1.00 more per card.",
+   "sources": [
+    {
+     "title": "IDSecurityOnline: Fargo HDP6600 YMCK ribbon, 750 images",
+     "url": "https://www.idsecurityonline.com/fargo-hdp6600-ymck-ribbon-750-images.htm",
+     "retrieved": "2026-12-14",
+     "note": "Ribbon USD 199.00 sale or USD 388.00 retail for 750; clear film about USD 0.13 per card. Total USD 0.40 to 0.65."
+    },
+    {
+     "title": "IDSecurityOnline: Evolis Avansia YMCK ribbon, 500 prints",
+     "url": "https://www.idsecurityonline.com/evolis-avansia-ymck-color-ribbon-500-prints.htm",
+     "retrieved": "2026-12-14",
+     "note": "Ribbon USD 169.60 for 500 plus film USD 54.40 for 500: USD 0.45 per card."
+    },
+    {
+     "title": "IDSecurityOnline: Evolis Agilia YMCK ribbon, 600 prints",
+     "url": "https://www.idsecurityonline.com/evolis-agilia-ymck-color-ribbon-600-prints.htm",
+     "retrieved": "2026-12-14",
+     "note": "Ribbon USD 204.00 for 600 plus film: USD 0.44 per card."
+    }
+   ]
+  },
+  "desktop-inkjet": {
+   "points": [],
+   "basis": "estimate",
+   "note": "No public figure: makers of inkjet card printers do not publish cartridge yields alongside prices, so a cost per card could not be worked out. Ask the reseller.",
+   "sources": []
+  },
+  "desktop-laser": {
+   "points": [],
+   "basis": "estimate",
+   "note": "No public figure. A laser engraver uses no ribbon, so running cost is mostly the polycarbonate card itself, which is quoted per order.",
+   "sources": []
+  },
+  "bureau": {
+   "points": [
+    {
+     "q": 10,
+     "low": 3.85,
+     "high": 8.0
+    },
+    {
+     "q": 100,
+     "low": 2.56,
+     "high": 5.2
+    },
+    {
+     "q": 500,
+     "low": 1.93,
+     "high": 5.2
+    }
+   ],
+   "basis": "derived",
+   "note": "Finished photo ID cards, each with its own name and photo, from two online bureaus that publish prices. Low end: a UK bureau (GBP 2.99, 1.99 and 1.50 each at 10, 100 and 500 cards, before VAT, converted at 1.2873). High end: a US bureau (USD 8.00 for one card, 35% off at 100 to 250; no published price beyond that). Chips and security extras are not included.",
+   "sources": [
+    {
+     "title": "Digital ID: photo ID card printing prices",
+     "url": "https://www.digitalid.co.uk/photo-id-card-printing",
+     "retrieved": "2026-12-14"
+    },
+    {
+     "title": "IDCreator: pricing",
+     "url": "https://www.idcreator.com/pricing",
+     "retrieved": "2026-12-14"
+    },
+    {
+     "title": "European Central Bank reference rate, GBP to USD (via Frankfurter)",
+     "url": "https://api.frankfurter.dev/v1/latest?base=GBP&symbols=USD",
+     "retrieved": "2026-12-14",
+     "note": "1 GBP = 1.2873 USD on 2026-12-14. Used to convert UK price lists."
+    }
+   ]
+  },
+  "commercial": {
+   "points": [
+    {
+     "q": 100,
+     "low": 1.09,
+     "high": 1.09
+    },
+    {
+     "q": 500,
+     "low": 0.44,
+     "high": 0.45
+    },
+    {
+     "q": 1000,
+     "low": 0.32,
+     "high": 0.32
+    }
+   ],
+   "basis": "derived",
+   "note": "Plain PVC cards with the same colour design on every card, no chip and no names or photos, from two UK plastic card printers that publish price lists (GBP 0.85, 0.34 to 0.35 and 0.245 to 0.25 each at 100, 500 and 1,000, before VAT, converted at 1.2873). Large card factories do not publish prices; treat this as a reference point and get quotes.",
+   "sources": [
+    {
+     "title": "CPcards: how much do plastic cards cost",
+     "url": "https://www.cpcards.co.uk/how-much-do-plastic-cards-cost/",
+     "retrieved": "2026-12-14"
+    },
+    {
+     "title": "The Card Network: printed plastic cards",
+     "url": "https://www.thecardnetwork.co.uk/products/printed-plastic-cards",
+     "retrieved": "2026-12-14"
+    },
+    {
+     "title": "European Central Bank reference rate, GBP to USD (via Frankfurter)",
+     "url": "https://api.frankfurter.dev/v1/latest?base=GBP&symbols=USD",
+     "retrieved": "2026-12-14",
+     "note": "1 GBP = 1.2873 USD on 2026-12-14. Used to convert UK price lists."
+    }
+   ]
+  },
+  "high-security": {
+   "points": [],
+   "basis": "estimate",
+   "note": "No public prices. High-security manufacturers quote each project, usually with minimum orders in the thousands and lead times of months.",
+   "sources": []
+  }
+ },
+ "blankCard": {
+  "low": 0.1,
+  "high": 0.12,
+  "basis": "published",
+  "note": "Plain white PVC card, standard size, 0.76 mm (30 mil): USD 9.99 per 100 (list USD 11.60) or USD 50 per 500. Composite PVC-PET cards, better for laminating and retransfer printers, cost about USD 0.29."
+ },
+ "printerHardware": {},
+ "sources": [
+  {
+   "title": "AlphaCard: standard blank PVC cards, CR80 30 mil, pack of 100",
+   "url": "https://www.alphacard.com/standard-blank-pvc-cards-cr80-30mil-100",
+   "retrieved": "2026-12-14"
+  },
+  {
+   "title": "IDSecurityOnline: Fargo DTC4500e printer and supplies (blank card pricing)",
+   "url": "https://www.idsecurityonline.com/fargo/dtc4500e-single-sided-id-card-printer.htm",
+   "retrieved": "2026-12-14"
+  },
+  {
+   "title": "IDSecurityOnline: composite PVC-PET cards",
+   "url": "https://www.idsecurityonline.com/cr80-030-composite-pvc-pet-cards.htm",
+   "retrieved": "2026-12-14"
+  }
+ ]
+}

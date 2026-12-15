@@ -1,0 +1,2814 @@
+[
+ {
+  "id": "hid-global",
+  "name": "HID Global",
+  "country": "United States",
+  "region": "north-america",
+  "cls": "commercial",
+  "url": "https://www.hidglobal.com/",
+  "summary": "Maker of HID Prox, iCLASS and Seos access cards, sold mostly through resellers. Custom printed cards are ordered through its HID Card Services programme, whose artwork guide could not be read for this survey, so ask for it.",
+  "techs": [
+   "hid-prox",
+   "hid-prox-clamshell",
+   "indala",
+   "hid-iclass-legacy",
+   "hid-iclass-se",
+   "hid-seos",
+   "dual-tech-migration",
+   "mifare-classic",
+   "mifare-desfire-ev3",
+   "magnetic-stripe"
+  ],
+  "materials": [
+   "pvc",
+   "composite"
+  ],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "HID Card Printing and Handling Guide (MKT-000006 Rev A.3), third-party mirror",
+    "url": "https://bsai.com.mx/cdn/shop/files/perforacion_guide.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Document dated 2007 to 2010 and read from a mirror. hidglobal.com was blocked, so the current product range, minimum order, lead time and factory artwork guide are not confirmed."
+   },
+   {
+    "title": "IDSecurityOnline: HID proximity cards",
+    "url": "https://www.idsecurityonline.com/hid-proximity-cards/",
+    "retrieved": "2026-12-14",
+    "note": "Reseller listing, used only as evidence of which HID card types are on sale."
+   },
+   {
+    "title": "IDSecurityOnline: HID iCLASS and Seos cards",
+    "url": "https://www.idsecurityonline.com/iclass_cards/",
+    "retrieved": "2026-12-14",
+    "note": "Reseller listing, used only as evidence of which HID card types are on sale."
+   },
+   {
+    "title": "IDSecurityOnline: HID MIFARE and DESFire cards",
+    "url": "https://www.idsecurityonline.com/mifare-cards/",
+    "retrieved": "2026-12-14",
+    "note": "Reseller listing, used only as evidence of which HID card types are on sale."
+   }
+  ]
+ },
+ {
+  "id": "idemia",
+  "name": "IDEMIA",
+  "country": "France",
+  "region": "europe",
+  "cls": "high-security",
+  "url": "https://www.idemia.com/",
+  "summary": "Large secure printer of driving licences, state ID cards and payment cards for governments and banks. It works on government and bank programmes and is not a supplier you can order staff badges from.",
+  "techs": [],
+  "materials": [
+   "eco"
+  ],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "IDEMIA home page",
+    "url": "https://www.idemia.com/",
+    "retrieved": "2026-12-14",
+    "note": "Country is general knowledge in the research notes, not read on a fetched page."
+   },
+   {
+    "title": "IDEMIA: driver's license and DMV solutions",
+    "url": "https://www.idemia.com/drivers-license-and-dmv-solutions",
+    "retrieved": "2026-12-14",
+    "note": "No chip, substrate or security feature detail is published on this page."
+   },
+   {
+    "title": "IDEMIA press release: metal and recycled PVC cards",
+    "url": "https://www.idemia.com/press-release/idemia-secure-transactions-brings-premium-metal-and-recycled-pvc-cards-hsbc-mexicos-new-travel-one-offering-2026-12-09",
+    "retrieved": "2026-12-14",
+    "note": "Recycled PVC is evidenced for payment cards only, from the press release title."
+   }
+  ]
+ },
+ {
+  "id": "thales",
+  "name": "Thales",
+  "country": "France",
+  "region": "europe",
+  "cls": "high-security",
+  "url": "https://www.thalesgroup.com/",
+  "summary": "Listed in the survey as a high-security identity card maker. Its polycarbonate ID card page and the rest of its website blocked automated reading, so nothing about its cards or artwork rules is confirmed here.",
+  "techs": [],
+  "materials": [],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Thales: polycarbonate ID card page",
+    "url": "https://www.thalesgroup.com/en/markets/digital-identity-and-security/government/identity/polycarbonate-id-card",
+    "retrieved": "2026-12-14",
+    "note": "The supplier site answered automated reading with a bot challenge on 2026-12-14, so this page was not read. Role, technologies and features are unverified. Country is general knowledge in the research notes, not read on a fetched page."
+   }
+  ]
+ },
+ {
+  "id": "giesecke-devrient",
+  "name": "Giesecke+Devrient",
+  "country": "Germany",
+  "region": "europe",
+  "cls": "high-security",
+  "url": "https://www.gi-de.com/en/",
+  "summary": "Maker of payment and transit smart cards with card personalisation services, including recycled PVC card bodies. It serves banks and transit operators at volume, and government ID work is handled by its joint venture Veridos.",
+  "techs": [],
+  "materials": [
+   "eco"
+  ],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "G+D: smart cards",
+    "url": "https://www.gi-de.com/en/financial-platforms/payment-technology/smart-cards",
+    "retrieved": "2026-12-14",
+    "note": "Country is general knowledge in the research notes, not read on a fetched page. Access control technologies are not listed on the pages read."
+   },
+   {
+    "title": "G+D: card issuance services",
+    "url": "https://www.gi-de.com/en/financial-platforms/payment-technology/card-issuance-services",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "veridos",
+  "name": "Veridos",
+  "country": "Germany",
+  "region": "europe",
+  "cls": "high-security",
+  "url": "https://www.veridos.com/en/",
+  "summary": "Makes passports, ID cards and driving licences for governments, with laser engraved, UV and lens based security features. It works through government tenders, so it is a reference for feature names more than a badge supplier.",
+  "techs": [],
+  "materials": [],
+  "features": [
+   "uv-personal-data",
+   "uv-ink",
+   "laser-engraving",
+   "lens-features"
+  ],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Veridos: physical documents",
+    "url": "https://www.veridos.com/en/solutions/physical-documents/",
+    "retrieved": "2026-12-14",
+    "note": "Country is general knowledge in the research notes, not read on a fetched page. Card substrates and chip types are not stated."
+   },
+   {
+    "title": "Veridos: downloads",
+    "url": "https://www.veridos.com/en/downloads/",
+    "retrieved": "2026-12-14",
+    "note": "Brochures and press material only, no artwork specification."
+   }
+  ]
+ },
+ {
+  "id": "cardlogix",
+  "name": "CardLogix",
+  "country": "United States",
+  "region": "north-america",
+  "cls": "high-security",
+  "url": "https://www.cardlogix.com/",
+  "summary": "Card supplier with a printing services page that the survey could not open. Its website blocked automated reading, so its technologies, minimum order and artwork rules are unconfirmed and have to be asked for.",
+  "techs": [],
+  "materials": [],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "CardLogix: printing services page",
+    "url": "https://cardlogix.com/services/printing.asp",
+    "retrieved": "2026-12-14",
+    "note": "The supplier site answered automated reading with a bot challenge on 2026-12-14, so this page was not read. Country is marked as unverified recall in the research notes. Role and class are taken from the survey list, not from a page."
+   }
+  ]
+ },
+ {
+  "id": "austria-card",
+  "name": "Austria Card",
+  "country": "Austria",
+  "region": "europe",
+  "cls": "high-security",
+  "url": "https://www.austriacard.com/",
+  "summary": "Payment card manufacturer and security printer that also supplies government identity solutions. It makes contact, contactless and dual interface cards, including recycled PVC bodies, for banks and public bodies.",
+  "techs": [
+   "contact-chip"
+  ],
+  "materials": [
+   "pvc",
+   "eco"
+  ],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Austria Card: payment services",
+    "url": "https://www.austriacard.com/solutions/payment-services/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Austria Card: security printing",
+    "url": "https://www.austriacard.com/solutions/security-printing/",
+    "retrieved": "2026-12-14",
+    "note": "The security print features named here are for paper documents, so none is recorded for cards."
+   },
+   {
+    "title": "AUSTRIACARD corporate presentation, November 2026",
+    "url": "https://www.austriacard.com/wp-content/uploads/2026/11/ACAG_Corporate-Presentation-Nov-2026.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "paragon-id",
+  "name": "Paragon ID",
+  "country": "France",
+  "region": "europe",
+  "cls": "commercial",
+  "url": "https://www.paragon-id.com/en",
+  "summary": "Makes contactless cards and inlays for transport, payment and identity, and runs a bureau that prints and encodes student ID cards for UK universities. It suits large organisations that want cards issued for them.",
+  "techs": [],
+  "materials": [
+   "eco"
+  ],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Paragon ID: student ID card solutions for universities",
+    "url": "https://www.paragon-id.com/en/solutions/student-id-card-solutions-for-universities",
+    "retrieved": "2026-12-14",
+    "note": "Headquarters country is general knowledge in the research notes; the UK bureau activity is read from this page. Chip families are not named."
+   },
+   {
+    "title": "Paragon ID: polycarbonate CoreLam for eID cards",
+    "url": "https://www.paragon-id.com/en/solutions/polycarbonate-corelam-for-eid-cards",
+    "retrieved": "2026-12-14",
+    "note": "Describes an inlay sold to card makers, so its features are not recorded for finished cards."
+   },
+   {
+    "title": "Paragon ID: secure identity",
+    "url": "https://www.paragon-id.com/en/sectors/secure-identity",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "dz-card",
+  "name": "dz card",
+  "country": "Thailand",
+  "region": "asia-pacific",
+  "cls": "high-security",
+  "url": "https://www.dzcard.com/",
+  "summary": "Smart card factory and personalisation bureau that sells access control ID cards with MIFARE and DESFire options, custom holograms and colour-shifting ink. It suits larger orders that need a factory made card.",
+  "techs": [
+   "mifare-classic",
+   "mifare-plus",
+   "mifare-desfire-ev1",
+   "mifare-desfire-ev2",
+   "uhf-gen2",
+   "magnetic-stripe"
+  ],
+  "materials": [
+   "pvc",
+   "petg",
+   "eco"
+  ],
+  "features": [
+   "ovi",
+   "hot-stamp-foil-2d",
+   "core-inclusions"
+  ],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "dz card: enterprise security",
+    "url": "https://www.dzcard.com/for-business/enterprise-security",
+    "retrieved": "2026-12-14",
+    "note": "MIFARE and DESFire are offered as emulations on dual interface chips. 125 kHz, iCLASS, Seos, LEGIC and DESFire EV3 are not mentioned."
+   },
+   {
+    "title": "dz card: DZign studio",
+    "url": "https://www.dzcard.com/services/dzign-studio",
+    "retrieved": "2026-12-14",
+    "note": "Design service only, no file format, bleed or resolution rules."
+   },
+   {
+    "title": "dz card: TOPPAN Security to acquire dzcard Group",
+    "url": "https://www.dzcard.com/blog/toppan-security-strengthens-market-leadership-in-asia-with-acquisition-of-dzcard-group",
+    "retrieved": "2026-12-14",
+    "note": "Country is as given in the research brief. Completion of the acquisition was not checked."
+   }
+  ]
+ },
+ {
+  "id": "toppan-security",
+  "name": "TOPPAN Security",
+  "country": "Japan",
+  "region": "asia-pacific",
+  "cls": "high-security",
+  "url": "https://toppansecurity.com/",
+  "summary": "Makes polycarbonate government ID cards, passports and payment cards, with colour laser portraits, clear windows and changeable laser images. It serves governments and banks, not small badge orders.",
+  "techs": [],
+  "materials": [
+   "polycarbonate"
+  ],
+  "features": [
+   "polycarbonate-body",
+   "laser-engraving",
+   "colour-laser",
+   "cli-mli",
+   "clear-window",
+   "ovi",
+   "embedded-hologram-pc",
+   "uv-ink"
+  ],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "TOPPAN Security: ID cards",
+    "url": "https://toppansecurity.com/identity/id-cards",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "TOPPAN Security: CHROMA colour laser",
+    "url": "https://toppansecurity.com/identity/chroma",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "TOPPAN Security: about us",
+    "url": "https://toppansecurity.com/about-us",
+    "retrieved": "2026-12-14",
+    "note": "The page says only that the company is part of the Japanese TOPPAN Group. Its legal headquarters is not stated on the pages read."
+   }
+  ]
+ },
+ {
+  "id": "canadian-bank-note",
+  "name": "Canadian Bank Note",
+  "country": "Canada",
+  "region": "north-america",
+  "cls": "high-security",
+  "url": "https://www.cbnco.com/",
+  "summary": "Security printer that produces polycarbonate driving licences, passports and civil ID systems for governments. Nothing on its site can be ordered for company badges.",
+  "techs": [],
+  "materials": [
+   "polycarbonate"
+  ],
+  "features": [
+   "polycarbonate-body"
+  ],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "CBN: driver and vehicle",
+    "url": "https://www.cbnco.com/solutions-technology/driver-vehicle/",
+    "retrieved": "2026-12-14",
+    "note": "Country is general knowledge in the research notes, taken from the company name."
+   },
+   {
+    "title": "CBN: civil identification",
+    "url": "https://www.cbnco.com/solutions-technology/civil-identification/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "valid",
+  "name": "Valid",
+  "country": "Brazil",
+  "region": "latin-america",
+  "cls": "high-security",
+  "url": "https://valid.com/",
+  "summary": "Brazilian producer of payment cards and government ID, with chip embedding, inkjet printing and recycled PVC cards. Its public pages are aimed at banks and public bodies.",
+  "techs": [],
+  "materials": [
+   "eco"
+  ],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Valid: cartoes (payment cards)",
+    "url": "https://valid.com/banking-meios-de-pagamento/cartoes",
+    "retrieved": "2026-12-14",
+    "note": "Page is in Portuguese. Access control technologies and security features are not stated."
+   },
+   {
+    "title": "Valid home page",
+    "url": "https://valid.com/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "semlex",
+  "name": "Semlex",
+  "country": "Belgium",
+  "region": "europe",
+  "cls": "high-security",
+  "url": "https://www.semlex.com/",
+  "summary": "Supplies biometric ID cards and other identity documents to governments, in PVC or polycarbonate with colour-shifting ink, guilloche, microtext and UV printing. It works on government contracts, not company badges.",
+  "techs": [
+   "contact-chip"
+  ],
+  "materials": [
+   "pvc",
+   "polycarbonate"
+  ],
+  "features": [
+   "ovi",
+   "uv-ink",
+   "photochromic-ink",
+   "guilloche",
+   "rainbow-printing",
+   "microtext",
+   "anti-copy-pattern",
+   "laser-engraving",
+   "polycarbonate-body"
+  ],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Semlex: cartes biometriques",
+    "url": "https://www.semlex.com/produits/cartes-biometriques/",
+    "retrieved": "2026-12-14",
+    "note": "Page is in French. The contact chip is inferred from the ISO 7816 standard it cites, and the sunlight-activated motif is recorded as photochromic ink."
+   }
+  ]
+ },
+ {
+  "id": "pwpw",
+  "name": "PWPW (Polish Security Printing Works)",
+  "country": "Poland",
+  "region": "europe",
+  "cls": "high-security",
+  "url": "https://www.pwpw.pl/en/",
+  "summary": "Polish state security printer that also sells business ID and loyalty cards in PVC or polycarbonate, with guilloche, microtext, colour-shifting ink, UV ink and laser personalisation. A possible high-security supplier for organisations in Europe.",
+  "techs": [
+   "contact-chip"
+  ],
+  "materials": [
+   "pvc",
+   "polycarbonate"
+  ],
+  "features": [
+   "guilloche",
+   "microtext",
+   "rainbow-printing",
+   "ovi",
+   "uv-ink",
+   "metallic-ink",
+   "pearlescent-ink",
+   "see-through-register",
+   "polycarbonate-body",
+   "clear-window",
+   "cli-mli",
+   "laser-engraving",
+   "colour-laser",
+   "laser-perforation"
+  ],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "PWPW: cards",
+    "url": "https://www.pwpw.pl/en/Products/Cards/Cards.html",
+    "retrieved": "2026-12-14",
+    "note": "Pages are undated. Chip families are not named, and no artwork specification is published."
+   },
+   {
+    "title": "PWPW: identity documents",
+    "url": "https://www.pwpw.pl/en/Products/Documents/IDs.html",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "PWPW: printing techniques",
+    "url": "https://www.pwpw.pl/en/Competencies/Printing_techniques.html",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "PWPW: personalisation",
+    "url": "https://www.pwpw.pl/en/Competencies/Personalisation.html",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "in-groupe",
+  "name": "IN Groupe",
+  "country": "France",
+  "region": "europe",
+  "cls": "high-security",
+  "url": "https://ingroupe.com/",
+  "summary": "French secure identity group that supplies ID card components such as LASINK colour laser portraits, holograms and chips, and workplace access cards for organisations. It serves governments and large organisations.",
+  "techs": [
+   "contact-chip"
+  ],
+  "materials": [
+   "polycarbonate"
+  ],
+  "features": [
+   "colour-laser"
+  ],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "IN Groupe: secure components",
+    "url": "https://ingroupe.com/solutions/secure-components/",
+    "retrieved": "2026-12-14",
+    "note": "Country is general knowledge in the research notes, not read on a fetched page."
+   },
+   {
+    "title": "IN Groupe: workplace access",
+    "url": "https://ingroupe.com/solutions/identity-solutions-for-organisations/workplace-access/",
+    "retrieved": "2026-12-14",
+    "note": "Chip families for access cards are not named."
+   }
+  ]
+ },
+ {
+  "id": "bundesdruckerei",
+  "name": "Bundesdruckerei",
+  "country": "Germany",
+  "region": "europe",
+  "cls": "high-security",
+  "url": "https://www.bundesdruckerei.de/en",
+  "summary": "German federal security printer that makes polycarbonate electronic ID cards and passport systems. It works for government only.",
+  "techs": [],
+  "materials": [
+   "polycarbonate"
+  ],
+  "features": [
+   "polycarbonate-body"
+  ],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Bundesdruckerei: passport and ID card systems",
+    "url": "https://www.bundesdruckerei-gmbh.de/en/solutions/passport-and-id-card-systems",
+    "retrieved": "2026-12-14",
+    "note": "Shallow read. Security features are not listed on the pages read."
+   },
+   {
+    "title": "Bundesdruckerei home page",
+    "url": "https://www.bundesdruckerei.de/en",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "hirsch",
+  "name": "Hirsch",
+  "country": "United States",
+  "region": "north-america",
+  "cls": "commercial",
+  "url": "https://hirschsecure.com/",
+  "summary": "Access control vendor that sells 125 kHz proximity cards printed with your artwork at the factory by offset. It suits organisations that already use these cards and can order 1,000 or more.",
+  "techs": [
+   "magnetic-stripe"
+  ],
+  "materials": [
+   "pvc",
+   "composite"
+  ],
+  "features": [],
+  "featuresComplete": false,
+  "moq": 1000,
+  "leadTimeDays": [
+   35,
+   42
+  ],
+  "artwork": {
+   "published": true,
+   "formats": [
+    "EPS",
+    "TIFF"
+   ],
+   "colourMode": "CMYK",
+   "dpi": 300,
+   "bleedMm": 2.54,
+   "outlineFonts": true,
+   "specUrl": "https://go.hirschsecure.com/hubfs/PACs/Credentials/Hirsch-Proximity-Card-Custom-Art-Ordering-Guide.pdf",
+   "notes": "Only EPS or TIFF files are accepted. Colours may be CMYK or named Pantone (PMS). Convert all text, logos and graphics to outlines. Do not place a photo or barcode over the chip area: ask Hirsch where the exclusion area is for your card type. Slots may only be punched at the dots marked on the card back. A signed artwork approval is needed before production, and the artwork set-up fee must be a line on the purchase order."
+  },
+  "sources": [
+   {
+    "title": "Hirsch Proximity Card Custom Art Ordering Guide",
+    "url": "https://go.hirschsecure.com/hubfs/PACs/Credentials/Hirsch-Proximity-Card-Custom-Art-Ordering-Guide.pdf",
+    "retrieved": "2026-12-14",
+    "note": "PDF dated 2026-06-11. Lead time of 5 to 6 weeks runs from artwork approval. Country is taken from US contact numbers."
+   },
+   {
+    "title": "Hirsch 125 kHz Proximity Handling Guide",
+    "url": "https://go.hirschsecure.com/hubfs/PACs/Credentials/Hirsch-Proximity-Handling-Guide.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Revision dated 2026-02-25."
+   },
+   {
+    "title": "Hirsch proximity credentials datasheet",
+    "url": "https://go.hirschsecure.com/hubfs/44142801/PACs/datasheet/Proximity_Credentials_DS.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "universal-smart-cards",
+  "name": "Universal Smart Cards",
+  "country": "United Kingdom",
+  "region": "uk",
+  "cls": "commercial",
+  "url": "https://usmartcards.co.uk/",
+  "summary": "UK smart card and RFID card supplier with its own print studio. It prints in CMYK and Pantone spot colours and offers UV print, microprinting, guilloche, infrared and colour-shifting inks by consultation.",
+  "techs": [
+   "magnetic-stripe",
+   "contact-chip"
+  ],
+  "materials": [],
+  "features": [
+   "uv-ink",
+   "microtext",
+   "guilloche",
+   "ir-metameric-inks",
+   "ovi",
+   "spot-colours",
+   "metallic-ink"
+  ],
+  "featuresComplete": false,
+  "artwork": {
+   "published": true,
+   "formats": [
+    "PDF",
+    "QuarkXPress",
+    "AI",
+    "INDD",
+    "EPS",
+    "TIFF"
+   ],
+   "colourMode": "CMYK",
+   "dpi": 300,
+   "bleedMm": 3,
+   "outlineFonts": true,
+   "specUrl": "https://usmartcards.co.uk/pdf/Artwork-guidelines-USC-Ltd.pdf",
+   "notes": "Document size 92 x 60 mm for an 86 x 54 mm card. A press ready, colour separated PDF is preferred, and JPG is not recommended. Pantone spot colours are accepted: say which inks are metallic or special effect. Fonts may be supplied instead of outlined. Put cutter guides on a separate layer, and keep crop marks outside the bleed. Do not put variable data, the magnetic stripe or the chip position on the press artwork: show them on a separate low resolution PDF or JPG. Supply variable data as a CSV file (preferred) or a tab delimited text file."
+  },
+  "sources": [
+   {
+    "title": "USC Ltd artwork guidelines",
+    "url": "https://usmartcards.co.uk/pdf/Artwork-guidelines-USC-Ltd.pdf",
+    "retrieved": "2026-12-14",
+    "note": "PDF created 2020-12-02. The rest of the site was blocked, so the wider card range, minimum order and lead time are not confirmed. Country is inferred from the .co.uk site."
+   }
+  ]
+ },
+ {
+  "id": "pli",
+  "name": "PLI (Plasticard-Locktech International)",
+  "country": "United States",
+  "region": "north-america",
+  "cls": "commercial",
+  "url": "https://www.plicards.com/",
+  "summary": "Factory for hotel key cards, gift cards and RFID cards, printed digitally or by UV litho on PVC and recycled PVC. Its published rules cover minimum type size and line weight in more detail than most.",
+  "techs": [
+   "magnetic-stripe"
+  ],
+  "materials": [
+   "pvc",
+   "eco"
+  ],
+  "features": [
+   "hot-stamp-foil-2d",
+   "spot-colours"
+  ],
+  "featuresComplete": false,
+  "artwork": {
+   "published": true,
+   "formats": [
+    "INDD",
+    "AI",
+    "PSD",
+    "PDF"
+   ],
+   "colourMode": "CMYK",
+   "dpi": 300,
+   "bleedMm": 3.18,
+   "safeMm": 3.18,
+   "minFontPt": 6,
+   "minLineMm": 0.18,
+   "specUrl": "https://cdn.plicards.com/pli-pdf-assets/Art_Specifications.pdf",
+   "notes": "Bleed and safe margin are 1/8 inch. Vector artwork is preferred, and Photoshop files should be layered. Supply all fonts and images as a packaged document instead of outlining. Type at least 6 pt, reversed type at least 8 pt, rules and outlines at least 0.5 pt. Pantone (PMS) colours are accepted. On the magnetic stripe side the live area shrinks to 3.125 x 1.25 inches. Add a direction arrow to magnetic stripe cards but not to RFID cards. No Word, Excel, PowerPoint or Publisher files."
+  },
+  "sources": [
+   {
+    "title": "PLI art specifications",
+    "url": "https://cdn.plicards.com/pli-pdf-assets/Art_Specifications.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Undated PDF."
+   },
+   {
+    "title": "PLI: card printing attributes",
+    "url": "https://www.plicards.com/capabilities/card-printing-attributes",
+    "retrieved": "2026-12-14",
+    "note": "Foil and UV coating options are presented as decorative. No security printing features are published."
+   }
+  ]
+ },
+ {
+  "id": "tele-pak",
+  "name": "Tele-Pak (CardPrinting.com)",
+  "country": "United States",
+  "region": "north-america",
+  "cls": "commercial",
+  "url": "https://www.cardprinting.com/",
+  "summary": "US plastic card printer for gift, membership and ID cards, which also stocks HID proximity cards. It prints CMYK on composite cards and CMYK or Pantone spot colours on PVC.",
+  "techs": [
+   "hid-prox",
+   "magnetic-stripe"
+  ],
+  "materials": [
+   "pvc",
+   "composite"
+  ],
+  "features": [
+   "spot-colours"
+  ],
+  "featuresComplete": false,
+  "artwork": {
+   "published": true,
+   "formats": [
+    "AI",
+    "EPS",
+    "PDF",
+    "PSD",
+    "TIFF",
+    "INDD"
+   ],
+   "colourMode": "CMYK",
+   "dpi": 300,
+   "safeMm": 3.18,
+   "outlineFonts": true,
+   "specUrl": "https://www.cardprinting.com/pdf-resources/Guide-to-plastic-card-printing.pdf",
+   "notes": "Bleed width is set by the supplier template for each product, not stated in the guide. Keep Photoshop artwork in layers and embed all linked images. Avoid borders, because die cutting can move by about 2 mm. Composite cards are CMYK only. For large black backgrounds without small type use rich black (60 C, 40 M, 40 Y, 100 K). Upload files through the supplier site, not by email."
+  },
+  "sources": [
+   {
+    "title": "Tele-Pak guide to plastic card printing",
+    "url": "https://www.cardprinting.com/pdf-resources/Guide-to-plastic-card-printing.pdf",
+    "retrieved": "2026-12-14",
+    "note": "PDF metadata dated 2019."
+   },
+   {
+    "title": "CardPrinting.com home page",
+    "url": "https://www.cardprinting.com/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "plastek-cards",
+  "name": "Plastek Cards",
+  "country": "United States",
+  "region": "north-america",
+  "cls": "commercial",
+  "url": "https://plastekcards.com/",
+  "summary": "US custom plastic card printer offering magnetic stripes, RFID cards, foil stamping, UV ink and holograms. Minimum orders run from 25 to 250 cards depending on the options chosen.",
+  "techs": [
+   "magnetic-stripe"
+  ],
+  "materials": [
+   "pvc"
+  ],
+  "features": [
+   "uv-ink",
+   "spot-colours",
+   "hot-stamp-foil-2d"
+  ],
+  "featuresComplete": false,
+  "moq": 25,
+  "artwork": {
+   "published": true,
+   "formats": [
+    "PDF",
+    "AI"
+   ],
+   "colourMode": "CMYK",
+   "dpi": 300,
+   "outlineFonts": true,
+   "minFontPt": 5,
+   "templateUrl": "https://plastekcards.com/artwork/templates/",
+   "specUrl": "https://plastekcards.com/artwork/",
+   "notes": "RGB files are not accepted. Send a vector PDF or Illustrator file with all text outlined. Show magnetic stripes, barcodes and variable data in magenta on a separate layer labelled FPO (for position only); the supplier removes them before printing. Say which colours are Pantone spot colours and which are four colour process. Anything that gets foil or raised ink must be vector. Bleed and safe zone are drawn in the templates."
+  },
+  "sources": [
+   {
+    "title": "Plastek Cards: artwork",
+    "url": "https://plastekcards.com/artwork/",
+    "retrieved": "2026-12-14",
+    "note": "Country is not stated on the pages read."
+   },
+   {
+    "title": "Plastek Cards: artwork FAQ",
+    "url": "https://plastekcards.com/artwork/faq/",
+    "retrieved": "2026-12-14",
+    "note": "Minimum order is given as 25 to 250 cards depending on options; the pricing page states 250. No fixed lead time is published."
+   },
+   {
+    "title": "Plastek Cards: holographic card printing",
+    "url": "https://plastekcards.com/printing-options/holographic-card-printing-at-plastek-cards/",
+    "retrieved": "2026-12-14",
+    "note": "Offers a true hologram and a foil imitation. How the hologram is applied is not stated, so no hologram feature is recorded."
+   },
+   {
+    "title": "Plastek Cards: templates",
+    "url": "https://plastekcards.com/artwork/templates/",
+    "retrieved": "2026-12-14",
+    "note": "Template files are dated 2013 to 2014."
+   }
+  ]
+ },
+ {
+  "id": "ci-solutions",
+  "name": "CI Solutions (Card Integrators)",
+  "country": "United States",
+  "region": "north-america",
+  "cls": "commercial",
+  "url": "https://www.cardintegrators.com/",
+  "summary": "US card manufacturer and ID systems integrator. It publishes clear artwork requirements, but its technologies, minimum order and lead time have to be asked for.",
+  "techs": [],
+  "materials": [],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": true,
+   "formats": [
+    "AI",
+    "PSD",
+    "TIFF",
+    "EPS",
+    "PDF"
+   ],
+   "colourMode": "CMYK",
+   "dpi": 300,
+   "bleedMm": 3.18,
+   "safeMm": 3.18,
+   "outlineFonts": true,
+   "templateUrl": "https://www.cardintegrators.com/wp-content/uploads/2023/06/CR80-Card-Template-PDF-1.pdf",
+   "specUrl": "https://www.cardintegrators.com/art-requirements/",
+   "notes": "Bleed and buffer (safe margin) are 1/8 inch each. Vector Illustrator artwork with all imported graphics and fonts is preferred. Raster art must be at least 300 dpi and saved as CMYK, in layers if possible. A PDF must be vector or high resolution. Include the fonts or convert type to outlines. The page gives the card width as 3.370 inches, where other suppliers give 3.375."
+  },
+  "sources": [
+   {
+    "title": "CI Solutions: art requirements",
+    "url": "https://www.cardintegrators.com/art-requirements/",
+    "retrieved": "2026-12-14",
+    "note": "Country is not stated on the page read."
+   },
+   {
+    "title": "CI Solutions CR80 card template",
+    "url": "https://www.cardintegrators.com/wp-content/uploads/2023/06/CR80-Card-Template-PDF-1.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Image-only PDF; its text could not be read."
+   }
+  ]
+ },
+ {
+  "id": "duracard",
+  "name": "Duracard",
+  "country": "United States",
+  "region": "north-america",
+  "cls": "commercial",
+  "url": "https://www.duracard.com/",
+  "summary": "US plastic card printer for ID, loyalty and gift cards, with magnetic stripe and barcode options. Standard production is 3 to 7 business days after proof approval, and templates can be downloaded.",
+  "techs": [
+   "magnetic-stripe"
+  ],
+  "materials": [],
+  "features": [],
+  "featuresComplete": false,
+  "leadTimeDays": [
+   3,
+   7
+  ],
+  "artwork": {
+   "published": true,
+   "formats": [],
+   "colourMode": "CMYK",
+   "dpi": 300,
+   "bleedMm": 3.18,
+   "safeMm": 3.18,
+   "templateUrl": "https://www.duracard.com/helpcenter/templates-downloads/",
+   "specUrl": "https://www.duracard.com/wp-content/uploads/sites/2/2024/10/Duracard-Art-Guidelines-2023.pdf",
+   "notes": "Figures come from the CR80 template: bleed area 3.625 x 2.375 inches, live area 3.125 x 1.875 inches, CMYK, 300 dpi. On a magnetic stripe back the live area shrinks to 3.125 x 1.25 inches. Accepted file formats are not stated in text; the art guidelines PDF is an image and was not read. For photo ID cards, send photos as JPEG or TIFF at 300 dpi or more, named with last name and first name."
+  },
+  "sources": [
+   {
+    "title": "Duracard: templates and downloads",
+    "url": "https://www.duracard.com/helpcenter/templates-downloads/",
+    "retrieved": "2026-12-14",
+    "note": "Templates are dated 2023."
+   },
+   {
+    "title": "Duracard CR80 template with short-side lanyard slot",
+    "url": "https://www.duracard.com/wp-content/uploads/sites/2/2023/09/Duracard-Design-Template-CR80-Card-Lanyard-Slot-Short-Side.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Duracard: FAQ",
+    "url": "https://www.duracard.com/helpcenter/faq/",
+    "retrieved": "2026-12-14",
+    "note": "Some custom orders take 10 to 14 business days. Country is inferred from Eastern time order cut-offs."
+   }
+  ]
+ },
+ {
+  "id": "vanguard-id",
+  "name": "Vanguard ID Systems",
+  "country": "United States",
+  "region": "north-america",
+  "cls": "commercial",
+  "url": "https://vanguardid.com/",
+  "summary": "US maker of cards and key tags, mainly on Teslin with PVC also available, with RFID, barcode and magnetic stripe options. Orders up to 10,000 usually ship 7 to 10 business days after proof approval.",
+  "techs": [
+   "magnetic-stripe",
+   "uhf-gen2"
+  ],
+  "materials": [
+   "teslin",
+   "pvc"
+  ],
+  "features": [
+   "spot-colours"
+  ],
+  "featuresComplete": false,
+  "leadTimeDays": [
+   7,
+   10
+  ],
+  "artwork": {
+   "published": true,
+   "formats": [],
+   "colourMode": "CMYK",
+   "dpi": 300,
+   "outlineFonts": true,
+   "specUrl": "https://vanguardid.com/faqs",
+   "notes": "Bleed must extend at least 1/4 inch (6.35 mm) past the die cut edge, more than most suppliers ask for. Artwork is handled in Adobe applications; exact file formats are not listed. Supply fonts, or convert type to outlines if possible. Do not run text or critical artwork to the cut edge. Mark spot colours with Pantone names. Reversed type should be sans serif and large enough not to fill in.",
+   "bleedMm": 6.35
+  },
+  "sources": [
+   {
+    "title": "Vanguard ID Systems: FAQs",
+    "url": "https://vanguardid.com/faqs",
+    "retrieved": "2026-12-14",
+    "note": "Country is not stated on the page read."
+   },
+   {
+    "title": "Vanguard ID Systems: specialty services",
+    "url": "https://vanguardid.com/specialty-services",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "bristol-id",
+  "name": "Bristol ID Technologies",
+  "country": "United States",
+  "region": "north-america",
+  "cls": "commercial",
+  "url": "https://www.bristolid.com/",
+  "summary": "US ID card manufacturer making pre-printed proximity, MIFARE, iCLASS and magnetic stripe cards. It offers embedded holographic foil, guilloche, microtext and UV ink, with artwork requirements given on enquiry.",
+  "techs": [
+   "magnetic-stripe"
+  ],
+  "materials": [
+   "pvc",
+   "composite",
+   "teslin",
+   "eco"
+  ],
+  "features": [
+   "embedded-holographic-foil",
+   "guilloche",
+   "microtext",
+   "uv-ink",
+   "spot-colours"
+  ],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Bristol ID: card technologies",
+    "url": "https://www.bristolid.com/solutions/id-security/card-technologies/",
+    "retrieved": "2026-12-14",
+    "note": "Proximity, MIFARE and iCLASS are named without the exact chip generation, so only the magnetic stripe is recorded as a technology. Country is not stated."
+   },
+   {
+    "title": "Bristol ID: security features",
+    "url": "https://www.bristolid.com/solutions/id-security/security-features/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Bristol ID: materials and construction",
+    "url": "https://www.bristolid.com/solutions/id-security/materials-construction/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Bristol ID: print, finish and design effects",
+    "url": "https://www.bristolid.com/solutions/id-security/print-finish-design-effects/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "plastic-printers",
+  "name": "Plastic Printers, Inc.",
+  "country": "United States",
+  "region": "north-america",
+  "cls": "commercial",
+  "url": "https://www.plasticprinters.com/",
+  "summary": "US custom plastic card printer. It prints four colour process and Pantone spot colours at no extra charge and publishes a layered template for designers.",
+  "techs": [],
+  "materials": [],
+  "features": [
+   "spot-colours",
+   "metallic-ink"
+  ],
+  "featuresComplete": false,
+  "artwork": {
+   "published": true,
+   "formats": [
+    "TIFF",
+    "EPS",
+    "BMP",
+    "PSD",
+    "AI",
+    "PDF",
+    "JPG",
+    "INDD",
+    "PUB"
+   ],
+   "colourMode": "CMYK",
+   "bleedMm": 3.18,
+   "safeMm": 3.18,
+   "outlineFonts": true,
+   "templateUrl": "https://www.plasticprinters.com/hubfs/templates/standardcard.pdf",
+   "specUrl": "https://www.plasticprinters.com/artspecs",
+   "notes": "Bleed of no less than 1/8 inch, and all text and graphics at least 1/8 inch from the card edge. Adobe Illustrator is recommended. Copy the supplier dieline onto its own layer labelled FPO and put your design on a separate layer labelled Artwork. Convert text to outlines. Pantone spot colours are printed at no extra charge. Resolution is not stated."
+  },
+  "sources": [
+   {
+    "title": "Plastic Printers: art specs",
+    "url": "https://www.plasticprinters.com/artspecs",
+    "retrieved": "2026-12-14",
+    "note": "Country is not stated on the page read."
+   },
+   {
+    "title": "Plastic Printers standard card template",
+    "url": "https://www.plasticprinters.com/hubfs/templates/standardcard.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "alta-graphics",
+  "name": "Alta Graphics",
+  "country": "United States",
+  "region": "north-america",
+  "cls": "bureau",
+  "url": "https://www.alta-graphics.com/",
+  "summary": "Florida commercial printer that offers plastic cards with magnetic stripe encoding, barcodes and sequential numbering. Its instructions explain clearly how to supply variable data.",
+  "techs": [
+   "magnetic-stripe"
+  ],
+  "materials": [],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": true,
+   "formats": [],
+   "colourMode": "either",
+   "bleedMm": 3.18,
+   "safeMm": 4.76,
+   "specUrl": "https://www.alta-graphics.com/pub/media/product-info/AG-Plastic-Cards-Artwork-Instructions.pdf",
+   "notes": "Bleed 1/8 inch; safety margin 3/16 to 1/4 inch minimum. Add crop marks. Accepted file formats, colour mode and resolution are not stated. For variable data send two files: a composite showing every element in place, and a production file with the variable areas removed. Give start and end numbers for sequential runs, or an Excel sheet with one column per field. For magnetic stripe encoding, say which data goes on which of the three tracks. Variable numbers cannot be printed on the stripe side when it is encoded."
+  },
+  "sources": [
+   {
+    "title": "Alta Graphics plastic cards artwork instructions",
+    "url": "https://www.alta-graphics.com/pub/media/product-info/AG-Plastic-Cards-Artwork-Instructions.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Undated PDF. Materials, print process, minimum order and lead time are not published."
+   }
+  ]
+ },
+ {
+  "id": "cpcards",
+  "name": "CPcards",
+  "country": "United Kingdom",
+  "region": "uk",
+  "cls": "bureau",
+  "url": "https://www.cpcards.co.uk/",
+  "summary": "UK short-run printer of plastic cards and MIFARE 1K cards, from 25 cards. It prints in CMYK only and does not match Pantone colours.",
+  "techs": [
+   "mifare-classic"
+  ],
+  "materials": [
+   "pvc",
+   "eco"
+  ],
+  "features": [],
+  "featuresComplete": false,
+  "moq": 25,
+  "leadTimeDays": [
+   3,
+   7
+  ],
+  "artwork": {
+   "published": true,
+   "formats": [
+    "PDF",
+    "AI",
+    "EPS",
+    "PSD",
+    "TIFF"
+   ],
+   "colourMode": "CMYK",
+   "dpi": 600,
+   "bleedMm": 3,
+   "safeMm": 3,
+   "outlineFonts": true,
+   "templateUrl": "https://www.cpcards.co.uk/artwork-guides/",
+   "specUrl": "https://www.cpcards.co.uk/artwork-setup-guide/",
+   "notes": "Document size 92 x 60 mm; keep content inside 80 x 48 mm. Resolution 600 dpi minimum at final size. PDF is preferred, with fonts embedded and transparency flattened; outline fonts in Illustrator files. Pantone colours are not printed or matched. Photoshop files should be flattened or have clearly labelled layers. Word, PowerPoint and low resolution JPEGs are not accepted. The cutter can move by about 1 mm."
+  },
+  "sources": [
+   {
+    "title": "CPcards: artwork setup guide",
+    "url": "https://www.cpcards.co.uk/artwork-setup-guide/",
+    "retrieved": "2026-12-14",
+    "note": "The guide and the FAQ disagree slightly on whether JPG and PNG are accepted."
+   },
+   {
+    "title": "CPcards: FAQ",
+    "url": "https://www.cpcards.co.uk/faq/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "CPcards: RFID smart cards",
+    "url": "https://www.cpcards.co.uk/rfid-smart-cards/",
+    "retrieved": "2026-12-14",
+    "note": "RFID cards take 7 working days from proof approval and payment, or 3 to 4 with express."
+   }
+  ]
+ },
+ {
+  "id": "the-card-network",
+  "name": "The Card Network",
+  "country": "United Kingdom",
+  "region": "uk",
+  "cls": "bureau",
+  "url": "https://www.thecardnetwork.co.uk/",
+  "summary": "UK online bureau for printed plastic cards and printed RFID cards, including MIFARE, NTAG, EM4200 and Paxton Net2. Standard turnaround is 10 working days from proof approval.",
+  "techs": [
+   "mifare-classic",
+   "mifare-desfire-ev1",
+   "mifare-desfire-ev2",
+   "mifare-desfire-ev3",
+   "mifare-ultralight",
+   "ntag21x",
+   "em4100",
+   "paxton-net2",
+   "magnetic-stripe"
+  ],
+  "materials": [
+   "pvc",
+   "eco"
+  ],
+  "features": [],
+  "featuresComplete": false,
+  "leadTimeDays": [
+   10,
+   10
+  ],
+  "artwork": {
+   "published": true,
+   "formats": [
+    "AI",
+    "PSD",
+    "EPS"
+   ],
+   "colourMode": "CMYK",
+   "dpi": 300,
+   "bleedMm": 3,
+   "safeMm": 3,
+   "outlineFonts": true,
+   "specUrl": "https://cdn.shopify.com/s/files/1/0771/3482/3729/files/printed-cards-artwork-guide.pdf",
+   "notes": "Artwork 92 x 60 mm with square corners. Send separate files for front and back. Outline all text except text that changes from card to card, such as a name or number. Put features on a separate layer or in a separate file, clearly labelled. A magnetic stripe sits 4 mm from the edge and is 13 mm wide; the design should still fill the whole area behind it. Mark a signature panel (standard 75 x 10 mm) as a labelled shape at least 5 mm from any edge."
+  },
+  "sources": [
+   {
+    "title": "The Card Network printed cards artwork guide",
+    "url": "https://cdn.shopify.com/s/files/1/0771/3482/3729/files/printed-cards-artwork-guide.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Undated PDF."
+   },
+   {
+    "title": "The Card Network: FAQs",
+    "url": "https://www.thecardnetwork.co.uk/pages/faqs",
+    "retrieved": "2026-12-14",
+    "note": "Printed RFID, wood and bespoke foil orders take a little longer than 10 working days."
+   },
+   {
+    "title": "The Card Network: custom printed RFID cards",
+    "url": "https://www.thecardnetwork.co.uk/collections/custom-printed-rfid-cards",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "The Card Network: blank RFID cards",
+    "url": "https://www.thecardnetwork.co.uk/collections/blank-rfid-cards",
+    "retrieved": "2026-12-14",
+    "note": "DESFire EV1, EV2 and EV3 are listed as blank cards; the printed DESFire 4K card does not state its generation."
+   }
+  ]
+ },
+ {
+  "id": "id-cards-and-accessories",
+  "name": "ID Cards and Accessories",
+  "country": "United Kingdom",
+  "region": "uk",
+  "cls": "bureau",
+  "url": "https://www.idcardsandaccessories.co.uk/",
+  "summary": "UK bureau that prints photo ID, membership and MIFARE access cards digitally in CMYK. It publishes detailed rules for supplying photos and personal data in a spreadsheet.",
+  "techs": [
+   "magnetic-stripe"
+  ],
+  "materials": [
+   "pvc"
+  ],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": true,
+   "formats": [
+    "EPS",
+    "AI",
+    "PSD",
+    "CDR",
+    "PDF",
+    "QuarkXPress",
+    "JPG"
+   ],
+   "colourMode": "CMYK",
+   "dpi": 300,
+   "bleedMm": 3,
+   "safeMm": 3,
+   "outlineFonts": true,
+   "specUrl": "https://www.idcardsandaccessories.co.uk/wp-content/uploads/2021/05/ID-and-Membership-Artwork-Guide.pdf",
+   "notes": "Artwork 92 x 60 mm, from which an 86 x 54 mm card is cut. EPS with outlined fonts is preferred. No crop marks or cut lines, no rounded corners, one card per document. Printing is CMYK, not Pantone, and black must be single colour black. Show signature strip and personalisation positions on a separate PDF and remove them from the artwork. For photo ID cards a 600 dpi JPG or high resolution PDF is accepted; supply data in the supplier spreadsheet with a header row, and photos with one file extension and unique names that match the spreadsheet exactly."
+  },
+  "sources": [
+   {
+    "title": "ID Cards and Accessories: ID and membership artwork guide",
+    "url": "https://www.idcardsandaccessories.co.uk/wp-content/uploads/2021/05/ID-and-Membership-Artwork-Guide.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Artwork sheets dated 2009, republished 2021."
+   },
+   {
+    "title": "ID Cards and Accessories: photo ID card ordering guide",
+    "url": "https://www.idcardsandaccessories.co.uk/wp-content/uploads/2022/04/Photo-ID-Card-Ordering-Guide.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Dated 2022."
+   },
+   {
+    "title": "ID Cards and Accessories: custom printed access control cards",
+    "url": "https://www.idcardsandaccessories.co.uk/custom-printed-access-control-cards/",
+    "retrieved": "2026-12-14",
+    "note": "MIFARE cards are offered without naming the chip type, so only the magnetic stripe is recorded as a technology."
+   }
+  ]
+ },
+ {
+  "id": "id-card-centre",
+  "name": "ID Card Centre",
+  "country": "United Kingdom",
+  "region": "uk",
+  "cls": "bureau",
+  "url": "https://www.idcardcentre.co.uk/",
+  "summary": "UK ID card bureau that prints PVC cards by dye sublimation or retransfer from a JPG or PDF. Foiling, holograms, UV overlays and encoding are available by quotation.",
+  "techs": [],
+  "materials": [
+   "pvc"
+  ],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": true,
+   "formats": [
+    "JPG",
+    "PDF"
+   ],
+   "colourMode": "CMYK",
+   "dpi": 300,
+   "bleedMm": 3,
+   "safeMm": 3,
+   "outlineFonts": true,
+   "minFontPt": 5,
+   "specUrl": "https://s3.amazonaws.com/helpscout.net/docs/assets/5b9a290e0428631d7a8b0f58/attachments/5e330a782c7d3a7e9ae702aa/Printed-Card-Specification.pdf",
+   "notes": "Card edge 86 x 54 mm, bleed area 92 x 60 mm. Vector files are preferred. Supply or embed all linked files. Colours are converted to the printer ribbon colours, so there is no exact Pantone match. One print ready file is needed per card unless the artwork and database set-up service is bought. Send personal data by a secure, encrypted method. Keep photos between 200 and 500 kB, and under 1 MB."
+  },
+  "sources": [
+   {
+    "title": "ID Card Centre printed card specification",
+    "url": "https://s3.amazonaws.com/helpscout.net/docs/assets/5b9a290e0428631d7a8b0f58/attachments/5e330a782c7d3a7e9ae702aa/Printed-Card-Specification.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "ID Card Centre: how to send us your artwork and data",
+    "url": "https://id-card-centre.helpscoutdocs.com/article/29-how-to-send-us-your-artwork-data",
+    "retrieved": "2026-12-14",
+    "note": "Help articles were last updated in 2021."
+   },
+   {
+    "title": "ID Card Centre: printed card prices",
+    "url": "https://id-card-centre.helpscoutdocs.com/article/8-printed-card-prices",
+    "retrieved": "2026-12-14",
+    "note": "Page last updated 2021-01-04. Security options are by quotation and are not described, so none is recorded as a feature."
+   }
+  ]
+ },
+ {
+  "id": "swype",
+  "name": "Swype",
+  "country": "United Kingdom",
+  "region": "uk",
+  "cls": "commercial",
+  "url": "https://www.swype.co.uk/",
+  "summary": "UK digital card manufacturer, formerly Company Cards, making photo ID and MIFARE access cards with no minimum order. It can add invisible UV ink inside the card.",
+  "techs": [
+   "mifare-classic",
+   "paxton-net2"
+  ],
+  "materials": [],
+  "features": [
+   "uv-ink"
+  ],
+  "featuresComplete": false,
+  "moq": 1,
+  "leadTimeDays": [
+   5,
+   7
+  ],
+  "artwork": {
+   "published": true,
+   "formats": [],
+   "colourMode": "CMYK",
+   "dpi": 300,
+   "bleedMm": 3,
+   "safeMm": 5,
+   "outlineFonts": true,
+   "specUrl": "https://www.swype.co.uk/create-perfect-artwork-plastic-cards/",
+   "notes": "Supply 86 x 54 mm artwork as 92 x 60 mm. Keep text and logos at least 5 mm from the edge and avoid borders. Outline all fonts and flatten layers and transparency. Accepted file formats are not listed. A PDF proof is sent for sign-off."
+  },
+  "sources": [
+   {
+    "title": "Swype: create perfect artwork for plastic cards",
+    "url": "https://www.swype.co.uk/create-perfect-artwork-plastic-cards/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Swype: lead times and artwork policy",
+    "url": "https://www.swype.co.uk/lead-times-artwork-policy/",
+    "retrieved": "2026-12-14",
+    "note": "Standard jobs take 5 to 7 days from artwork approval; a 3 day express service costs extra."
+   },
+   {
+    "title": "Swype home page",
+    "url": "https://www.swype.co.uk/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Swype: UV ink for enhanced security",
+    "url": "https://www.swype.co.uk/company-cards-ltd-launches-a-new-feature-to-its-extensive-plastic-card-portfolio-uv-ink-for-enhanced-security/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "oomph",
+  "name": "Oomph",
+  "country": "United Kingdom",
+  "region": "uk",
+  "cls": "bureau",
+  "url": "https://oomphmade.com/",
+  "summary": "UK supplier of custom printed NFC and RFID cards. Lead time is 3 to 4 weeks from proof approval, and only a size template is published.",
+  "techs": [],
+  "materials": [],
+  "features": [],
+  "featuresComplete": false,
+  "leadTimeDays": [
+   21,
+   28
+  ],
+  "artwork": {
+   "published": true,
+   "formats": [],
+   "colourMode": "either",
+   "bleedMm": 3,
+   "safeMm": 3,
+   "templateUrl": "https://oomphmade.com/templates/",
+   "notes": "Only a template is published: bleed area 60 x 92 mm, trim line 54 x 86 mm, safe line 48 x 80 mm. File formats, colour mode and resolution are not stated, so the rest of the export uses common defaults."
+  },
+  "sources": [
+   {
+    "title": "Oomph: templates",
+    "url": "https://oomphmade.com/templates/",
+    "retrieved": "2026-12-14",
+    "note": "The research notes rate this specification as partial. Country is not stated on the pages read."
+   },
+   {
+    "title": "Oomph: FAQs",
+    "url": "https://oomphmade.com/faqs/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "digital-id",
+  "name": "Digital ID",
+  "country": "United Kingdom",
+  "region": "uk",
+  "cls": "bureau",
+  "url": "https://www.digitalid.co.uk/",
+  "summary": "UK ID card reseller with a photo ID printing bureau that designs the card from your logo and data. Minimum order is 10 cards, and it also sells HID and MIFARE cards.",
+  "techs": [
+   "hid-prox",
+   "hid-prox-clamshell",
+   "hid-iclass-legacy",
+   "indala",
+   "mifare-classic",
+   "mifare-desfire-ev2",
+   "mifare-ultralight",
+   "mifare-plus",
+   "em4100",
+   "magnetic-stripe"
+  ],
+  "materials": [],
+  "features": [],
+  "featuresComplete": false,
+  "moq": 10,
+  "leadTimeDays": [
+   3,
+   6
+  ],
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Digital ID: photo ID card printing",
+    "url": "https://www.digitalid.co.uk/photo-id-card-printing",
+    "retrieved": "2026-12-14",
+    "note": "The page gives two turnaround figures: 3 to 5 working days after proof approval, and six working days in all."
+   },
+   {
+    "title": "Digital ID: HID cards",
+    "url": "https://www.digitalid.co.uk/access-control/hid-cards",
+    "retrieved": "2026-12-14",
+    "note": "Card types are from the resale price list."
+   },
+   {
+    "title": "Digital ID: MIFARE cards",
+    "url": "https://www.digitalid.co.uk/access-control/mifare-cards",
+    "retrieved": "2026-12-14",
+    "note": "Card types are from the resale price list."
+   }
+  ]
+ },
+ {
+  "id": "lesar",
+  "name": "Lesar UK",
+  "country": "United Kingdom",
+  "region": "uk",
+  "cls": "bureau",
+  "url": "https://www.lesar.co.uk/",
+  "summary": "UK reseller of ID card products with a card printing, personalisation and encoding service and no minimum order. Artwork requirements are not published, and turnaround depends on the job.",
+  "techs": [
+   "hid-prox",
+   "mifare-desfire-ev1",
+   "paxton-net2"
+  ],
+  "materials": [],
+  "features": [],
+  "featuresComplete": false,
+  "moq": 1,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Lesar: printing services",
+    "url": "https://www.lesar.co.uk/pages/printing-services",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Lesar: plastic cards",
+    "url": "https://www.lesar.co.uk/plastic-cards",
+    "retrieved": "2026-12-14",
+    "note": "Card types are from the resale price list and price comparisons in the research notes."
+   }
+  ]
+ },
+ {
+  "id": "idcreator",
+  "name": "IDCreator",
+  "country": "United States",
+  "region": "north-america",
+  "cls": "bureau",
+  "url": "https://www.idcreator.com/",
+  "summary": "US online badge maker: you design the card in the browser and it prints from a single card upwards. Options include a magnetic stripe, a clear laminate and a stock holographic laminate.",
+  "techs": [
+   "magnetic-stripe"
+  ],
+  "materials": [
+   "composite",
+   "pvc"
+  ],
+  "features": [
+   "stock-holographic-overlaminate",
+   "clear-patch-laminate"
+  ],
+  "featuresComplete": false,
+  "moq": 1,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "IDCreator: pricing",
+    "url": "https://www.idcreator.com/pricing",
+    "retrieved": "2026-12-14",
+    "note": "Design is done in the site designer, so no file specification is published. Country is inferred from US dollar pricing and domestic shipping terms."
+   }
+  ]
+ },
+ {
+  "id": "idshop",
+  "name": "IDShop",
+  "country": "United States",
+  "region": "north-america",
+  "cls": "bureau",
+  "url": "https://idshop.com/",
+  "summary": "US ID supplies reseller that also prints custom badges in full colour, with personalised data, numbering and photos. Custom orders usually arrive in seven to ten business days.",
+  "techs": [
+   "magnetic-stripe"
+  ],
+  "materials": [
+   "pvc",
+   "composite",
+   "teslin"
+  ],
+  "features": [
+   "holographic-sticker"
+  ],
+  "featuresComplete": false,
+  "leadTimeDays": [
+   7,
+   10
+  ],
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "IDShop: custom badges",
+    "url": "https://idshop.com/custom-id-card-badge-printing/custom-badges/",
+    "retrieved": "2026-12-14",
+    "note": "RFID and proximity cards are resold without naming chip types. Custom printing is by quotation."
+   },
+   {
+    "title": "IDShop: FAQ",
+    "url": "https://idshop.com/faq/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "IDShop: blank PVC cards",
+    "url": "https://idshop.com/id-card-printer-supplies/blank-id-cards-pvc-cards/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "gototags",
+  "name": "GoToTags",
+  "country": "United States",
+  "region": "north-america",
+  "cls": "bureau",
+  "url": "https://store.gototags.com/",
+  "summary": "US NFC supplier that prints custom NFC cards on NTAG, ICODE and NTAG 424 DNA chips, from a single card. Cards are made to order in 15 to 20 business days.",
+  "techs": [
+   "ntag21x",
+   "icode-15693",
+   "ntag-424-dna"
+  ],
+  "materials": [
+   "pvc"
+  ],
+  "features": [
+   "hot-stamp-foil-2d",
+   "spot-colours"
+  ],
+  "featuresComplete": false,
+  "moq": 1,
+  "leadTimeDays": [
+   15,
+   20
+  ],
+  "artwork": {
+   "published": true,
+   "formats": [],
+   "colourMode": "CMYK",
+   "specUrl": "https://store.gototags.com/nfc-tags/nfc-cards/custom-nfc-cards/",
+   "notes": "Only one rule is published: submit vector artwork in CMYK. Bleed, safe margin, resolution and file formats are not stated, so the export uses common defaults. Pantone matching is offered for silkscreen in one or two colours."
+  },
+  "sources": [
+   {
+    "title": "GoToTags: custom NFC cards",
+    "url": "https://store.gototags.com/nfc-tags/nfc-cards/custom-nfc-cards/",
+    "retrieved": "2026-12-14",
+    "note": "The research notes rate this specification as partial. Country is not stated on the pages read."
+   },
+   {
+    "title": "GoToTags: printed PVC NFC card NTAG213",
+    "url": "https://store.gototags.com/printed-pvc-nfc-card-ntag213-nfc-tag/",
+    "retrieved": "2026-12-14",
+    "note": "Tier prices start at one card."
+   },
+   {
+    "title": "GoToTags: store pricing",
+    "url": "https://gototags.com/store/pricing",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "cpi-card-group",
+  "name": "CPI Card Group",
+  "country": "United States",
+  "region": "north-america",
+  "cls": "commercial",
+  "url": "https://www.cpicardgroup.com/",
+  "summary": "US manufacturer of payment and prepaid cards. Its art guidelines were seen only in a search summary and the document could not be opened, so treat its requirements as unknown.",
+  "techs": [],
+  "materials": [],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "CPI Art Guidelines CR80 (form CPI-F-122-04)",
+    "url": "https://cpicardgroup.com/wp-content/uploads/2023/07/D_CPI_Art_Guidelines_CR80_CPI-F-122-04.pdf",
+    "retrieved": "2026-12-14",
+    "note": "The PDF returned an error on 2026-12-14. A search summary reported a 1/16 inch bleed and 300 dpi images; these are snippet-level and unverified, so no artwork figures are stored. Country is not confirmed on a fetched page."
+   }
+  ]
+ },
+ {
+  "id": "instantcard",
+  "name": "InstantCard",
+  "country": "United States",
+  "region": "north-america",
+  "cls": "bureau",
+  "url": "https://instantcard.net/",
+  "summary": "US online ID badge print bureau. Its website blocked automated reading, so its options, prices and artwork rules are unconfirmed.",
+  "techs": [],
+  "materials": [],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "InstantCard: providing print-ready artwork",
+    "url": "https://instantcard.net/providing-print-ready-artwork/",
+    "retrieved": "2026-12-14",
+    "note": "The supplier site answered automated reading with a bot challenge on 2026-12-14, so this page was not read. A search summary quoted 1013 x 638 pixels at 300 dpi, or 1050 x 675 pixels with 1/16 inch bleed; this is snippet-level and unverified, so no artwork figures are stored. Country is not confirmed."
+   },
+   {
+    "title": "InstantCard: card layout and artwork",
+    "url": "https://instantcard.net/card-layout-and-artwork/",
+    "retrieved": "2026-12-14",
+    "note": "The supplier site answered automated reading with a bot challenge on 2026-12-14, so this page was not read."
+   }
+  ]
+ },
+ {
+  "id": "advanced-card-systems",
+  "name": "Advanced Card Systems (ACS)",
+  "country": "Hong Kong",
+  "region": "asia-pacific",
+  "cls": "commercial",
+  "url": "https://www.acs.com.hk/en/card-printing/",
+  "summary": "Hong Kong maker of smart cards and readers with a card printing service. Its website blocked automated reading, so its artwork rules were seen only in a search summary and are unconfirmed.",
+  "techs": [],
+  "materials": [],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "ACS: card printing",
+    "url": "https://www.acs.com.hk/en/card-printing/",
+    "retrieved": "2026-12-14",
+    "note": "The supplier site answered automated reading with a bot challenge on 2026-12-14, so this page was not read. A search summary quoted artwork of at least 90 x 58 mm at 300 dpi, Illustrator or CorelDRAW vector files only, and not reserving the contact chip area; this is snippet-level and unverified, so nothing is stored. Country is inferred from the domain."
+   }
+  ]
+ },
+ {
+  "id": "perfect-plastic-printing",
+  "name": "Perfect Plastic Printing",
+  "country": "United States",
+  "region": "north-america",
+  "cls": "commercial",
+  "url": "https://perfectplastic.com/",
+  "summary": "US card manufacturer. Its public pages give no detail on technologies, minimum order or artwork requirements, so everything has to be asked for.",
+  "techs": [],
+  "materials": [],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Perfect Plastic Printing home page",
+    "url": "https://perfectplastic.com/",
+    "retrieved": "2026-12-14",
+    "note": "Country is not confirmed on a fetched page."
+   },
+   {
+    "title": "Perfect Plastic Printing: customer services",
+    "url": "https://perfectplastic.com/customer-services/",
+    "retrieved": "2026-12-14",
+    "note": "No artwork or prepress page is linked."
+   }
+  ]
+ },
+ {
+  "id": "zfcard",
+  "name": "ZFCARD (Guangzhou Zhanfeng Smart Card Technology)",
+  "country": "China",
+  "region": "asia-pacific",
+  "cls": "commercial",
+  "url": "https://www.zfcards.com/",
+  "summary": "Guangzhou card factory making PVC, RFID and polycarbonate cards by offset, silk-screen or digital printing. There is a 45 US dollar minimum order spend, and production takes about 3 to 10 working days after proof approval.",
+  "techs": [
+   "mifare-classic",
+   "ntag21x",
+   "mifare-desfire-ev1",
+   "mifare-desfire-ev3",
+   "em4100",
+   "contact-chip",
+   "magnetic-stripe"
+  ],
+  "materials": [
+   "pvc",
+   "polycarbonate",
+   "eco"
+  ],
+  "features": [
+   "hot-stamp-foil-2d",
+   "polycarbonate-body"
+  ],
+  "featuresComplete": false,
+  "leadTimeDays": [
+   3,
+   10
+  ],
+  "artwork": {
+   "published": true,
+   "formats": [
+    "CDR",
+    "AI",
+    "PDF"
+   ],
+   "colourMode": "either",
+   "specUrl": "https://www.zfcards.com/custom-logo-luxury-full-color-printing-plastic-card-or-pvc-card.html",
+   "notes": "Only the accepted file formats are published: CorelDRAW, Illustrator and PDF. Bleed, safe margin, resolution, colour mode and font rules are not stated, so the export uses common defaults. The supplier also offers to design the card for free."
+  },
+  "sources": [
+   {
+    "title": "ZFCARD: custom full colour printing plastic card",
+    "url": "https://www.zfcards.com/custom-logo-luxury-full-color-printing-plastic-card-or-pvc-card.html",
+    "retrieved": "2026-12-14",
+    "note": "The research notes rate this specification as partial. No minimum card quantity is stated, only a minimum spend. Supplier claims were not confirmed."
+   },
+   {
+    "title": "ZFCARD: RFID card manufacturer page",
+    "url": "https://www.zfcards.com/china-rfid-card-manufacturer--oem-odm-custom-nfc-smart-cards--zf-card.html",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "ZFCARD: 13.56 MHz polycarbonate ID card",
+    "url": "https://www.zfcards.com/1356mhz-cr80-30mil-polycarbonate-id-card.html",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "ZFCARD on Made-in-China: custom printed MIFARE DESFire EV3 cards",
+    "url": "https://zfcards.en.made-in-china.com/product/HJKRNksOnxVU/China-Customized-Printing-MIFARE-DESFire-EV3-2K-4K-8K-RFID-Cards-for-Transportation.html",
+    "retrieved": "2026-12-14",
+    "note": "Marketplace listing, used only as evidence that DESFire EV3 cards are offered."
+   }
+  ]
+ },
+ {
+  "id": "wallis",
+  "name": "Shanghai Wallis Technology",
+  "country": "China",
+  "region": "asia-pacific",
+  "cls": "commercial",
+  "url": "https://www.wallisplastic.com/",
+  "summary": "Shanghai supplier of card materials that also sells finished PVC, polycarbonate and PETG cards, printed by inkjet or HP Indigo. Minimum order and chip options are confirmed for each order.",
+  "techs": [
+   "magnetic-stripe"
+  ],
+  "materials": [
+   "pvc",
+   "polycarbonate",
+   "petg"
+  ],
+  "features": [
+   "hot-stamp-foil-2d"
+  ],
+  "featuresComplete": false,
+  "artwork": {
+   "published": true,
+   "formats": [
+    "AI",
+    "EPS",
+    "PDF"
+   ],
+   "colourMode": "either",
+   "specUrl": "https://www.wallisplastic.com/high-quality-smart-card-custom-pvc-nfc-rfid-card-wallisplastic.html",
+   "notes": "Editable vector files are preferred. Supply front and back at card size with bleed and safe areas clearly marked; no measurements are given, so the export uses common defaults. Include colour references and the positions of variable data and special finishes. Supply variable data as a spreadsheet with one row per card and a labelled column for every field. Mark spot UV coating on a separate mask or layer."
+  },
+  "sources": [
+   {
+    "title": "Wallis: custom PVC NFC RFID smart card",
+    "url": "https://www.wallisplastic.com/high-quality-smart-card-custom-pvc-nfc-rfid-card-wallisplastic.html",
+    "retrieved": "2026-12-14",
+    "note": "The research notes rate this specification as partial. Pages are undated. Chip models are not listed."
+   },
+   {
+    "title": "Wallis: spot UV printing cards",
+    "url": "https://www.wallisplastic.com/custom-design-card-spot-uv-printing-different-style-cards-with-logo.html",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Wallis home page",
+    "url": "https://www.wallisplastic.com/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "plasticcardonline",
+  "name": "Plasticcardonline",
+  "country": "Not stated",
+  "region": "asia-pacific",
+  "cls": "bureau",
+  "url": "https://www.plasticcardonline.com/",
+  "summary": "Online plastic card printer that takes orders from 100 litho printed cards. Its pages date from about 2008 and the company's location could not be established, so check carefully before ordering.",
+  "techs": [
+   "magnetic-stripe"
+  ],
+  "materials": [
+   "pvc",
+   "eco"
+  ],
+  "features": [
+   "holographic-sticker"
+  ],
+  "featuresComplete": false,
+  "moq": 100,
+  "leadTimeDays": [
+   5,
+   17
+  ],
+  "artwork": {
+   "published": true,
+   "formats": [
+    "CDR",
+    "PSD",
+    "AI",
+    "TIFF",
+    "PDF",
+    "EPS"
+   ],
+   "colourMode": "CMYK",
+   "dpi": 300,
+   "bleedMm": 1.5,
+   "outlineFonts": true,
+   "minLineMm": 0.076,
+   "templateUrl": "https://www.plasticcardonline.com/artworktemplate.htm",
+   "specUrl": "https://www.plasticcardonline.com/articles/plastic%20card%20artwork%20setup.html",
+   "notes": "Old content: treat these figures as an example, not a current guarantee. Finished card 85.5 x 54 mm, artwork with bleed 89 x 57 mm, which is 1.75 mm of bleed on each short edge and 1.5 mm on each long edge. CorelDRAW is the preferred format, with text, symbols and patterns as vectors. Black text should be 100% K. Keep tints between 18% and 85%, and background patterns no lighter than 8%. Lines no thinner than 0.076 mm. Embossing must be 5 mm from the card edge, and a magnetic stripe sits 4 mm from the edge. Mark quantity and any embossing number range on the artwork."
+  },
+  "sources": [
+   {
+    "title": "Plasticcardonline: plastic card artwork setup",
+    "url": "https://www.plasticcardonline.com/articles/plastic%20card%20artwork%20setup.html",
+    "retrieved": "2026-12-14",
+    "note": "Footer copyright 2008; pages undated."
+   },
+   {
+    "title": "Plasticcardonline: FAQs",
+    "url": "https://www.plasticcardonline.com/faqs.htm",
+    "retrieved": "2026-12-14",
+    "note": "The FAQ gives conflicting turnaround figures between 8 and 17 working days, and a sidebar says 5 to 7 days."
+   },
+   {
+    "title": "Plasticcardonline: artwork template",
+    "url": "https://www.plasticcardonline.com/artworktemplate.htm",
+    "retrieved": "2026-12-14",
+    "note": "Country is not stated. The region is inferred from a phone number that looks like a Hong Kong number and is not confirmed."
+   }
+  ]
+ },
+ {
+  "id": "nexqo",
+  "name": "Nexqo Technology",
+  "country": "China",
+  "region": "asia-pacific",
+  "cls": "commercial",
+  "url": "https://nexqo.com/",
+  "summary": "Shenzhen supplier of PVC and RFID cards printed on a Heidelberg offset press. Production takes about 7 to 10 working days, with rush orders possible, and artwork templates can be downloaded.",
+  "techs": [],
+  "materials": [
+   "pvc",
+   "petg",
+   "eco"
+  ],
+  "features": [
+   "hot-stamp-foil-2d"
+  ],
+  "featuresComplete": false,
+  "leadTimeDays": [
+   7,
+   10
+  ],
+  "artwork": {
+   "published": true,
+   "formats": [],
+   "colourMode": "either",
+   "templateUrl": "https://nexqo.com/downloads/",
+   "specUrl": "https://nexqo.com/faq/",
+   "notes": "Artwork templates are offered for download, but their contents were not read, so file formats, bleed, safe margin and resolution are not recorded and the export uses common defaults. Offset colour tolerance is stated as 10 to 20 percent, 10 percent or less if you give a Pantone (PMS) code, and about 5 percent if you send a sample card to match."
+  },
+  "sources": [
+   {
+    "title": "Nexqo: FAQ",
+    "url": "https://nexqo.com/faq/",
+    "retrieved": "2026-12-14",
+    "note": "The research notes rate this specification as partial. Page last edited 2022-06-07. Specific chip types and minimum order are not stated."
+   },
+   {
+    "title": "Nexqo: downloads",
+    "url": "https://nexqo.com/downloads/",
+    "retrieved": "2026-12-14",
+    "note": "Template files were not downloaded."
+   },
+   {
+    "title": "Nexqo home page",
+    "url": "https://nexqo.com/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "chuangxinjia",
+  "name": "Shenzhen Chuangxinjia Smart Tech",
+  "country": "China",
+  "region": "asia-pacific",
+  "cls": "commercial",
+  "url": "https://www.nfctagfactory.com/",
+  "summary": "Shenzhen factory for printed RFID and NFC cards, including MIFARE DESFire EV1 and EV2, contact chip, UHF and magnetic stripe cards. Lead time is 10 to 30 working days depending on quantity.",
+  "techs": [
+   "mifare-desfire-ev1",
+   "mifare-desfire-ev2",
+   "contact-chip",
+   "magnetic-stripe",
+   "uhf-gen2"
+  ],
+  "materials": [
+   "pvc"
+  ],
+  "features": [],
+  "featuresComplete": false,
+  "leadTimeDays": [
+   10,
+   30
+  ],
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Chuangxinjia (nfctagfactory.com): FAQs",
+    "url": "https://www.nfctagfactory.com/FAQs.html",
+    "retrieved": "2026-12-14",
+    "note": "A minimum order is stated only for metal cards. Supplier claims were not confirmed."
+   },
+   {
+    "title": "Chuangxinjia: MIFARE DESFire card",
+    "url": "https://www.nfctagfactory.com/products/mifare-desfire-card.html",
+    "retrieved": "2026-12-14",
+    "note": "DESFire EV3 is not listed on this page."
+   }
+  ]
+ },
+ {
+  "id": "goldbridge",
+  "name": "Shenzhen Goldbridge Industrial",
+  "country": "China",
+  "region": "asia-pacific",
+  "cls": "commercial",
+  "url": "https://www.goldbridgesz.com/",
+  "summary": "Shenzhen maker of RFID cards, key fobs and wristbands that also sells access control hardware. It offers 125 kHz, 13.56 MHz and UHF cards with offset, digital or screen printing.",
+  "techs": [
+   "em4100",
+   "t5577",
+   "uhf-gen2",
+   "contact-chip",
+   "magnetic-stripe"
+  ],
+  "materials": [
+   "pvc"
+  ],
+  "features": [],
+  "featuresComplete": false,
+  "leadTimeDays": [
+   3,
+   30
+  ],
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Goldbridge: 125 kHz TK4100 PVC card product page",
+    "url": "https://www.goldbridgesz.com/products/China-Factory-125kHz-TK4100-PVC-Blank-RFID-Card-White-Plastic-Proximity-Smart-Card.html",
+    "retrieved": "2026-12-14",
+    "note": "13.56 MHz chips are described only as most ISO 14443A chips, so none is recorded."
+   },
+   {
+    "title": "Goldbridge: support",
+    "url": "https://www.goldbridgesz.com/support.html",
+    "retrieved": "2026-12-14",
+    "note": "Bulk orders are quoted at 7 to 30 days, or 3 to 7 days for 5,000 cards."
+   },
+   {
+    "title": "Goldbridge home page",
+    "url": "https://www.goldbridgesz.com/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "xinyetong",
+  "name": "Shenzhen Xinyetong Technology Development (XINYE)",
+  "country": "China",
+  "region": "asia-pacific",
+  "cls": "commercial",
+  "url": "https://www.asiarfid.com/",
+  "summary": "Shenzhen factory for smart cards and RFID labels at 125 kHz, 13.56 MHz and UHF. Personalisation options include a magnetic stripe, signature strip and hologram stamping.",
+  "techs": [
+   "magnetic-stripe",
+   "uhf-gen2",
+   "ntag21x"
+  ],
+  "materials": [
+   "pvc"
+  ],
+  "features": [
+   "hot-stamp-hologram"
+  ],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Xinyetong: custom smart cards",
+    "url": "https://www.asiarfid.com/custom-smart-cards.html",
+    "retrieved": "2026-12-14",
+    "note": "Print process, minimum order and lead time are not stated."
+   },
+   {
+    "title": "Xinyetong: RFID cards",
+    "url": "https://www.asiarfid.com/rfid-cards.html",
+    "retrieved": "2026-12-14",
+    "note": "125 kHz and 13.56 MHz chip types are not named on the category pages."
+   },
+   {
+    "title": "Xinyetong on Made-in-China: NTAG215 PVC card",
+    "url": "https://xinyetongcard.en.made-in-china.com/product/TOMJcNIoEuVh/China-Printable-13-56MHz-Ntag215-Blank-White-NFC-PVC-Card.html",
+    "retrieved": "2026-12-14",
+    "note": "Marketplace listing, used only as evidence that NTAG cards are offered."
+   }
+  ]
+ },
+ {
+  "id": "sunlan",
+  "name": "Shenzhen Sunlanrfid Technology (Sunlan)",
+  "country": "China",
+  "region": "asia-pacific",
+  "cls": "commercial",
+  "url": "https://www.sunlanrfid.com/",
+  "summary": "Shenzhen RFID card factory printing on Heidelberg offset presses, with magnetic stripe, hot stamping and hologram options. Minimum order is 500 cards and normal production is 5 to 7 days after payment.",
+  "techs": [
+   "magnetic-stripe"
+  ],
+  "materials": [
+   "pvc"
+  ],
+  "features": [
+   "hot-stamp-foil-2d"
+  ],
+  "featuresComplete": false,
+  "moq": 500,
+  "leadTimeDays": [
+   5,
+   7
+  ],
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Sunlan: custom printing 13.56 MHz PVC card product page",
+    "url": "https://www.sunlanrfid.com/product-professional-custom-printing-1356mhz-nfc-business-transparent-pvc-card",
+    "retrieved": "2026-12-14",
+    "note": "125 kHz and MIFARE cards are offered without naming chip types. The hologram type is not described."
+   },
+   {
+    "title": "Sunlan: about us",
+    "url": "https://www.sunlanrfid.com/about-us",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "mind-iot",
+  "name": "Chengdu Mind IOT Technology (MIND)",
+  "country": "China",
+  "region": "asia-pacific",
+  "cls": "commercial",
+  "url": "https://www.mindrfid.com/",
+  "summary": "Chengdu card factory making hotel key cards, access cards and contact chip cards with Heidelberg offset and screen printing. It lists hologram, colour-shifting ink, fluorescent and microtext security printing.",
+  "techs": [
+   "mifare-classic",
+   "contact-chip",
+   "magnetic-stripe",
+   "ntag21x",
+   "mifare-desfire-ev3"
+  ],
+  "materials": [
+   "pvc",
+   "eco"
+  ],
+  "features": [
+   "ovi",
+   "uv-ink",
+   "microtext",
+   "hot-stamp-foil-2d",
+   "spot-colours"
+  ],
+  "featuresComplete": false,
+  "leadTimeDays": [
+   7,
+   30
+  ],
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "MIND: hotel key card product page",
+    "url": "https://www.mindrfid.com/2020-china-new-design-hotel-key-card-mifare-card-mind-product/",
+    "retrieved": "2026-12-14",
+    "note": "The product table quotes 14 days for 10,000 cards."
+   },
+   {
+    "title": "MIND: FAQs",
+    "url": "https://www.mindrfid.com/faqs/",
+    "retrieved": "2026-12-14",
+    "note": "A minimum order applies to international orders but no number is given."
+   },
+   {
+    "title": "MIND on Made-in-China: NTAG215 PVC card",
+    "url": "https://cdmind.en.made-in-china.com/product/uQDRULSKIAYP/China-Ntag215-Chip-RFID-Card-13-56MHz-PVC-NFC-RFID-Blank-Card.html",
+    "retrieved": "2026-12-14",
+    "note": "Marketplace listing, used only as evidence that NTAG cards are offered."
+   },
+   {
+    "title": "MIND on Made-in-China: MIFARE DESFire EV3 hotel key card",
+    "url": "https://mindrfid.en.made-in-china.com/product/RwUajbvDAZpT/China-MIFARE-DESFire-EV3-Hotel-RFID-Key-Card-RFID-Card-Pour-Hotel-Smart-Cards-for-Hotels.html",
+    "retrieved": "2026-12-14",
+    "note": "Marketplace listing, used only as evidence that DESFire EV3 cards are offered."
+   }
+  ]
+ },
+ {
+  "id": "seabreeze",
+  "name": "Shenzhen Seabreeze Smart Card (SBS)",
+  "country": "China",
+  "region": "asia-pacific",
+  "cls": "commercial",
+  "url": "https://seabreezerfid.com/",
+  "summary": "Shenzhen maker of RFID cards, tags and inlays, including DESFire EV3 and Java cards, in PVC, PETG or polycarbonate. It lists guilloche, microtext, UV ink, rainbow print and colour-shifting ink as options.",
+  "techs": [
+   "mifare-desfire-ev3",
+   "mifare-desfire-light",
+   "javacard-multiapp",
+   "contact-chip",
+   "em4100",
+   "icode-15693",
+   "uhf-gen2"
+  ],
+  "materials": [
+   "pvc",
+   "petg",
+   "polycarbonate"
+  ],
+  "features": [
+   "guilloche",
+   "microtext",
+   "uv-ink",
+   "ovi",
+   "rainbow-printing",
+   "hot-stamp-foil-2d",
+   "spot-colours",
+   "polycarbonate-body"
+  ],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Seabreeze: guilloche security ID card",
+    "url": "https://seabreezerfid.com/guilloche-security-id-card-guilloche-pattern-security-card-guilloche-security-card-guilloche-anti-counterfeiting-card.html",
+    "retrieved": "2026-12-14",
+    "note": "Gives the card size and corner radius only. No file preparation rules, minimum order or lead time are published."
+   },
+   {
+    "title": "Seabreeze: DESFire EV3 chip card",
+    "url": "https://seabreezerfid.com/desfire-ev3-2k-4k-8k-chip-card-desfire-ev3-2k-4k-8k-logic-encryption-card-customized-desfire-ev3-card-can-simulate-use-of-mifare-chip.html",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Seabreeze home page",
+    "url": "https://seabreezerfid.com/",
+    "retrieved": "2026-12-14",
+    "note": "Supplier claims were not confirmed."
+   }
+  ]
+ },
+ {
+  "id": "meihe",
+  "name": "Meihe Induction Technology",
+  "country": "China",
+  "region": "asia-pacific",
+  "cls": "commercial",
+  "url": "https://www.rfidcardfactory.com/",
+  "summary": "Shenzhen manufacturer of smart cards and plastic cards on MIFARE, NTAG, ICODE and UCODE chips. Minimum order and production time depend on the product, so ask.",
+  "techs": [
+   "mifare-classic",
+   "ntag21x",
+   "ntag-424-dna",
+   "mifare-ultralight",
+   "icode-15693",
+   "uhf-gen2"
+  ],
+  "materials": [
+   "pvc"
+  ],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Meihe: RFID card FAQ",
+    "url": "https://www.rfidcardfactory.com/rfid-card-faq",
+    "retrieved": "2026-12-14",
+    "note": "MIFARE DESFire is listed without a generation, so it is not recorded. Print processes and security features are not stated."
+   },
+   {
+    "title": "Meihe: customization and manufacturing",
+    "url": "https://www.rfidcardfactory.com/customization-manufacturing",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "rfidhy",
+  "name": "Shanghai RFIDHY Tech",
+  "country": "China",
+  "region": "asia-pacific",
+  "cls": "commercial",
+  "url": "https://www.rfidhy.com/",
+  "summary": "Shanghai RFID company with a Shenzhen factory that makes MIFARE DESFire EV1 and EV2 cards, inlays and tags. Little is published about printing or ordering.",
+  "techs": [
+   "mifare-desfire-ev1",
+   "mifare-desfire-ev2"
+  ],
+  "materials": [],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "RFIDHY: about us",
+    "url": "https://www.rfidhy.com/about-us/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "RFIDHY: MIFARE DESFire EV2 card",
+    "url": "https://www.rfidhy.com/high-security-mifare-desfire-ev2-card/",
+    "retrieved": "2026-12-14",
+    "note": "Thin record: materials, print processes, minimum order and lead time are not stated."
+   }
+  ]
+ },
+ {
+  "id": "toptag",
+  "name": "Shenzhen TopTag Technology",
+  "country": "China",
+  "region": "asia-pacific",
+  "cls": "commercial",
+  "url": "https://www.toptag.cn/",
+  "summary": "Shenzhen maker of RFID tags, labels, cards and wristbands. It is focused on tags, and nothing is published about card chips, printing or ordering.",
+  "techs": [],
+  "materials": [],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "TopTag home page",
+    "url": "https://www.toptag.cn/",
+    "retrieved": "2026-12-14",
+    "note": "Only the home page was read. Card chip types are not stated."
+   }
+  ]
+ },
+ {
+  "id": "cardy",
+  "name": "Cardy Intelligent (Shenzhen Cardy)",
+  "country": "China",
+  "region": "asia-pacific",
+  "cls": "commercial",
+  "url": "http://www.szcardy.com/",
+  "summary": "Shenzhen smart card and RFID label manufacturer. Only its Chinese-language home page could be read, so options and ordering details are unknown.",
+  "techs": [
+   "contact-chip"
+  ],
+  "materials": [],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Cardy Intelligent home page (Chinese)",
+    "url": "http://www.szcardy.com/",
+    "retrieved": "2026-12-14",
+    "note": "The site is served over plain HTTP only, and no English pages were reachable."
+   }
+  ]
+ },
+ {
+  "id": "cardzgroup",
+  "name": "Cardzgroup",
+  "country": "China",
+  "region": "asia-pacific",
+  "cls": "commercial",
+  "url": "https://www.cardzgroup.com/",
+  "summary": "Western-owned contract manufacturer based in Shenzhen that makes PVC and smart cards through partner factories. It lists EM, T5577, ICODE, NTAG and LEGIC prime cards, and every order starts with a proof sheet.",
+  "techs": [
+   "em4100",
+   "t5577",
+   "icode-15693",
+   "legic-prime",
+   "ntag21x",
+   "contact-chip",
+   "magnetic-stripe"
+  ],
+  "materials": [
+   "pvc"
+  ],
+  "features": [
+   "spot-colours",
+   "metallic-ink"
+  ],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Cardzgroup: contactless smart cards",
+    "url": "https://www.cardzgroup.com/ContactLessSmartCard.html",
+    "retrieved": "2026-12-14",
+    "note": "MIFARE and MIFARE DESFire are listed without a generation, so they are not recorded."
+   },
+   {
+    "title": "Cardzgroup: PVC cards",
+    "url": "https://www.cardzgroup.com/PvcCard.html",
+    "retrieved": "2026-12-14",
+    "note": "Holograms are mentioned without detail. Minimum order and lead time are not stated."
+   },
+   {
+    "title": "Cardzgroup home page",
+    "url": "https://www.cardzgroup.com/",
+    "retrieved": "2026-12-14",
+    "note": "Footer dated 2019. The company is headquartered in Shenzhen, not Australia."
+   },
+   {
+    "title": "Cardzgroup: ProofScene 3D print proofs",
+    "url": "https://www.cardzgroup.com/proofscene-3d-print-proofs.html",
+    "retrieved": "2026-12-14",
+    "note": "Describes the proofing process only, no file rules."
+   }
+  ]
+ },
+ {
+  "id": "zdcard",
+  "name": "ZDCard",
+  "country": "China",
+  "region": "asia-pacific",
+  "cls": "commercial",
+  "url": "https://www.zdcardtech.com/",
+  "summary": "Chinese producer of RFID tags, wristbands and smart cards, including magnetic stripe, contact chip and UHF cards. Only its home page was read, so ordering details are unknown.",
+  "techs": [
+   "magnetic-stripe",
+   "contact-chip",
+   "uhf-gen2"
+  ],
+  "materials": [
+   "pvc"
+  ],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "ZDCard home page",
+    "url": "https://www.zdcardtech.com/",
+    "retrieved": "2026-12-14",
+    "note": "Footer dated 2014 to 2016. Only the home page was read; low and high frequency chip types are not named."
+   }
+  ]
+ },
+ {
+  "id": "placard",
+  "name": "Placard",
+  "country": "Australia",
+  "region": "asia-pacific",
+  "cls": "commercial",
+  "url": "https://www.placard.com.au/",
+  "summary": "Melbourne secure card manufacturer and personalisation bureau, owned by HID Global, making contactless, dual interface and magnetic stripe cards. It lists licence, identity and access cards, with artwork handled by its design studio.",
+  "techs": [
+   "magnetic-stripe"
+  ],
+  "materials": [],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Placard: equipment investment",
+    "url": "https://www.placard.com.au/equipment-investment/",
+    "retrieved": "2026-12-14",
+    "note": "Site content is old (news items from 2010 to 2019). Specific chip types are not stated."
+   },
+   {
+    "title": "Placard: smart cards, RFID and NFC",
+    "url": "https://www.placard.com.au/smart-cards-rfid-nfc-2/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Placard: HID Global acquires Placard",
+    "url": "https://www.placard.com.au/hid-global-acquires-placard-australias-largest-secure-card-manufacturer-cloned/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Placard: in-house designer",
+    "url": "https://www.placard.com.au/in-house-designer-2/",
+    "retrieved": "2026-12-14",
+    "note": "No file rules are published."
+   }
+  ]
+ },
+ {
+  "id": "abcorp",
+  "name": "ABCorp (American Banknote)",
+  "country": "United States",
+  "region": "north-america",
+  "cls": "commercial",
+  "url": "https://abcorp.com/card-manufacturing/",
+  "summary": "Payment and ID card manufacturer and personaliser that prints by litho or digital press on PVC, polycarbonate and recycled materials. It is aimed at banks and large card programmes.",
+  "techs": [
+   "magnetic-stripe"
+  ],
+  "materials": [
+   "pvc",
+   "polycarbonate",
+   "petg",
+   "eco"
+  ],
+  "features": [
+   "metallic-ink",
+   "core-inclusions"
+  ],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "ABCorp: card manufacturing",
+    "url": "https://abcorp.com/card-manufacturing/",
+    "retrieved": "2026-12-14",
+    "note": "The site carries United States and Canada content; the headquarters country is not confirmed, and its Australian operation could not be read. Access control chips are not stated."
+   },
+   {
+    "title": "ABCorp: lithographic vs digital printing",
+    "url": "https://abcorp.com/card-resources/how-are-credit-cards-printed-lithographic-vs-digital-printing/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "seritag",
+  "name": "Seritag",
+  "country": "United Kingdom",
+  "region": "uk",
+  "cls": "bureau",
+  "url": "https://seritag.com/nfc-tags/cp-cards-ntag213",
+  "summary": "UK NFC supplier that prints custom PVC cards with NTAG213 chips in full colour on both sides, from 100 cards. It also sells blank NTAG and NTAG 424 DNA cards, and no artwork specification was found.",
+  "techs": [
+   "ntag21x",
+   "ntag-424-dna"
+  ],
+  "materials": [
+   "pvc"
+  ],
+  "features": [],
+  "featuresComplete": false,
+  "moq": 100,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "Seritag: custom printed PVC cards NTAG213",
+    "url": "https://seritag.com/nfc-tags/cp-cards-ntag213",
+    "retrieved": "2026-12-14",
+    "note": "Known from the price survey only; there is no full supplier record in the research notes."
+   },
+   {
+    "title": "Seritag: PVC cards NTAG424 DNA",
+    "url": "https://seritag.com/nfc-tags/pvc-cards-gloss-ntag424",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Seritag: FAQ",
+    "url": "https://seritag.com/advice/faq",
+    "retrieved": "2026-12-14",
+    "note": "Prices only, no artwork specification found."
+   }
+  ]
+ },
+ {
+  "id": "zipnfc",
+  "name": "ZipNFC",
+  "country": "United Kingdom",
+  "region": "uk",
+  "cls": "bureau",
+  "url": "https://zipnfc.com/nfc-pvc-card-bespoke-custom-printed-cards.html",
+  "summary": "UK NFC shop that prints bespoke PVC cards with NTAG213 chips from a single card, with optional URL encoding. No artwork specification was read.",
+  "techs": [
+   "ntag21x"
+  ],
+  "materials": [
+   "pvc"
+  ],
+  "features": [],
+  "featuresComplete": false,
+  "moq": 1,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "ZipNFC: bespoke custom printed NFC PVC cards",
+    "url": "https://zipnfc.com/nfc-pvc-card-bespoke-custom-printed-cards.html",
+    "retrieved": "2026-12-14",
+    "note": "Known from the price survey only; there is no full supplier record in the research notes."
+   }
+  ]
+ },
+ {
+  "id": "nfc-tag-shop",
+  "name": "NFC-Tag-Shop",
+  "country": "Germany",
+  "region": "europe",
+  "cls": "bureau",
+  "url": "https://www.nfc-tag-shop.de/en/nfc-cards/",
+  "summary": "German online shop for PVC cards with MIFARE Classic, MIFARE DESFire and NTAG chips, sold from a single card, with printing on one or both sides as an option. No artwork specification was read.",
+  "techs": [
+   "mifare-classic",
+   "mifare-desfire-ev1",
+   "mifare-desfire-ev3",
+   "ntag21x",
+   "ntag-424-dna"
+  ],
+  "materials": [
+   "pvc"
+  ],
+  "features": [],
+  "featuresComplete": false,
+  "artwork": {
+   "published": false,
+   "formats": [],
+   "colourMode": "either"
+  },
+  "sources": [
+   {
+    "title": "NFC-Tag-Shop: NFC cards",
+    "url": "https://www.nfc-tag-shop.de/en/nfc-cards/",
+    "retrieved": "2026-12-14",
+    "note": "Known from the price survey only; there is no full supplier record in the research notes."
+   },
+   {
+    "title": "NFC-Tag-Shop: PVC card MIFARE DESFire EV3 8K",
+    "url": "https://www.nfc-tag-shop.de/en/NFC-card-PVC-85-6-x-54-mm-MIFARE-DESFire-EV3-8k-8192-bytes-white-glossy/17187",
+    "retrieved": "2026-12-14",
+    "note": "Printing on one or both sides is a selectable option; its surcharge and minimum quantity were not captured."
+   }
+  ]
+ }
+]

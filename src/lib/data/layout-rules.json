@@ -1,0 +1,512 @@
+[
+ {
+  "id": "safe-margin-hard",
+  "title": "Nothing important within 2 mm of the edge",
+  "topic": "production",
+  "severity": "error",
+  "message": "This item is within 2 mm of the card edge.",
+  "rationale": "Cards are cut after printing and the cut can drift. Travel-document rules keep all data 2 mm clear of every edge; anything closer may be trimmed off.",
+  "sources": [
+   {
+    "title": "ICAO Doc 9303 Part 5, TD1 size machine readable official travel documents (8th ed., 2021)",
+    "url": "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p5_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ],
+  "value": 2.0,
+  "unit": "mm"
+ },
+ {
+  "id": "safe-margin",
+  "title": "Keep content inside the safe area",
+  "topic": "production",
+  "severity": "warning",
+  "message": "This item is outside the safe area.",
+  "rationale": "Suppliers ask for a safe margin (commonly about 3 mm) so that text and photos are never clipped by cutting or by the unprinted border of a direct-to-card printer.",
+  "sources": [
+   {
+    "title": "InstantCard, Card layout and artwork",
+    "url": "https://instantcard.net/card-layout-and-artwork/",
+    "retrieved": "2026-12-14",
+    "note": "Read as a search-result summary only."
+   },
+   {
+    "title": "ICAO Doc 9303 Part 5, TD1 size machine readable official travel documents (8th ed., 2021)",
+    "url": "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p5_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ],
+  "value": 3.0,
+  "unit": "mm"
+ },
+ {
+  "id": "bleed",
+  "title": "Colour that reaches the edge must run into the bleed",
+  "topic": "production",
+  "severity": "warning",
+  "message": "This colour block stops at the card edge.",
+  "rationale": "If a background ends exactly on the cut line, any drift of the cutter leaves a white sliver. Extending it past the edge (the bleed) hides that.",
+  "sources": [
+   {
+    "title": "InstantCard, Card layout and artwork",
+    "url": "https://instantcard.net/card-layout-and-artwork/",
+    "retrieved": "2026-12-14",
+    "note": "Read as a search-result summary only."
+   }
+  ],
+  "value": 3.0,
+  "unit": "mm"
+ },
+ {
+  "id": "zone-collision",
+  "title": "Keep clear of chips, stripes and slots",
+  "topic": "production",
+  "severity": "error",
+  "message": "This item overlaps a hardware zone.",
+  "rationale": "Contact chips cannot be printed over, magnetic stripes must stay bare, and a slot removes whatever is printed there.",
+  "sources": [
+   {
+    "title": "NIST FIPS 201-3, Personal Identity Verification of Federal Employees and Contractors (2022)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.201-3.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Hirsch Proximity Card Handling Guide (2026)",
+    "url": "https://go.hirschsecure.com/hubfs/PACs/Credentials/Hirsch-Proximity-Handling-Guide.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "text-min-size",
+  "title": "Text below the smallest printable size",
+  "topic": "legibility",
+  "severity": "error",
+  "message": "This text is too small to print legibly.",
+  "rationale": "FIPS 201-3 sets 5 pt as the smallest label size on a federal ID card, and card-printer guides warn that text much below that fills in on a 300 dpi printer.",
+  "sources": [
+   {
+    "title": "NIST FIPS 201-3, Personal Identity Verification of Federal Employees and Contractors (2022)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.201-3.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Entrust Sigma DS4 card design guide",
+    "url": "https://www.entrust.com/sites/default/files/documentation/buyersguide/card-design-guide-sigma-ds4-bg.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Read as a search-result summary only."
+   }
+  ],
+  "value": 5,
+  "unit": "pt"
+ },
+ {
+  "id": "text-data-size",
+  "title": "Personal data at least 6 pt",
+  "topic": "legibility",
+  "severity": "warning",
+  "message": "Personal data is printed below 6 pt.",
+  "rationale": "FIPS 201-3 prints variable data in 6 pt bold or larger so that it can be read without a magnifier.",
+  "sources": [
+   {
+    "title": "NIST FIPS 201-3, Personal Identity Verification of Federal Employees and Contractors (2022)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.201-3.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ],
+  "value": 6,
+  "unit": "pt"
+ },
+ {
+  "id": "name-size",
+  "title": "Name large enough to read at arm’s length",
+  "topic": "legibility",
+  "severity": "warning",
+  "message": "The name is printed below 7 pt.",
+  "rationale": "The name is the thing people read most often. FIPS 201-3 uses 7 to 10 pt bold as a floor; for a worn badge, bigger is better.",
+  "sources": [
+   {
+    "title": "NIST FIPS 201-3, Personal Identity Verification of Federal Employees and Contractors (2022)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.201-3.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ],
+  "value": 7,
+  "unit": "pt"
+ },
+ {
+  "id": "text-contrast",
+  "title": "Text must stand out from its background",
+  "topic": "accessibility",
+  "severity": "warning",
+  "message": "This text has low contrast against its background.",
+  "rationale": "Low-contrast text disappears under poor lighting and for people with reduced vision. A ratio of 4.5:1 (3:1 for large text) is the accepted floor.",
+  "sources": [
+   {
+    "title": "W3C Web Content Accessibility Guidelines 2.2",
+    "url": "https://www.w3.org/TR/WCAG22/",
+    "retrieved": "2026-12-14",
+    "note": "A screen contrast measure, applied here to print as a reasonable proxy."
+   }
+  ],
+  "value": 4.5,
+  "unit": ":1"
+ },
+ {
+  "id": "k-black",
+  "title": "Small dark text should use the black panel",
+  "topic": "production",
+  "severity": "tip",
+  "message": "Small dark text prints sharper from the black (K) panel.",
+  "rationale": "Card printers mix dark colours from three dye panels, which blurs fine detail. Pure black (RGB 0,0,0) is printed from a separate resin panel with crisp edges.",
+  "sources": [
+   {
+    "title": "Magicard driver help, colour format",
+    "url": "https://help.magicard.com/ENengWeb/pages/colour-format.html",
+    "retrieved": "2026-12-14",
+    "note": "Read as a search-result summary only."
+   },
+   {
+    "title": "HID FARGO card design guide (2018)",
+    "url": "https://cdn.shopify.com/s/files/1/0099/4872/5299/files/HID-FARGO_Card-Design-Guide_Feb-2018.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "text-overflow",
+  "title": "Sample text does not fit",
+  "topic": "legibility",
+  "severity": "warning",
+  "message": "The text does not fit its box.",
+  "rationale": "Real names vary in length. If the sample overflows, longer names will collide with other items or be cut off.",
+  "sources": [
+   {
+    "title": "NIST FIPS 201-3, Personal Identity Verification of Federal Employees and Contractors (2022)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.201-3.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "photo-missing",
+  "title": "No portrait on the card",
+  "topic": "verification",
+  "severity": "warning",
+  "message": "The card has no portrait.",
+  "rationale": "A portrait is what ties the card to its wearer. Without one, anyone holding the card looks like its owner.",
+  "sources": [
+   {
+    "title": "NIST FIPS 201-3, Personal Identity Verification of Federal Employees and Contractors (2022)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.201-3.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "photo-min-size",
+  "title": "Portrait large enough to recognise",
+  "topic": "verification",
+  "severity": "warning",
+  "message": "The portrait is smaller than 26 × 32 mm.",
+  "rationale": "Matching a stranger to a small photo is hard even for trained staff: passport officers accepted 14% of fraudulent photos in one study. ICAO sets 26 × 32 mm as the minimum portrait on a card; FIPS 201-3 recommends 27.75 × 37 mm.",
+  "sources": [
+   {
+    "title": "ICAO Doc 9303 Part 5, TD1 size machine readable official travel documents (8th ed., 2021)",
+    "url": "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p5_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "NIST FIPS 201-3, Personal Identity Verification of Federal Employees and Contractors (2022)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.201-3.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "White et al. (2014), Passport officers' errors in face matching, PLOS ONE",
+    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0103510",
+    "retrieved": "2026-12-14"
+   }
+  ],
+  "value": 26,
+  "unit": "mm"
+ },
+ {
+  "id": "photo-aspect",
+  "title": "Portrait box close to 3:4",
+  "topic": "verification",
+  "severity": "tip",
+  "message": "The portrait box has an unusual shape.",
+  "rationale": "Head-and-shoulders photos are taken at about 3:4. A box of a different shape forces a crop that cuts into the face or leaves it small. The head should fill 70 to 80% of the photo height.",
+  "sources": [
+   {
+    "title": "NIST FIPS 201-3, Personal Identity Verification of Federal Employees and Contractors (2022)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.201-3.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "ICAO Doc 9303 Part 3, Specifications common to all MRTDs (8th ed., 2021)",
+    "url": "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p3_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "AAMVA DL/ID Card Design Standard (2025)",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ],
+  "value": 0.75,
+  "unit": "w:h"
+ },
+ {
+  "id": "photo-overlap",
+  "title": "Nothing covers the face",
+  "topic": "verification",
+  "severity": "error",
+  "message": "Something overlaps the portrait.",
+  "rationale": "Anything opaque over the face makes comparison harder and gives a forger a place to hide a join.",
+  "sources": [
+   {
+    "title": "NIST FIPS 201-3, Personal Identity Verification of Federal Employees and Contractors (2022)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.201-3.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "AAMVA DL/ID Card Design Standard (2025)",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "barcode-invalid",
+  "title": "Barcode content cannot be encoded",
+  "topic": "production",
+  "severity": "error",
+  "message": "The barcode cannot be generated.",
+  "rationale": "The chosen barcode type cannot hold this content. Use a different type or change the content.",
+  "sources": [
+   {
+    "title": "Keyence, Types of 2D codes",
+    "url": "https://www.keyence.com/resources/types-of-2d-codes_689112002.jsp",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "barcode-module",
+  "title": "Barcode cells large enough to scan",
+  "topic": "production",
+  "severity": "warning",
+  "message": "The barcode cells are too small.",
+  "rationale": "Each cell should be at least three printer dots wide (about 0.25 mm at 300 dpi), or scanners will misread it.",
+  "sources": [
+   {
+    "title": "Keyence, Types of 2D codes",
+    "url": "https://www.keyence.com/resources/types-of-2d-codes_689112002.jsp",
+    "retrieved": "2026-12-14"
+   }
+  ],
+  "value": 0.25,
+  "unit": "mm"
+ },
+ {
+  "id": "barcode-quiet-zone",
+  "title": "Clear space around the barcode",
+  "topic": "production",
+  "severity": "warning",
+  "message": "The barcode needs more clear space around it.",
+  "rationale": "Scanners find a code by the blank margin around it: 4 cells for a QR code, 10 narrow bars for a linear barcode.",
+  "sources": [
+   {
+    "title": "Keyence, Types of 2D codes",
+    "url": "https://www.keyence.com/resources/types-of-2d-codes_689112002.jsp",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "TEC-IT, Barcode quiet zones",
+    "url": "https://www.tec-it.com/Download/PDF/Barcode_Quiet_Zones.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Read as a search-result summary only."
+   }
+  ],
+  "value": 4,
+  "unit": "modules"
+ },
+ {
+  "id": "barcode-black",
+  "title": "Barcodes in pure black",
+  "topic": "production",
+  "severity": "warning",
+  "message": "Print this barcode in pure black on the black (K) layer.",
+  "rationale": "Scanners need hard-edged, high-contrast bars. Black mixed from colour panels is soft and can be invisible to infrared scanners.",
+  "sources": [
+   {
+    "title": "Magicard driver help, colour format",
+    "url": "https://help.magicard.com/ENengWeb/pages/colour-format.html",
+    "retrieved": "2026-12-14",
+    "note": "Read as a search-result summary only."
+   },
+   {
+    "title": "HID FARGO card design guide (2018)",
+    "url": "https://cdn.shopify.com/s/files/1/0099/4872/5299/files/HID-FARGO_Card-Design-Guide_Feb-2018.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "microtext-size",
+  "title": "Microtext within the limits of the process",
+  "topic": "production",
+  "severity": "warning",
+  "message": "The microtext is too small for this process.",
+  "rationale": "Microtext only works if the letters survive printing. Below the limit of the press or printer they merge into a solid line, which a forger can copy with a ruler.",
+  "sources": [
+   {
+    "title": "Entrust Sigma DS4 card design guide",
+    "url": "https://www.entrust.com/sites/default/files/documentation/buyersguide/card-design-guide-sigma-ds4-bg.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Read as a search-result summary only."
+   }
+  ]
+ },
+ {
+  "id": "line-weight",
+  "title": "Fine lines within the limits of the process",
+  "topic": "production",
+  "severity": "warning",
+  "message": "These lines are thinner than the process can hold.",
+  "rationale": "Lines below the printable minimum break up or vanish, weakening the pattern instead of protecting the card.",
+  "sources": [
+   {
+    "title": "Entrust Sigma DS4 card design guide",
+    "url": "https://www.entrust.com/sites/default/files/documentation/buyersguide/card-design-guide-sigma-ds4-bg.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Read as a search-result summary only."
+   }
+  ]
+ },
+ {
+  "id": "image-missing",
+  "title": "Image element has no file",
+  "topic": "production",
+  "severity": "error",
+  "message": "An image element has no file.",
+  "rationale": "An empty image prints as a blank area.",
+  "sources": [
+   {
+    "title": "HID FARGO card design guide (2018)",
+    "url": "https://cdn.shopify.com/s/files/1/0099/4872/5299/files/HID-FARGO_Card-Design-Guide_Feb-2018.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "expiry-missing",
+  "title": "No expiry date on the card",
+  "topic": "verification",
+  "severity": "warning",
+  "message": "The card shows no expiry date.",
+  "rationale": "A visible expiry limits how long a lost, stolen or forged card stays believable and forces photos to be renewed. FIPS 201-3 prints it large on the front; airport rules require it. Photos more than a few years old are matched much less accurately.",
+  "sources": [
+   {
+    "title": "NIST FIPS 201-3, Personal Identity Verification of Federal Employees and Contractors (2022)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.201-3.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "49 CFR 1542.211, Identification systems (airport badges)",
+    "url": "https://www.law.cornell.edu/cfr/text/49/1542.211",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "28 Pa. Code chapter 53, Photo identification badges",
+    "url": "https://www.pacodeandbulletin.gov/secure/pacode/data/028/chapter53/028_0053.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "serial-missing",
+  "title": "No printed serial number",
+  "topic": "verification",
+  "severity": "tip",
+  "message": "The card has no printed serial number.",
+  "rationale": "A serial printed on the back lets a found card be traced to its owner without printing anything that helps a finder misuse it. Use your own numbering, never the number stored in the chip.",
+  "sources": [
+   {
+    "title": "NIST FIPS 201-3, Personal Identity Verification of Federal Employees and Contractors (2022)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.201-3.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "typefaces",
+  "title": "No more than two typefaces",
+  "topic": "legibility",
+  "severity": "tip",
+  "message": "The design uses more than two typefaces.",
+  "rationale": "Card design guides recommend at most two typefaces, sans serif preferred, so that the card reads quickly.",
+  "sources": [
+   {
+    "title": "HID FARGO card design guide (2018)",
+    "url": "https://cdn.shopify.com/s/files/1/0099/4872/5299/files/HID-FARGO_Card-Design-Guide_Feb-2018.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ],
+  "value": 2,
+  "unit": "typefaces"
+ },
+ {
+  "id": "layer-unsupported",
+  "title": "Artwork the chosen route cannot print",
+  "topic": "production",
+  "severity": "error",
+  "message": "The design contains artwork that the chosen production route cannot print.",
+  "rationale": "The layer would be silently dropped. Remove it or choose a different printer or supplier.",
+  "sources": [
+   {
+    "title": "HID FARGO card design guide (2018)",
+    "url": "https://cdn.shopify.com/s/files/1/0099/4872/5299/files/HID-FARGO_Card-Design-Guide_Feb-2018.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "dtc-over-chip",
+  "title": "Direct-to-card printing over electronics",
+  "topic": "production",
+  "severity": "tip",
+  "message": "Direct-to-card printers can leave faint marks over the chip and antenna of a technology card.",
+  "rationale": "The card surface is very slightly uneven over the electronics, and a direct-to-card print head cannot follow it. Keep the portrait and solid colour areas away from the antenna, or use a retransfer printer.",
+  "sources": [
+   {
+    "title": "Hirsch Proximity Card Handling Guide (2026)",
+    "url": "https://go.hirschsecure.com/hubfs/PACs/Credentials/Hirsch-Proximity-Handling-Guide.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "HID FARGO card design guide (2018)",
+    "url": "https://cdn.shopify.com/s/files/1/0099/4872/5299/files/HID-FARGO_Card-Design-Guide_Feb-2018.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "slot-on-rfid",
+  "title": "Slot punch on a card with an antenna",
+  "topic": "production",
+  "severity": "warning",
+  "message": "Punching a slot in a contactless card can cut its antenna.",
+  "rationale": "Only punch where the card maker marks it as safe, and print before punching. Many issuers use a badge holder or clip instead so the card stays intact.",
+  "sources": [
+   {
+    "title": "Hirsch Proximity Card Handling Guide (2026)",
+    "url": "https://go.hirschsecure.com/hubfs/PACs/Credentials/Hirsch-Proximity-Handling-Guide.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ],
+  "value": 12.7,
+  "unit": "mm"
+ }
+]

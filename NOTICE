@@ -1,0 +1,27 @@
+badgeforge
+Copyright 2026 the badgeforge contributors
+
+Source code is licensed under the Apache License, Version 2.0 (see LICENSE).
+The datasets in src/lib/data and the documents in docs are licensed under
+Creative Commons Attribution 4.0 International (see LICENSE-DATA.md).
+
+This product bundles the following third-party works, each under its own licence:
+
+Fonts (SIL Open Font License 1.1), packaged by Fontsource:
+  Atkinson Hyperlegible  Copyright Braille Institute of America, Inc.
+  Inter                  Copyright The Inter Project Authors
+  Source Sans 3          Copyright Adobe
+  Public Sans            Copyright The Public Sans Project Authors
+  IBM Plex Mono          Copyright IBM Corp.
+
+Libraries:
+  Svelte        MIT
+  pdf-lib       MIT
+  opentype.js   MIT
+  bwip-js       MIT
+  fflate        MIT
+  Papa Parse    MIT
+
+Product and company names mentioned in the datasets are trademarks of their
+owners. They are named only to describe compatibility. badgeforge is not
+affiliated with, or endorsed by, any card, printer or reader manufacturer.

@@ -1,0 +1,3608 @@
+[
+ {
+  "id": "ghost-image",
+  "name": "Ghost image (secondary portrait)",
+  "aka": [
+   "shadow image",
+   "secondary image",
+   "redundant portrait"
+  ],
+  "category": "personalisation",
+  "level": 1,
+  "threats": [
+   "photo-swap",
+   "alteration"
+  ],
+  "summary": "A second, fainter copy of the holder's photo printed elsewhere on the card. Someone who swaps the main photo must also change the ghost to match, which doubles the work and often gives the fake away.",
+  "detail": "AAMVA 2025 (feature 4.13, Level 1) defines it as a lighter reproduction of the original image that appears in the same area as the personal data. It is set up as a variable image field with a position, size and opacity, and every production route can print it at no extra cost. The DSA/Intergraf/SIA 2026 paper says seized photo-swap forgeries are often identified thanks to the secondary portrait. Limit: IDEMIA (2022) reports that secondary portraits made with the same technology as the main photo (a classic inkjet printer, or laser engraving) are more often subject to counterfeit and forgery. PRADO, DSA and IDEMIA all rate the feature higher when the second portrait uses a different technology, such as UV ink, laser perforation, a window or a hologram.",
+  "howToCheck": "Compare the small faint portrait with the main photo and with the person in front of you. All three must show the same face.",
+  "origin": "drawn",
+  "routes": [
+   "desktop-dtc",
+   "desktop-retransfer",
+   "desktop-inkjet",
+   "desktop-laser",
+   "bureau",
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "perCard": {
+    "low": 0,
+    "high": 0,
+    "basis": "derived",
+    "note": "Printed in the same pass as the main photo, so no extra consumable is used."
+   }
+  },
+  "resistance": "low",
+  "minQuantity": 1,
+  "generator": "ghost",
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "IDEMIA, Securing ID credentials: selecting the right secondary portrait (Sept 2022)",
+    "url": "https://www.idemia.com/wp-content/uploads/2022/09/securing-id-credentials-idemia-brochure-202209.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor position paper."
+   }
+  ]
+ },
+ {
+  "id": "redundant-data",
+  "name": "Repeated personal data",
+  "aka": [
+   "redundant personalised data",
+   "duplicate data",
+   "data in two places"
+  ],
+  "category": "personalisation",
+  "level": 1,
+  "threats": [
+   "alteration",
+   "blank-theft"
+  ],
+  "summary": "The same detail, such as the name or expiry date, is printed in more than one place or in more than one way. A forger who alters one copy and misses another leaves a mismatch that a checker can spot.",
+  "detail": "AAMVA 2025 feature 4.6 (Levels 1 and 2): dynamic text or image printed more than once for redundancy checking. DSA/Intergraf/SIA 2026 notes that altering one location leaves a mismatch. FIPS 201-3 prints the expiry date in two places on the US federal PIV card. Typical badge use: the name on the front, again in the UV panel and again inside a barcode. It needs only duplicate fields in the card template and works on every route. Its value depends on checkers actually comparing the copies. A complete counterfeit made from scratch can simply repeat the false data, so it protects mainly against alteration of a genuine card.",
+  "howToCheck": "Read the same detail in each place it appears (front, back, UV, barcode) and confirm that all copies agree.",
+  "origin": "drawn",
+  "routes": [
+   "desktop-dtc",
+   "desktop-retransfer",
+   "desktop-inkjet",
+   "desktop-laser",
+   "bureau",
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "perCard": {
+    "low": 0,
+    "high": 0,
+    "basis": "derived",
+    "note": "Duplicate fields in the card template; no extra consumable."
+   }
+  },
+  "resistance": "low",
+  "minQuantity": 1,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "NIST FIPS 201-3, section 4.1 (web edition)",
+    "url": "https://pages.nist.gov/FIPS201/frontend/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "uv-ink",
+  "name": "UV fluorescent ink (single colour)",
+  "aka": [
+   "invisible UV ink",
+   "fluorescent overprint",
+   "UV ribbon panel",
+   "F panel",
+   "YMCFK",
+   "YMCK-UV",
+   "fluorescing panel"
+  ],
+  "category": "ink",
+  "level": 2,
+  "threats": [
+   "counterfeit",
+   "copying",
+   "alteration"
+  ],
+  "summary": "A design printed in ink that is invisible in normal light and glows under an ultraviolet torch. A photocopy or an ordinary printed copy does not glow, so a quick torch check exposes it.",
+  "detail": "Mandatory in AAMVA 2025 (feature 3.1.1, Level 2, response at 365 nm, placed to protect vulnerable data) and a basic feature in ICAO Doc 9303. There are two ways to make it. On a manufactured card it is offset or screen printed from a separate spot layer; HID's 2019 brochure offers custom invisible UV ink on pre-printed embedded-foil cards (1,000-card minimum). On a desktop printer it is printed from the fluorescing (F) panel of a UV ribbon as greyscale images or text, at any quantity. It shows best on a UV-dull card body, and DSA/Intergraf/SIA 2026 advises making it as bright as possible. Limits: the same paper notes the increasing ubiquity of UV fluorescent inks, UV ribbons are retail items, and a 2026 local news report (anecdotal, read as a search summary) describes fake IDs that imitate UV features. AAMVA notes that fluorescence is prone to fading after prolonged exposure to daylight. The security lies in an issuer-specific design that checkers know to expect, not in the mere presence of a glow.",
+  "howToCheck": "Shine a 365 nm UV torch on the card in dim light. The expected design must glow in the expected colour and place.",
+  "origin": "drawn",
+  "routes": [
+   "desktop-dtc",
+   "desktop-retransfer",
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [
+   "uv-panel"
+  ],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. A manufacturer prices pre-printed UV ink by the extra ink station and the run length. On a desktop printer you buy a ribbon with a UV panel: retail listings (read as search summaries, undated) work out at about $0.48 per card (IDville, Evolis Avansia YMCFK, $190.00 for 400 prints) to $0.67 per card (ID Card Group, Magicard YMCK-UV, $499.99 for 750 prints) for the whole ribbon. The extra over a standard ribbon was not found."
+  },
+  "resistance": "low",
+  "minQuantity": 1,
+  "exportLayer": "UV-Blue",
+  "generator": "uv",
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "HID FARGO Visual Security Solutions brochure (25 Apr 2019)",
+    "url": "https://landing.jobrien.com/hubfs/Content%20-%20ID%20Card%20Printer%20and%20Supplies/Fargo%20HID%20Content/FARGO%20Technical%20Documents/FARGO%20Visual%20Security%20Brochure.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor brochure; prices are 2019 US list."
+   },
+   {
+    "title": "IDville, Evolis Avansia YMCFK ribbon with UV panel, 400 prints",
+    "url": "https://www.idville.com/avansia-printer-ribbon-with-uv-panel-ymcfk-400-prints/p",
+    "retrieved": "2026-12-14",
+    "note": "Read as a search-result summary only."
+   }
+  ]
+ },
+ {
+  "id": "uv-personal-data",
+  "name": "Holder data printed in UV",
+  "aka": [
+   "UV ghost image",
+   "UV duplicate data",
+   "UV ink in personalised data"
+  ],
+  "category": "personalisation",
+  "level": 2,
+  "threats": [
+   "blank-theft",
+   "photo-swap",
+   "alteration"
+  ],
+  "summary": "The holder's photo, name or number is printed a second time in ink that only shows under an ultraviolet torch. A thief with stolen blank cards, or a forger swapping the photo, must also reproduce this hidden personal copy.",
+  "detail": "AAMVA 2025 lists UV ink in personalised data among its optional ink features. DSA/Intergraf/SIA 2026 (section 6g) recommends duplicate bearer data printed in UV as one way to put security into personalisation, so that stolen blanks alone are not enough. A UV portrait is also a secondary portrait in a different technology from the main photo, the arrangement that PRADO, DSA and IDEMIA rate above a same-technology ghost image. On desktop printers it is a variable greyscale layer mapped to the fluorescing panel of a UV ribbon; a 2008 SecurityInfoWatch article notes some printers can carry both a standard and a UV ribbon. Limits: UV ribbons are sold at retail, so anyone with the same class of printer can print in UV. The protection is the link between the hidden copy and the visible data. No published assessment of imitation specific to UV personal data was found.",
+  "howToCheck": "Under a 365 nm UV torch, compare the glowing photo or text with the visible photo and name. They must match.",
+  "origin": "drawn",
+  "routes": [
+   "desktop-dtc",
+   "desktop-retransfer",
+   "high-security"
+  ],
+  "needsPrinterFlags": [
+   "uv-panel"
+  ],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. It uses the UV panel of the ribbon, so it adds nothing beyond the UV ribbon described under UV fluorescent ink; the extra cost of that ribbon over a standard one was not found."
+  },
+  "resistance": "low",
+  "minQuantity": 1,
+  "exportLayer": "UV-Blue",
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "IDEMIA, Securing ID credentials: selecting the right secondary portrait (Sept 2022)",
+    "url": "https://www.idemia.com/wp-content/uploads/2022/09/securing-id-credentials-idemia-brochure-202209.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor position paper."
+   },
+   {
+    "title": "SecurityInfoWatch, Well-designed badges help prevent loss (27 Oct 2008)",
+    "url": "https://www.securityinfowatch.com/home/article/10523780/welldesigned-badges-help-prevent-loss",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "signed-2d-barcode",
+  "name": "Signed 2D barcode",
+  "aka": [
+   "visible digital seal",
+   "VDS",
+   "VDS-NC",
+   "digital seal",
+   "signed QR code"
+  ],
+  "category": "data",
+  "level": 2,
+  "threats": [
+   "alteration",
+   "blank-theft",
+   "counterfeit"
+  ],
+  "summary": "A QR or similar code that holds the card's key details together with a digital signature from the issuer. A phone or reader can confirm that the details were issued by you and have not been changed. A forger cannot produce a valid signature for false details.",
+  "detail": "PRADO describes the visible digital seal as data cryptographically signed according to ICAO specifications and encoded as a 2D barcode (DataMatrix, Aztec or QR). AAMVA 2025 lists a digital seal as optional feature 4.16. DSA/Intergraf/SIA 2026 says signed personal data in a 2D barcode can prove authentic issuance even on stolen blanks and cannot be altered without detection, but verification may need access to a certificate repository. Limit: a copied barcode is still a valid barcode, so it authenticates the data and not the card body; pair it with a photo check. Print rules: a QR code needs a quiet zone of 4 modules on all sides and Data Matrix 1 module (TEC-IT); for PDF417, AAMVA gives an X-dimension of 0.170 to 0.380 mm and a quiet zone of at least 1X. Resin black is the usual choice for barcodes on desktop printers, although no source for that was retrieved. Public documentation of unsigned QR links to a verification web page on employee badges was not found.",
+  "howToCheck": "Scan the code with the issuer's verification app or reader. It must report a valid signature and details that match the printed card and the holder.",
+  "origin": "drawn",
+  "routes": [
+   "desktop-dtc",
+   "desktop-retransfer",
+   "desktop-inkjet",
+   "desktop-laser",
+   "bureau",
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "perCard": {
+    "low": 0,
+    "high": 0,
+    "basis": "derived",
+    "note": "Printed as ordinary black artwork in the normal pass."
+   },
+   "note": "Printing adds nothing. The signing software and key management are quote only."
+  },
+  "resistance": "medium",
+  "minQuantity": 1,
+  "generator": "barcode",
+  "sources": [
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "TEC-IT, Barcode Quiet Zones",
+    "url": "https://www.tec-it.com/Download/PDF/Barcode_Quiet_Zones.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "unique-font",
+  "name": "Custom or restricted font",
+  "aka": [
+   "non-standard type font",
+   "security font",
+   "custom data font"
+  ],
+  "category": "print",
+  "level": 1,
+  "threats": [
+   "alteration",
+   "blank-theft",
+   "counterfeit"
+  ],
+  "summary": "Names and numbers are set in a typeface that is not available to the public. A forger adding or changing text has to imitate the letter shapes, and small differences show when a suspect card is compared with a genuine one.",
+  "detail": "AAMVA 2025 feature 2.8 (Levels 1 and 2): type fonts that are of restricted availability, protecting against substitute printing and alteration. ICAO lists unique fonts as an additional background-printing feature. DSA/Intergraf/SIA 2026 (section 6g) recommends custom fonts applied at personalisation as a defence against stolen blanks. The font is outlined or embedded in the artwork and installed on the issuing computer, and it works on every route. No published assessment of how well it resists imitation was found, so treat it as a supporting feature.",
+  "howToCheck": "Compare letter and digit shapes with a known genuine card or a reference sheet, looking at the most distinctive characters.",
+  "origin": "drawn",
+  "routes": [
+   "desktop-dtc",
+   "desktop-retransfer",
+   "desktop-inkjet",
+   "desktop-laser",
+   "bureau",
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "perCard": {
+    "low": 0,
+    "high": 0,
+    "basis": "derived",
+    "note": "Uses the normal print pass."
+   },
+   "note": "Printing adds nothing. Commissioning a custom font is quote only."
+  },
+  "resistance": "low",
+  "minQuantity": 1,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "ICAO Doc 9303 Part 2 (8th ed., 2021), Appendix A",
+    "url": "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p2_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "deliberate-error",
+  "name": "Deliberate error",
+  "aka": [
+   "intentional mistake",
+   "deliberate misspelling"
+  ],
+  "category": "print",
+  "level": 2,
+  "threats": [
+   "counterfeit",
+   "alteration"
+  ],
+  "summary": "A planned mistake, such as one misspelt word hidden in very small text, known only to the issuer. A forger who redraws the design tends to correct it or miss it, and a checker who knows where to look can tell.",
+  "detail": "AAMVA 2025 feature 2.7 (Level 2): a feature purposely made with an intentional mistake. ICAO lists it as an additional feature. HID's 2019 brochure gives the example of the word VALID repeated in nanotext with designated occurrences spelt VALDI; a 2008 SecurityInfoWatch article mentions archaic spellings or symbol substitutions in microprint. It can sit in any text-bearing feature (microtext, a hologram, a UV design) on any route that produces legible small text, and costs nothing. Record the location in a restricted specification. No published assessment of imitation was found. Its value depends on secrecy, and it only helps if a checker knows where to look.",
+  "howToCheck": "With a loupe, find the known location and confirm that the expected misspelling is present.",
+  "origin": "drawn",
+  "routes": [
+   "desktop-dtc",
+   "desktop-retransfer",
+   "desktop-inkjet",
+   "desktop-laser",
+   "bureau",
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "perCard": {
+    "low": 0,
+    "high": 0,
+    "basis": "derived",
+    "note": "Part of the artwork; no extra production step."
+   }
+  },
+  "resistance": "low",
+  "minQuantity": 1,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "ICAO Doc 9303 Part 2 (8th ed., 2021), Appendix A",
+    "url": "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p2_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "HID FARGO Visual Security Solutions brochure (25 Apr 2019)",
+    "url": "https://landing.jobrien.com/hubfs/Content%20-%20ID%20Card%20Printer%20and%20Supplies/Fargo%20HID%20Content/FARGO%20Technical%20Documents/FARGO%20Visual%20Security%20Brochure.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor brochure; prices are 2019 US list."
+   },
+   {
+    "title": "SecurityInfoWatch, Well-designed badges help prevent loss (27 Oct 2008)",
+    "url": "https://www.securityinfowatch.com/home/article/10523780/welldesigned-badges-help-prevent-loss",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "serial-numbered-blanks",
+  "name": "Serial-numbered blank cards",
+  "aka": [
+   "pre-printed serial number",
+   "inventory control number",
+   "stock control number"
+  ],
+  "category": "substrate",
+  "level": 1,
+  "threats": [
+   "blank-theft"
+  ],
+  "summary": "Every blank card carries its own number before it reaches the person who prints the badges. Stock can be counted and reconciled, and a stolen blank can be reported and refused when its number is checked against records.",
+  "detail": "AAMVA 2025 feature 1.8 (Levels 1 and 2): an identifier printed on the card or on its main components before transfer to the personalisation centre, aimed at theft of blanks. FIPS 201-3 requires an agency card serial number on the back of the PIV card. The manufacturer applies sequential numbers by inkjet, laser or thermal printing at a position reserved in the design. The research assumes, without a source, that desktop card stock can also be ordered pre-numbered. Limit: a number is trivially printable. DSA/Intergraf/SIA 2026 states that stolen blanks can be detected only by checking databases for lost or stolen document numbers, so the value lies in the audit trail: log every blank, reconcile waste and record rejects.",
+  "howToCheck": "Read the number and look it up in the stock register or card database. It must exist and belong to this holder.",
+  "origin": "brief",
+  "routes": [
+   "desktop-dtc",
+   "desktop-retransfer",
+   "desktop-laser",
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. The supplier prices numbering by method (inkjet, laser or thermal) and quantity."
+  },
+  "resistance": "low",
+  "minQuantity": 1,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "NIST FIPS 201-3, section 4.1 (web edition)",
+    "url": "https://pages.nist.gov/FIPS201/frontend/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "printer-watermark-overlay",
+  "name": "Printer-generated watermark overlay",
+  "aka": [
+   "Magicard HoloKote",
+   "Custom HoloKote",
+   "HoloKote Flex",
+   "HoloPatch"
+  ],
+  "category": "ovd",
+  "level": 1,
+  "threats": [
+   "counterfeit",
+   "copying"
+  ],
+  "summary": "The printer writes a faint repeating pattern into the clear protective coat it lays over the card. The pattern appears when the card is tilted in room light. A copy made on a different kind of printer will not have it.",
+  "detail": "Reseller ID Wholesaler describes it as not a true hologram: a two-dimensional watermark visible when the card is angled in room light, written into the clear overlay panel by the printhead of Magicard direct-to-card printers. No laminate or special cards are needed, and it uses the normal overlay panel, so there is no per-card cost. A custom design is stored on a key or file; ordering needs the printer serial number and a data form and takes 2 to 3 weeks. Magicard's artwork rules (read as a search summary only): a 1014 x 642 pixel canvas, solid black and white only, elements wider than 1 pixel, separate files for portrait and landscape. The reseller calls it the lowest start-up cost of the holographic-style options. The price of a custom key is not displayed; a UK reseller charges £50 if it has to create the artwork (search summary). No published assessment of imitation was found. Any owner of the same printer family can make a watermark, so the custom design is the only barrier.",
+  "howToCheck": "Tilt the card under room light and look for the organisation's own watermark pattern across the surface.",
+  "origin": "brief",
+  "routes": [
+   "desktop-dtc"
+  ],
+  "needsPrinterFlags": [
+   "holo-overlay"
+  ],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "perCard": {
+    "low": 0,
+    "high": 0,
+    "basis": "derived",
+    "note": "Uses the printer's normal overlay panel (ID Wholesaler)."
+   },
+   "note": "The price of a custom design key is quote only."
+  },
+  "leadTimeWeeks": [
+   2,
+   3
+  ],
+  "resistance": "low",
+  "minQuantity": 1,
+  "exportLayer": "Hologram",
+  "generator": "hologram",
+  "placement": "full-face",
+  "sources": [
+   {
+    "title": "ID Wholesaler learning centre, Holograms (undated)",
+    "url": "https://www.idwholesaler.com/learning-center/holograms",
+    "retrieved": "2026-12-14",
+    "note": "Reseller page."
+   },
+   {
+    "title": "ID Wholesaler, HoloSet custom HoloKote page",
+    "url": "https://www.idwholesaler.com/holoset.html",
+    "retrieved": "2026-12-14",
+    "note": "Reseller page."
+   },
+   {
+    "title": "Magicard support, Guide to creating a good Custom HoloKote",
+    "url": "https://support.magicard.com/solution/guide-to-creating-a-good-custom-holokote",
+    "retrieved": "2026-12-14",
+    "note": "Read as a search-result summary only."
+   }
+  ]
+ },
+ {
+  "id": "clear-patch-laminate",
+  "name": "Clear protective laminate",
+  "aka": [
+   "patch laminate",
+   "overlaminate",
+   "secure laminate",
+   "overlay",
+   "topcoat",
+   "O panel"
+  ],
+  "category": "personalisation",
+  "level": 1,
+  "threats": [
+   "alteration",
+   "delamination"
+  ],
+  "summary": "A clear polyester film bonded over the printed card. To change the photo or text, a forger has to lift or cut through the film, which leaves visible damage. It also stops the print wearing off.",
+  "detail": "AAMVA 2025 makes protection of personal data mandatory (feature 4.2): dynamic data shall be protected against abrasion and fraudulent tampering by a securely bonded transparent layer, varnish or overlay, or by laser engraving inside the card body. Two desktop forms exist. The overlay (topcoat, O panel) is an ultra-thin protective coating applied from the ribbon in place of a laminate. A patch laminate is a polyester film 0.6 to 1 mil thick applied by a laminating module, and is the form this entry requires. The SIA's 2026 corporate credential webinar advises using a laminate for durability and design integrity, and FIPS 201-3 requires that a PIV card accept a polyester laminate. Limits: a plain clear laminate is a stock item, so it resists alteration and wear and does nothing against a complete counterfeit. DSA/Intergraf/SIA 2026 warns that a card built from different laminate materials can be split by mechanical or chemical means. No laminate price list was retrieved.",
+  "howToCheck": "Look across the surface at a low angle and check the edges of the film. It should be flat and complete, with no lifting, bubbles, cuts or second layer over the photo.",
+  "origin": "hardware",
+  "routes": [
+   "desktop-dtc",
+   "desktop-retransfer"
+  ],
+  "needsPrinterFlags": [
+   "lamination"
+  ],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. No current laminate price list was found; price depends on the film and the printer's laminate family."
+  },
+  "resistance": "low",
+  "minQuantity": 1,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Security Industry Association, takeaways from the Corporate ID Credential Design webinar (25 June 2026)",
+    "url": "https://www.securityindustry.org/2026/06/25/your-badge-is-more-than-a-door-key-takeaways-from-sias-corporate-id-credential-design-webinar/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "NIST FIPS 201-3, section 4.1 (web edition)",
+    "url": "https://pages.nist.gov/FIPS201/frontend/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "stock-holographic-overlaminate",
+  "name": "Stock holographic overlaminate",
+  "aka": [
+   "generic holographic laminate",
+   "standard holographic laminate",
+   "globe, key or orbit design"
+  ],
+  "category": "ovd",
+  "level": 1,
+  "threats": [
+   "alteration",
+   "copying"
+  ],
+  "summary": "A clear film with a ready-made shimmering pattern, laminated over the printed card. It shows whether the surface has been disturbed and cannot be photocopied. The same pattern is sold to anyone, so a forger can buy it too.",
+  "detail": "A clear polyester patch carrying a generic holographic pattern, applied by an inline laminator. A 2006 SecurityInfoWatch article credits holographic overlaminates with better abrasion, dye-migration and tamper resistance. It needs a laminating printer and no artwork, and works at any quantity. Weakness: the designs are catalogue items. The SIA's 2026 webinar says custom holographic laminates add security that off-the-shelf materials cannot replicate, which implies that generic ones can be bought by anyone. Rate it as protection against surface alteration and casual copying, not against a prepared counterfeiter. No laminate price list was retrieved; the per-card figure is a 2015 trade-press estimate for holograms in general.",
+  "howToCheck": "Tilt the card. The pattern should shimmer and shift across the whole face, with no breaks, bubbles or cuts around the photo.",
+  "origin": "stock",
+  "routes": [
+   "desktop-dtc",
+   "desktop-retransfer"
+  ],
+  "needsPrinterFlags": [
+   "lamination",
+   "holo-overlay"
+  ],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "perCard": {
+    "low": 0.2,
+    "high": 0.75,
+    "basis": "estimate",
+    "note": "Trade-press estimate for adding a hologram to cards or overlays (CampusIDNews, 2015). No current laminate price list was found."
+   }
+  },
+  "resistance": "low",
+  "minQuantity": 1,
+  "exportLayer": "Hologram",
+  "generator": "hologram",
+  "placement": "full-face",
+  "sources": [
+   {
+    "title": "ID Wholesaler learning centre, Holograms (undated)",
+    "url": "https://www.idwholesaler.com/learning-center/holograms",
+    "retrieved": "2026-12-14",
+    "note": "Reseller page."
+   },
+   {
+    "title": "SecurityInfoWatch, The layered look: the latest trend in ID card security (20 June 2006)",
+    "url": "https://www.securityinfowatch.com/access-identity/access-control/article/10560239/the-layered-look-the-latest-trend-in-id-card-security",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Security Industry Association, takeaways from the Corporate ID Credential Design webinar (25 June 2026)",
+    "url": "https://www.securityindustry.org/2026/06/25/your-badge-is-more-than-a-door-key-takeaways-from-sias-corporate-id-credential-design-webinar/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "CampusIDNews, Holograms on campus cards (20 Feb 2015)",
+    "url": "https://www.campusidnews.com/holograms-on-campus-cards/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "holographic-retransfer-film",
+  "name": "Holographic retransfer film",
+  "aka": [
+   "holographic HDP film",
+   "holographic transfer film",
+   "holographic thermal-transfer film"
+  ],
+  "category": "ovd",
+  "level": 1,
+  "threats": [
+   "copying",
+   "alteration"
+  ],
+  "summary": "On a retransfer printer the clear film that carries the printed image can itself contain a holographic pattern. The pattern ends up over the whole card with the print beneath it, with no separate laminating step.",
+  "detail": "The hologram is carried in the retransfer film, so the printed image sits beneath it (HID 2019; CampusIDNews 2015). Published details were found only for custom film: HID lists custom thermal transfer film at 500 images per roll with a 50-roll minimum (25,000 images) and 8 to 12 weeks. Stock designs are assumed to be available at any volume, but no catalogue or price was retrieved, and no source states which threats the film addresses; the threats listed here follow those of a holographic overlaminate. A stock pattern is open to the same objection as any generic hologram: anyone can buy it. No published assessment of imitation specific to this film was found. For a custom design see the custom holographic overlaminate.",
+  "howToCheck": "Tilt the card. The holographic pattern should cover the face evenly, edge to edge, with the print visible beneath it.",
+  "origin": "stock",
+  "routes": [
+   "desktop-retransfer"
+  ],
+  "needsPrinterFlags": [
+   "holo-overlay"
+  ],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. No price list for holographic retransfer film was found; custom film has a 50-roll minimum."
+  },
+  "resistance": "low",
+  "minQuantity": 1,
+  "exportLayer": "Hologram",
+  "generator": "hologram",
+  "placement": "full-face",
+  "sources": [
+   {
+    "title": "HID FARGO Visual Security Solutions brochure (25 Apr 2019)",
+    "url": "https://landing.jobrien.com/hubfs/Content%20-%20ID%20Card%20Printer%20and%20Supplies/Fargo%20HID%20Content/FARGO%20Technical%20Documents/FARGO%20Visual%20Security%20Brochure.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor brochure; prices are 2019 US list."
+   },
+   {
+    "title": "CampusIDNews, Holograms on campus cards (20 Feb 2015)",
+    "url": "https://www.campusidnews.com/holograms-on-campus-cards/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "holographic-sticker",
+  "name": "Holographic sticker",
+  "aka": [
+   "pressure-sensitive holographic seal",
+   "hologram sticker",
+   "tamper-evident label"
+  ],
+  "category": "ovd",
+  "level": 1,
+  "threats": [
+   "copying"
+  ],
+  "summary": "A small shiny self-adhesive label stuck on the finished card by hand. If someone peels it off, it breaks up into a visible pattern. It is the cheapest hologram option, and generic designs are sold openly.",
+  "detail": "A 2006 SecurityInfoWatch article describes the pressure-sensitive holographic seal as the cheapest holographic option: an adhesive hologram that leaves a disruptive pattern if someone tries to remove it. It can be applied by hand to any card, in stock or custom designs. Limits: generic stickers are openly sold, and FIPS 201-3 forbids decals on US federal PIV cards. No price and no published assessment of imitation were found. Treat it as a basic measure only.",
+  "howToCheck": "Tilt the card to see the label shimmer, and check that its edges are intact and that it shows no break-up pattern from an attempt to peel it.",
+  "origin": "stock",
+  "routes": [
+   "desktop-dtc",
+   "desktop-retransfer",
+   "desktop-inkjet",
+   "desktop-laser",
+   "bureau",
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. No price was found; cost depends on whether the design is stock or custom and on quantity."
+  },
+  "resistance": "low",
+  "minQuantity": 1,
+  "exportLayer": "Hologram",
+  "generator": "hologram",
+  "placement": "patch",
+  "sources": [
+   {
+    "title": "SecurityInfoWatch, The layered look: the latest trend in ID card security (20 June 2006)",
+    "url": "https://www.securityinfowatch.com/access-identity/access-control/article/10560239/the-layered-look-the-latest-trend-in-id-card-security",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "NIST FIPS 201-3, section 4.1 (web edition)",
+    "url": "https://pages.nist.gov/FIPS201/frontend/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "variable-microtext",
+  "name": "Personalised small text",
+  "aka": [
+   "variable microtext",
+   "personalised microprint",
+   "microtext repeating holder name"
+  ],
+  "category": "personalisation",
+  "level": 2,
+  "threats": [
+   "alteration"
+  ],
+  "summary": "The holder's name or card number is repeated in very small type, for example as a line under the photo. Changing the visible name without also redoing the tiny text leaves a mismatch that shows under a magnifier.",
+  "detail": "DSA/Intergraf/SIA 2026 mentions personalised laser-engraved microprinting in synthetic substrates, clustered with static microprint. The size achievable depends on the device. Laser engraving in polycarbonate is the documented method. A 600 dpi retransfer printer is reported to hold legible text down to about 1.5 to 2 point (Entrust figures, read as search summaries only). Capitals in 1.5 point type are roughly 0.35 to 0.4 mm high, larger than the 0.3 mm ceiling AAMVA sets for microprint, so on that route this is small text and should not be called microtext. A 300 dpi direct-to-card printer cannot produce it. The threat mapping (alteration) is the research's inference, and no published assessment of imitation was found.",
+  "howToCheck": "Read the tiny text with a loupe and confirm that it repeats the name or number shown on the card.",
+  "origin": "drawn",
+  "routes": [
+   "desktop-retransfer",
+   "desktop-laser",
+   "high-security"
+  ],
+  "needsPrinterFlags": [
+   "dpi-600"
+  ],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "perCard": {
+    "low": 0,
+    "high": 0,
+    "basis": "derived",
+    "note": "A variable text field printed in the normal pass; it needs a printer or laser with enough resolution."
+   }
+  },
+  "resistance": "low",
+  "minQuantity": 1,
+  "sources": [
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Entrust blog, The next generation of ID card printing: small font printing (Mar 2018)",
+    "url": "https://www.entrust.com/blog/2018/03/the-next-generation-of-id-card-printing-small-font-printing/",
+    "retrieved": "2026-12-14",
+    "note": "Read as a search-result summary only."
+   },
+   {
+    "title": "Entrust CR805 card design guide",
+    "url": "https://www.entrust.com/sites/default/files/documentation/buyersguide/card-design-guide-artista-cr805-bg.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Read as a search-result summary only."
+   }
+  ]
+ },
+ {
+  "id": "tactile-impression",
+  "name": "Tactile impression",
+  "aka": [
+   "Entrust Tactile Impression Module",
+   "Datacard TIM",
+   "impressed seal"
+  ],
+  "category": "personalisation",
+  "level": 1,
+  "threats": [
+   "counterfeit",
+   "alteration"
+  ],
+  "summary": "A metal die in the printer stamps a small emblem into the card surface, optionally with a foil pressed into it. You can feel it with a fingertip and see it at an angle. A forger needs a matching die to reproduce it.",
+  "detail": "Entrust's Tactile Impression Module uses an installed die to stamp an impression on the card and can fuse an installed foil into the impression. It fits the Sigma DS3 and DS4 direct-to-card printers and the CR805 retransfer printer; the direct-to-card models can impress without foil, retransfer always uses foil; throughput is up to 150 cards an hour. All of this comes from an Entrust knowledge-base page read as a search summary only. The die is made by the supplier from the organisation's line art; whether stock dies exist is unverified. Prices for the module, die and foil, and the lead time, were not found. No published assessment of imitation was found; the claim that it resists counterfeiting and tampering is the vendor's.",
+  "howToCheck": "Run a fingertip over the emblem to feel the impression, then tilt the card to see its shape and any foil.",
+  "origin": "brief",
+  "routes": [
+   "desktop-dtc",
+   "desktop-retransfer"
+  ],
+  "needsPrinterFlags": [
+   "tactile-impression"
+  ],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price depends on the module, a custom die and the foil consumable."
+  },
+  "resistance": "medium",
+  "minQuantity": 1,
+  "sources": [
+   {
+    "title": "Entrust knowledge base, The Tactile Impression Module overview",
+    "url": "https://www.entrust.com/knowledgebase/hardware/the-tactile-impression-module-overview",
+    "retrieved": "2026-12-14",
+    "note": "Read as a search-result summary only."
+   }
+  ]
+ },
+ {
+  "id": "hot-stamp-foil-2d",
+  "name": "Custom hot-stamped foil (2D)",
+  "aka": [
+   "hot foil stamping",
+   "HID VeriMark",
+   "2D foil"
+  ],
+  "category": "ovd",
+  "level": 1,
+  "threats": [
+   "counterfeit",
+   "copying"
+  ],
+  "summary": "A small metallic foil emblem of your logo, pressed onto blank cards by the supplier before you print them. It catches the light and cannot be photocopied or printed by a card printer. A forger would need to have matching foil cards made.",
+  "detail": "Foil is released from a carrier by a heated die and permanently bonded to the card (PRADO). HID's VeriMark is a custom 2D logo in gold on silver foil, supplied on blank PVC or composite stock for direct-to-card printers. HID's 2019 US brochure lists a $325 origination fee, a 500-card minimum and 8 to 12 weeks. The foil sits above the surface in one of four corner positions and needs clear unprinted space around it. HID calls hot-stamped or embedded foil cards today's minimum requirement for a secure card identity system. Limits: the patch is not under a laminate, so it has no built-in tamper evidence (an inference), and no published assessment of imitation specific to it was found. In general, sophisticated counterfeit IDs can include simulated holograms and reflective overlays (IDScan.net, 2025). The per-card price is not published.",
+  "howToCheck": "Tilt the card. The foil emblem should flash metallic and show the organisation's own logo in the expected corner.",
+  "origin": "brief",
+  "routes": [
+   "desktop-dtc",
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [
+   "pvc",
+   "composite"
+  ],
+  "conflicts": [],
+  "cost": {
+   "setup": {
+    "low": 325,
+    "high": 325,
+    "basis": "published",
+    "note": "HID VeriMark origination fee, 2019 US list price."
+   },
+   "note": "The per-card price of the foil card stock is quote only."
+  },
+  "leadTimeWeeks": [
+   8,
+   12
+  ],
+  "resistance": "medium",
+  "minQuantity": 500,
+  "exportLayer": "Hologram",
+  "generator": "hologram",
+  "placement": "patch",
+  "sources": [
+   {
+    "title": "HID FARGO Visual Security Solutions brochure (25 Apr 2019)",
+    "url": "https://landing.jobrien.com/hubfs/Content%20-%20ID%20Card%20Printer%20and%20Supplies/Fargo%20HID%20Content/FARGO%20Technical%20Documents/FARGO%20Visual%20Security%20Brochure.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor brochure; prices are 2019 US list."
+   },
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "ID Wholesaler learning centre, Holograms (undated)",
+    "url": "https://www.idwholesaler.com/learning-center/holograms",
+    "retrieved": "2026-12-14",
+    "note": "Reseller page."
+   },
+   {
+    "title": "IDScan.net blog, Holograms on US IDs (7 Nov 2025)",
+    "url": "https://idscan.net/blog/holograms-on-us-ids/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "embedded-holographic-foil",
+  "name": "Embedded holographic foil",
+  "aka": [
+   "embedded hologram",
+   "metallized foil card",
+   "translucent foil card",
+   "registered foil"
+  ],
+  "category": "ovd",
+  "level": 1,
+  "threats": [
+   "counterfeit",
+   "copying"
+  ],
+  "summary": "A custom foil design built into the card just below the surface when the card is made. You can print right over it, and it cannot be peeled off and reused. A forger would have to get matching cards manufactured.",
+  "detail": "HID's 2019 brochure describes foil layered just below the card surface, so no clear space is needed and printing can run up to or over it; a translucent version gives a watermark effect under the print. The position can be registered or repeated anywhere. The stock is PVC or composite for direct-to-card or retransfer printers and can be pre-printed with guilloche, invisible UV ink and microtext. Published figures: $1,000 origination, 1,000-card minimum, 6 to 8 weeks. HID calls foil cards today's minimum requirement for a secure card identity system. That it cannot be peeled and reused is an inference from its construction. No published assessment of imitation specific to embedded foil was found; simulated holograms do appear on sophisticated fake IDs (IDScan.net, 2025). The per-card price is not published.",
+  "howToCheck": "Tilt the card. The foil design should shine from beneath the print, in the expected place, with no raised edge to catch a fingernail.",
+  "origin": "brief",
+  "routes": [
+   "desktop-dtc",
+   "desktop-retransfer",
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [
+   "pvc",
+   "composite"
+  ],
+  "conflicts": [],
+  "cost": {
+   "setup": {
+    "low": 1000,
+    "high": 1000,
+    "basis": "published",
+    "note": "HID origination fee for metallized or translucent embedded foil, 2019 US list price."
+   },
+   "note": "The per-card price is quote only. A 2015 trade article put holograms in general at 20 to 75 cents per card."
+  },
+  "leadTimeWeeks": [
+   6,
+   8
+  ],
+  "resistance": "medium",
+  "minQuantity": 1000,
+  "exportLayer": "Hologram",
+  "generator": "hologram",
+  "placement": "patch",
+  "sources": [
+   {
+    "title": "HID FARGO Visual Security Solutions brochure (25 Apr 2019)",
+    "url": "https://landing.jobrien.com/hubfs/Content%20-%20ID%20Card%20Printer%20and%20Supplies/Fargo%20HID%20Content/FARGO%20Technical%20Documents/FARGO%20Visual%20Security%20Brochure.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor brochure; prices are 2019 US list."
+   },
+   {
+    "title": "CampusIDNews, Holograms on campus cards (20 Feb 2015)",
+    "url": "https://www.campusidnews.com/holograms-on-campus-cards/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "IDScan.net blog, Holograms on US IDs (7 Nov 2025)",
+    "url": "https://idscan.net/blog/holograms-on-us-ids/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "hot-stamp-hologram",
+  "name": "Custom hot-stamped hologram",
+  "aka": [
+   "HID HoloMark",
+   "3D hologram patch",
+   "hot-stamp hologram"
+  ],
+  "category": "ovd",
+  "level": 1,
+  "threats": [
+   "counterfeit",
+   "copying"
+  ],
+  "summary": "A custom hologram patch pressed onto blank cards by the supplier. It shows depth and changing colours when tilted and can hide extra text that needs a magnifier or laser pointer. It needs an order of thousands of cards.",
+  "detail": "HID's HoloMark is a custom hologram with multiple diffractive angles, nanotext and laser-viewable images, hot-stamped onto blank PVC or composite stock for direct-to-card printers. HID's 2019 US brochure lists origination at $3,000 or $10,000, a 5,000-card minimum and 8 to 12 weeks; a stock (generic) HoloMark design is also offered. Like any surface foil it sits in one of four corners with clear space around it. Published assessments of holograms are mixed. DSA/Intergraf/SIA 2026 warns that a DOVID with many colourful movements may be easier to counterfeit deceptively even if it contains few high-security effects; IDScan.net (2025) reports simulated holograms on sophisticated counterfeit IDs and says a hologram's presence does not prove authenticity; EUIPO notes that verification requires knowledge of the original hologram. Teach checkers the one or two behaviours to expect.",
+  "howToCheck": "Tilt the card and look for the specific movement or colour change the design is known to show. For hidden text use a loupe or a laser pointer.",
+  "origin": "brief",
+  "routes": [
+   "desktop-dtc",
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [
+   "pvc",
+   "composite"
+  ],
+  "conflicts": [],
+  "cost": {
+   "setup": {
+    "low": 3000,
+    "high": 10000,
+    "basis": "published",
+    "note": "HID HoloMark origination: two list prices, $3,000 or $10,000 (2019 US brochure)."
+   },
+   "note": "The per-card price is quote only."
+  },
+  "leadTimeWeeks": [
+   8,
+   12
+  ],
+  "resistance": "medium",
+  "minQuantity": 5000,
+  "exportLayer": "Hologram",
+  "generator": "hologram",
+  "placement": "patch",
+  "sources": [
+   {
+    "title": "HID FARGO Visual Security Solutions brochure (25 Apr 2019)",
+    "url": "https://landing.jobrien.com/hubfs/Content%20-%20ID%20Card%20Printer%20and%20Supplies/Fargo%20HID%20Content/FARGO%20Technical%20Documents/FARGO%20Visual%20Security%20Brochure.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor brochure; prices are 2019 US list."
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "IDScan.net blog, Holograms on US IDs (7 Nov 2025)",
+    "url": "https://idscan.net/blog/holograms-on-us-ids/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "EUIPO Anti-Counterfeiting Technology Guide, Security holograms",
+    "url": "https://euipo.europa.eu/anti-counterfeiting-and-anti-piracy-technology-guide/marking-technologies/security-holograms",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "guilloche",
+  "name": "Guilloche (fine-line pattern)",
+  "aka": [
+   "guilloché",
+   "fine-line security background",
+   "rosette",
+   "medallion",
+   "Fine Line Design",
+   "fine-line foreground"
+  ],
+  "category": "print",
+  "level": 1,
+  "threats": [
+   "counterfeit",
+   "copying",
+   "alteration",
+   "photo-swap"
+  ],
+  "summary": "An intricate web of thin, continuous curved lines printed in the background, like the patterns on banknotes. On a genuine card each line is solid. Office printers and copiers break the lines into dots or blur them.",
+  "detail": "AAMVA 2025 (mandatory feature 2.2, Levels 1 and 2) defines it as a pattern of continuous fine lines, usually computer generated, that can only be accurately re-originated by access to the software and parameters used. ICAO requires no evidence of a pixel structure, treats two-colour guilloche as a basic feature, and wants the background to merge into the portrait area to protect the photo. It is drawn as vector line art on a spot-colour layer and printed by offset on manufactured cards. AAMVA expects specialised security-design software for at least part of the background. Desktop printers rasterise it: HID (2019) says such lines are too small to be effectively reproduced on desktop printers, so there it is only a picture of a guilloche. Rosettes are closed circular guilloche figures; no source treats them separately. No minimum line weight is published. Limit: DSA/Intergraf/SIA 2026 notes that offset printing is accessible to counterfeiters, which is why it should be combined with spot colours, special inks, tight register and microtext.",
+  "howToCheck": "By eye the pattern should be crisp and continuous. Through a loupe genuine lines are solid and unbroken in a single ink colour; a copy shows coloured dots or blurred edges.",
+  "origin": "drawn",
+  "routes": [
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "perCard": {
+    "low": 0,
+    "high": 0,
+    "basis": "derived",
+    "note": "Part of the artwork on the offset pre-print; the research expects no separate charge, though no price is published."
+   }
+  },
+  "resistance": "medium",
+  "minQuantity": 1000,
+  "generator": "guilloche",
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "ICAO Doc 9303 Part 2 (8th ed., 2021), Appendix A",
+    "url": "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p2_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "HID FARGO Visual Security Solutions brochure (25 Apr 2019)",
+    "url": "https://landing.jobrien.com/hubfs/Content%20-%20ID%20Card%20Printer%20and%20Supplies/Fargo%20HID%20Content/FARGO%20Technical%20Documents/FARGO%20Visual%20Security%20Brochure.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor brochure; prices are 2019 US list."
+   }
+  ]
+ },
+ {
+  "id": "microtext",
+  "name": "Microtext",
+  "aka": [
+   "microprint",
+   "micro-lettering",
+   "miniprint",
+   "endless text"
+  ],
+  "category": "print",
+  "level": 2,
+  "threats": [
+   "counterfeit",
+   "copying",
+   "alteration"
+  ],
+  "summary": "Text so small that it looks like a thin line until you read it with a magnifier. Copiers, scanners and desktop card printers cannot resolve it, so on a copy it turns into a blurred or dotted line.",
+  "detail": "AAMVA 2025 (feature 2.4, Level 2): very small text, positive or negative, that can only be read with a magnifying glass and does not exceed 0.3 mm in height. EUIPO: characters under 0.2 mm that appear as a solid line to the eye, copiers and scanners. It is drawn as vector text on a spot-colour layer, inside a line or at the edge of a graphic, and printed by offset; it can also sit inside holograms and laser engraving. DSA/Intergraf/SIA 2026 calls it low cost, recommends adding it to every possible component, and advises fonts optimised for microtext and a progression of sizes to show where to put the loupe. HID (2019) says it cannot be duplicated by dye-sublimation, inkjet or laser printers; a 600 dpi retransfer printer reaches about 1.5 to 2 point, which is small text and not microtext. Limits: DSA 2026 says some inkjet printers can now simulate the fine details of spot-colour microprinting, and PRADO says advanced techniques can reproduce microprint to a high standard. No minimum size or line weight for security offset is published; ask the printer.",
+  "howToCheck": "Read the line with a loupe. The letters should be sharp and solid, not blurred or built from coloured dots.",
+  "origin": "drawn",
+  "routes": [
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "perCard": {
+    "low": 0,
+    "high": 0,
+    "basis": "derived",
+    "note": "Part of the artwork and plates. EUIPO notes no changes to the production process are needed but gives no general cost figure."
+   }
+  },
+  "resistance": "medium",
+  "minQuantity": 1000,
+  "generator": "microtext",
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "EUIPO Anti-Counterfeiting Technology Guide, Microtexts",
+    "url": "https://euipo.europa.eu/anti-counterfeiting-and-anti-piracy-technology-guide/marking-technologies/microtexts",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "HID FARGO Visual Security Solutions brochure (25 Apr 2019)",
+    "url": "https://landing.jobrien.com/hubfs/Content%20-%20ID%20Card%20Printer%20and%20Supplies/Fargo%20HID%20Content/FARGO%20Technical%20Documents/FARGO%20Visual%20Security%20Brochure.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor brochure; prices are 2019 US list."
+   }
+  ]
+ },
+ {
+  "id": "rainbow-printing",
+  "name": "Rainbow printing",
+  "aka": [
+   "iris print",
+   "split-fountain",
+   "split-duct",
+   "rainbow colouring",
+   "prismatic coloration"
+  ],
+  "category": "print",
+  "level": 1,
+  "threats": [
+   "counterfeit",
+   "copying",
+   "alteration"
+  ],
+  "summary": "The background colour changes smoothly from one ink to another across the card, with no dots and no step. It is made on a printing press by letting two inks merge. Copiers and card printers can only fake it with dots, which show under a magnifier.",
+  "detail": "AAMVA 2025 (feature 2.6, Levels 1 and 2): two or more colours of ink printed simultaneously by the same unit on a press, creating a subtle merging of the colours and a gradual colour change. PRADO: a colouring process used in offset printing that protects against colour separation or copying. The designer marks the zone and names the spot colours and blend direction; the blend itself is made on press and runs parallel to the print direction. It is offset only, so manufactured cards; a desktop printer can only simulate the gradient. HID (2019) lists rainbow under custom full-colour secure printing. DSA/Intergraf/SIA 2026 says split-fountain work needs press capability for which there is little demand in commercial printing. No price or minimum order is published.",
+  "howToCheck": "By eye the colour should change smoothly across the card. Through a loupe the line work stays solid while its colour shifts, with no halftone dots.",
+  "origin": "drawn",
+  "routes": [
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price depends on whether the manufacturer's press can run a split ink fountain and on the number of spot colours."
+  },
+  "resistance": "medium",
+  "minQuantity": 1000,
+  "generator": "rainbow",
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "HID FARGO Visual Security Solutions brochure (25 Apr 2019)",
+    "url": "https://landing.jobrien.com/hubfs/Content%20-%20ID%20Card%20Printer%20and%20Supplies/Fargo%20HID%20Content/FARGO%20Technical%20Documents/FARGO%20Visual%20Security%20Brochure.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor brochure; prices are 2019 US list."
+   }
+  ]
+ },
+ {
+  "id": "spot-colours",
+  "name": "Spot colours instead of CMYK",
+  "aka": [
+   "special colours",
+   "no-CMYK background",
+   "spot inks"
+  ],
+  "category": "print",
+  "level": 2,
+  "threats": [
+   "counterfeit",
+   "copying"
+  ],
+  "summary": "The background is printed in specially mixed inks, each laid down as solid colour, instead of the four-colour dot mix that office printers use. Under a magnifier genuine print shows clean solid lines while a copy shows a scatter of coloured dots.",
+  "detail": "Mandatory in AAMVA 2025 (feature 2.1, Level 2): no CMYK colours and at least two special colours, chosen so that they are not easily reproduced using CMYK. The UK Home Office's 2026 examiner guidance teaches checkers to look for solid fine lines unlike the random dots of the counterfeit, and Keesing (2020) notes that most consumer inkjet printers use only CMYK inks. Artwork is supplied as separate spot-colour plates named by reference, for example Pantone numbers. It needs an offset press, so manufactured cards only; desktop dye-sublimation and retransfer printers are inherently three-colour process devices. DSA/Intergraf/SIA 2026 lists spot colours, line art, special inks and tight register as the technical demands that separate security print from commercial print, while noting that offset itself is accessible to counterfeiters. No price is published.",
+  "howToCheck": "Look at background lines and solid areas through a loupe. Genuine spot-colour print is solid ink with clean edges; a copy is built from cyan, magenta, yellow and black dots.",
+  "origin": "drawn",
+  "routes": [
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Each spot colour needs its own plate and press unit, so price depends on the number of colours and the run length."
+  },
+  "resistance": "medium",
+  "minQuantity": 1000,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Keesing Platform, Microprinting part 2 (Zlotnick et al., 13 Oct 2020)",
+    "url": "https://platform.keesingtechnologies.com/microprinting-2/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "UK Home Office, Guidance on examining identity documents (2026)",
+    "url": "https://assets.publishing.service.gov.uk/media/6ad882624e6a61c502e89ed7/2026_Guidance_on_examining_identity_documents.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "uv-multicolour",
+  "name": "Multi-colour UV image",
+  "aka": [
+   "full-colour UV",
+   "true-colour UV",
+   "UV photo",
+   "UV rainbow",
+   "fluorescent split-fountain",
+   "True Vision"
+  ],
+  "category": "ink",
+  "level": 2,
+  "threats": [
+   "counterfeit",
+   "copying"
+  ],
+  "summary": "A hidden picture that glows in two or more colours under an ultraviolet torch, up to a full-colour image. Single-colour UV printing is easy to buy. Lining up several glowing inks precisely is much harder for a forger.",
+  "detail": "Several fluorescent inks printed in register produce a high-resolution true-colour image under 365 nm UV; PRADO's example is on a polycarbonate card. The supplier separates a colour image supplied by the designer into fluorescent channels, or the designer draws two or more named UV spot layers. DSA/Intergraf/SIA 2026 also describes integrating UV-reactive ink with split-fountain (rainbow) printing, metallic ink and simultaneous offset so that the features cannot be counterfeited separately, and advises giving different features different UV responses. It is a manufacturer pre-print feature; desktop UV ribbon panels are single-colour. No price, minimum order or published assessment of imitation was found.",
+  "howToCheck": "Under a 365 nm UV torch the image should glow in the expected two or more colours, sharply lined up with each other.",
+  "origin": "drawn",
+  "routes": [
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price depends on the number of fluorescent inks, the colour separation work and the run length."
+  },
+  "resistance": "medium",
+  "minQuantity": 1000,
+  "exportLayer": "UV-Blue",
+  "generator": "uv",
+  "sources": [
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "anti-copy-pattern",
+  "name": "Anti-copy pattern",
+  "aka": [
+   "void pantograph",
+   "anti-scan pattern",
+   "copy-evident background",
+   "Screen Angle Modulation",
+   "SAM",
+   "verification grid"
+  ],
+  "category": "print",
+  "level": 2,
+  "threats": [
+   "copying"
+  ],
+  "summary": "A background of fine lines or dots that looks even to the eye but hides a word such as VOID or COPY. When the card is photocopied or scanned, the hidden word appears on the copy.",
+  "detail": "AAMVA 2025 (feature 2.3, Level 2): fine lines at varying angles embedded in the background; when the original is scanned or photocopied the embedded pattern becomes visible. PRADO shows an example that reveals the word COPIE and names Screen Angle Modulation as one technique. Big-dot and little-dot or crossed line screens exploit copier blur, aliasing and resolution limits (Wikipedia, Void pantograph). It is generated with security-design software, supplied as vector line art and printed by offset. A desktop card printer cannot hold structure this fine, so it is not reliable there (an inference). No screen frequencies are published. Limits: no assessment for cards was found, and the pattern is of limited relevance when an attacker photographs the card instead of photocopying it.",
+  "howToCheck": "Photocopy or scan the card. The hidden word should appear on the copy and not be visible on the original.",
+  "origin": "drawn",
+  "routes": [
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price depends on the security-design work and the offset run."
+  },
+  "resistance": "medium",
+  "minQuantity": 1000,
+  "generator": "pattern",
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Wikipedia, Void pantograph",
+    "url": "https://en.wikipedia.org/wiki/Void_pantograph",
+    "retrieved": "2026-12-14",
+    "note": "Tertiary source."
+   }
+  ]
+ },
+ {
+  "id": "relief-line-background",
+  "name": "Relief (3D) line background",
+  "aka": [
+   "line-modulated background",
+   "relief fine-line pattern",
+   "3D guilloche",
+   "artscreen"
+  ],
+  "category": "print",
+  "level": 2,
+  "threats": [
+   "copying",
+   "counterfeit"
+  ],
+  "summary": "A picture or logo formed only by bending and thickening a field of thin parallel lines, so that it seems to stand out in relief. Scanning and reprinting it breaks the fine lines into dots and flattens the effect.",
+  "detail": "ICAO Doc 9303 lists a relief (3D) design feature as an additional background-printing feature, PRADO shows relief fine lines as a component of security backgrounds, and DSA/Intergraf/SIA 2026 lists an artscreen element at Level 2. Fine lines are displaced or modulated in thickness to render an image in apparent relief. It is output from security-design software as vector line art and printed by offset on manufactured cards. The threat mapping is the research's inference. No price, minimum order, line weight or published assessment of imitation was found. As line art it shares the limits of guilloche: it needs a press to print cleanly, and offset printing is accessible to counterfeiters.",
+  "howToCheck": "By eye the image should appear raised. Through a loupe it is made of solid continuous lines that swell and bend, not of dots.",
+  "origin": "drawn",
+  "routes": [
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price depends on the security-design work and the offset run."
+  },
+  "resistance": "medium",
+  "minQuantity": 1000,
+  "sources": [
+   {
+    "title": "ICAO Doc 9303 Part 2 (8th ed., 2021), Appendix A",
+    "url": "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p2_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "duplex-pattern",
+  "name": "Duplex security pattern",
+  "aka": [
+   "duplex pattern",
+   "interlocking two-colour pattern"
+  ],
+  "category": "print",
+  "level": 2,
+  "threats": [
+   "counterfeit",
+   "copying",
+   "alteration"
+  ],
+  "summary": "A design of small interlocking shapes printed in two or more ink colours that must line up exactly with each other. Fakes are usually printed in separate passes or assembled by hand, and the colours drift out of line.",
+  "detail": "AAMVA 2025 (feature 2.5, Levels 1 and 2): an interlocking pattern of small irregular shapes, printed in two or more colours and requiring very close register printing. ICAO lists it as an additional feature. It is drawn as two spot-colour vector layers and printed by offset. Keesing (2020) advises using multi-plate designs only if the manufacturer can demonstrate tight and consistent registration. DSA/Intergraf/SIA 2026 names register between print passes as something that still trips counterfeiters, because fakes are hand-crafted and register is difficult to replicate by hand. No price or minimum order is published.",
+  "howToCheck": "Through a loupe, check that the two colours meet edge to edge with no gap and no overlap anywhere in the pattern.",
+  "origin": "drawn",
+  "routes": [
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price depends on the number of spot colours and the register the press can hold."
+  },
+  "resistance": "high",
+  "minQuantity": 1000,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "ICAO Doc 9303 Part 2 (8th ed., 2021), Appendix A",
+    "url": "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p2_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Keesing Platform, Microprinting part 2 (Zlotnick et al., 13 Oct 2020)",
+    "url": "https://platform.keesingtechnologies.com/microprinting-2/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "see-through-register",
+  "name": "See-through register",
+  "aka": [
+   "front-to-back register",
+   "transmitted-light register"
+  ],
+  "category": "print",
+  "level": 1,
+  "threats": [
+   "counterfeit",
+   "copying"
+  ],
+  "summary": "Half of a shape is printed on the front and the other half on the back. Held up to the light, the halves join into one complete shape. If front and back are even slightly out of line, as on most fakes, the shape looks blurred or broken.",
+  "detail": "AAMVA 2025 feature 2.9 (Level 1) and an additional feature in ICAO Doc 9303. PRADO: partial motifs on front and back match up perfectly and form a complete new motif when viewed by transmitted light; imperfect register in false documents produces a blurred image. It needs a light-transmitting area of the card and simultaneous two-sided offset printing, so it suits manufactured cards with a translucent zone or window and does not work on opaque white desktop card stock. The designer draws two complementary vector layers and agrees a register tolerance with the printer. DSA/Intergraf/SIA 2026 calls print in register a highly cost-effective option because counterfeits are hand-crafted and register is difficult to replicate by hand. No price or minimum order is published.",
+  "howToCheck": "Hold the card up to a light. The front and back parts should join into one complete, sharp shape.",
+  "origin": "drawn",
+  "routes": [
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. It needs a translucent card area and a press that prints both sides in one pass."
+  },
+  "resistance": "high",
+  "minQuantity": 1000,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "ICAO Doc 9303 Part 2 (8th ed., 2021), Appendix A",
+    "url": "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p2_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "metallic-ink",
+  "name": "Metallic ink",
+  "aka": [
+   "metal-effect ink",
+   "gold or silver ink"
+  ],
+  "category": "ink",
+  "level": 1,
+  "threats": [
+   "copying"
+  ],
+  "summary": "Ink containing fine metal particles that give a gold, silver or bronze sheen. A photocopy or an ordinary colour print cannot show the sheen. Any commercial printer can buy the ink, so it stops casual copying only.",
+  "detail": "Aluminium or bronze pigments give a metallic sheen that copies cannot render (PRADO). AAMVA 2025 classes it as a non-optical effect pigment (feature 3.1.5). It is drawn as a spot layer and printed by offset or screen on manufactured cards. PRADO also notes thermal-transfer ribbons with metallic pigments, so a desktop version exists for some printers, but no printer-specific information was retrieved and this entry is limited to manufactured cards. Published assessments are blunt: PRADO says it is not a security ink in the strict sense because it is freely available to any commercial printer, and DSA/Intergraf/SIA 2026 says it can be purchased commercially by counterfeiters. PRADO shows a counterfeit that used metallic ink in place of colour-shifting ink. DSA suggests it is strongest when used for microprinting. No price is published.",
+  "howToCheck": "Tilt the card under a light. The inked area should glint like metal, which a flat printed copy does not.",
+  "origin": "drawn",
+  "routes": [
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price depends on the extra ink unit and the run length."
+  },
+  "resistance": "low",
+  "minQuantity": 1000,
+  "sources": [
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "pearlescent-ink",
+  "name": "Pearlescent ink",
+  "aka": [
+   "iridescent ink",
+   "pearl lustre ink",
+   "mother-of-pearl ink",
+   "iriodin"
+  ],
+  "category": "ink",
+  "level": 1,
+  "threats": [
+   "copying",
+   "counterfeit"
+  ],
+  "summary": "A near-transparent ink that gives a soft pearl-like shimmer, with a slight colour change as the card is tilted. Copiers and card printers cannot reproduce the shimmer.",
+  "detail": "AAMVA 2025 groups it with optical-effect pigments: transparent pigments consisting of a thin film deposited on tiny mica flakes, giving shiny, pearl-like shimmering effects with changes in colour when the angle of view or illumination changes. PRADO places iridescent ink among thin-layer interference devices. It is screen printed by the manufacturer from a separate spot layer of simple bold shapes. No price, minimum order or published assessment of imitation was found. Pigments of this type are sold commercially, so it deters copying more than determined counterfeiting.",
+  "howToCheck": "Tilt the card under a light and look for a pearly shimmer over the printed shape that changes with the angle.",
+  "origin": "brief",
+  "routes": [
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price depends on the screen-printing step and the pigment."
+  },
+  "resistance": "low",
+  "minQuantity": 1000,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "uv-dull-substrate",
+  "name": "UV-dull card body",
+  "aka": [
+   "no optical brighteners",
+   "controlled fluorescence",
+   "low base fluorescence substrate"
+  ],
+  "category": "substrate",
+  "level": 2,
+  "threats": [
+   "counterfeit"
+  ],
+  "summary": "Ordinary white plastic and paper glow bright blue-white under an ultraviolet torch. A UV-dull card stays dark, so UV designs stand out clearly and a fake made on ordinary stock gives itself away by glowing.",
+  "detail": "Mandatory in AAMVA 2025 (feature 1.1, Level 2): no visibly detectable fluorescence under UV light, or a controlled response at 365 nm. ICAO Doc 9303 treats it as a basic feature and asks for controlled fluorescence that distinguishes the card from standard financial card substrates. PRADO and the UK Home Office's 2026 examiner guidance both teach that counterfeits on commercial stock fluoresce more brightly. It is written into the card-body specification, not the artwork, and ordered from the manufacturer. How bright standard white PVC badge stock is under UV is not documented in the research, and no price was found.",
+  "howToCheck": "Shine a UV torch on a blank area of the card. It should stay dull, not glow bright blue-white like office paper.",
+  "origin": "hardware",
+  "routes": [
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. It is a card-body specification; price depends on the manufacturer's stock and the order size."
+  },
+  "resistance": "medium",
+  "minQuantity": 1000,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "ICAO Doc 9303 Part 2 (8th ed., 2021), Appendix A",
+    "url": "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p2_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "UK Home Office, Guidance on examining identity documents (2026)",
+    "url": "https://assets.publishing.service.gov.uk/media/6ad882624e6a61c502e89ed7/2026_Guidance_on_examining_identity_documents.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "tamper-evident-construction",
+  "name": "Tamper-evident card construction",
+  "aka": [
+   "security bonding",
+   "secure laminate",
+   "tamper-evident card body"
+  ],
+  "category": "substrate",
+  "level": 1,
+  "threats": [
+   "alteration",
+   "delamination"
+  ],
+  "summary": "The layers of the card are bonded so that any attempt to split them, to reach the photo or reuse a part, visibly damages the card. The damage warns a checker that the card has been opened.",
+  "detail": "AAMVA 2025 features 1.3 and 1.11 (Level 1): the card periphery incorporates a security bonding material that bonds all of the layers together, and tamper evidence is seen if access is attempted. PRADO notes that laminates may contain designed weak points. AAMVA Annex E.7 lists, as a possible additional requirement, that tampering shall result in irreversible destruction of the security features or visible damage to the card. It is specified to the manufacturer and has no artwork. DSA/Intergraf/SIA 2026 warns that if a card consists of different laminate materials, a mechanical or chemical method exists to split it, which is the argument for a single fused material such as polycarbonate. No price was found. On desktop routes the nearest equivalent is a bonded patch laminate.",
+  "howToCheck": "Inspect the card edges and surface for lifting, splitting, glue lines or a rippled layer over the photo.",
+  "origin": "hardware",
+  "routes": [
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. It is part of the card-body construction; price depends on the manufacturer."
+  },
+  "resistance": "medium",
+  "minQuantity": 1000,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "custom-holographic-overlaminate",
+  "name": "Custom holographic overlaminate",
+  "aka": [
+   "custom secure overlaminate",
+   "HID PolyGuard",
+   "Entrust DuraGard",
+   "Zebra custom i-Series laminate",
+   "Evolis custom hologram laminate",
+   "registered holographic laminate"
+  ],
+  "category": "ovd",
+  "level": 1,
+  "threats": [
+   "counterfeit",
+   "copying",
+   "alteration",
+   "photo-swap"
+  ],
+  "summary": "A clear film carrying a hologram designed only for your organisation, laminated over the whole printed card. It seals the photo and text beneath a pattern nobody else can buy. Minimum orders are large, typically 10,000 cards or more.",
+  "detail": "A custom-originated hologram in a 0.6 to 1 mil polyester patch, or in a retransfer film. HID (2019) offers two grades. Secure: 600 dpi final design resolution, registered or random. High Secure: 1200 dpi or greater, registered, with up to eight visual security elements spanning overt (2D/3D ribbon, guilloche, flip, morphing, pseudo colour), covert (microtext, laser-viewable text) and forensic (nanotext). Zebra asks for outlined vector artwork at 600 dpi or more, a choice of wallpaper or registered image, no more than three to five features, and a signed proof. Minimums are 50 rolls: 12,500 cards for HID patches, 25,000 for HID film, 31,250 to 37,500 for Zebra; a 2006 article speaks of 10,000 images or more. Lead time is 8 to 12 weeks. Vendors do not publish origination fees. Assessment: the SIA's 2026 webinar says custom laminates add security that off-the-shelf materials cannot replicate, but DSA/Intergraf/SIA 2026 warns that a busy colourful design may be easier to counterfeit deceptively, and simulated holograms appear on sophisticated fake IDs (IDScan.net, 2025).",
+  "howToCheck": "Tilt the card and look for the organisation's own holographic design and its known movement. Check hidden text with a loupe or laser pointer.",
+  "origin": "brief",
+  "routes": [
+   "desktop-dtc",
+   "desktop-retransfer"
+  ],
+  "needsPrinterFlags": [
+   "lamination",
+   "custom-holo-overlay"
+  ],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "setup": {
+    "low": 10000,
+    "high": 15000,
+    "basis": "estimate",
+    "note": "Reseller estimate of start-up cost including the minimum order of film (ID Wholesaler). Vendors quote on request. One university reported spending under $4,000 on a custom laminate (CampusIDNews, 2015)."
+   },
+   "note": "Per card: a 2015 trade article says a custom hologram raises the cost of laminate rolls by 10 to 20 percent; otherwise quote only."
+  },
+  "leadTimeWeeks": [
+   8,
+   12
+  ],
+  "resistance": "medium",
+  "minQuantity": 10000,
+  "exportLayer": "Hologram",
+  "generator": "hologram",
+  "placement": "full-face",
+  "sources": [
+   {
+    "title": "HID FARGO Visual Security Solutions brochure (25 Apr 2019)",
+    "url": "https://landing.jobrien.com/hubfs/Content%20-%20ID%20Card%20Printer%20and%20Supplies/Fargo%20HID%20Content/FARGO%20Technical%20Documents/FARGO%20Visual%20Security%20Brochure.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor brochure; prices are 2019 US list."
+   },
+   {
+    "title": "Zebra custom laminate quote request form",
+    "url": "https://devc-downloads.zebra.com/content/dam/zebra_dam/en/form/custom-laminate-request-form.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "ID Wholesaler learning centre, Holograms (undated)",
+    "url": "https://www.idwholesaler.com/learning-center/holograms",
+    "retrieved": "2026-12-14",
+    "note": "Reseller page."
+   },
+   {
+    "title": "CampusIDNews, Holograms on campus cards (20 Feb 2015)",
+    "url": "https://www.campusidnews.com/holograms-on-campus-cards/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "hologram-covert-laser-image",
+  "name": "Hidden laser-viewable image in a hologram",
+  "aka": [
+   "covert laser-readable image",
+   "CLR image",
+   "laser-viewable text",
+   "concealed image"
+  ],
+  "category": "ovd",
+  "level": 2,
+  "threats": [
+   "counterfeit"
+  ],
+  "summary": "A custom hologram can hold a hidden word or symbol that only appears when a laser pointer is shone on it. A forger imitating the visible hologram may not know it is there, and has to reproduce it as well to pass a closer check.",
+  "detail": "HID (2019) lists laser-viewable text as a covert element of its HoloMark foil and High Secure overlaminate: invisible text projected with a laser. Wikipedia's security hologram article says covert laser-readable images are verified with a simple laser device, and a 2006 SecurityInfoWatch article notes that laser pens and magnifiers cost under $20. Zebra's custom laminate form offers hidden imagery (laser) as a tick-box. It exists only inside a custom-originated hologram, so its cost, minimum order and lead time are those of the host (5,000 cards for a HoloMark patch; 6 to 12 weeks for custom holograms). No published assessment of imitation specific to this effect was found.",
+  "howToCheck": "Shine a laser pointer on the marked spot of the hologram and look for the hidden text in the reflected light.",
+  "origin": "brief",
+  "routes": [
+   "desktop-dtc",
+   "desktop-retransfer",
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Included in the origination of the custom hologram that carries it."
+  },
+  "leadTimeWeeks": [
+   6,
+   12
+  ],
+  "resistance": "medium",
+  "minQuantity": 5000,
+  "sources": [
+   {
+    "title": "HID FARGO Visual Security Solutions brochure (25 Apr 2019)",
+    "url": "https://landing.jobrien.com/hubfs/Content%20-%20ID%20Card%20Printer%20and%20Supplies/Fargo%20HID%20Content/FARGO%20Technical%20Documents/FARGO%20Visual%20Security%20Brochure.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor brochure; prices are 2019 US list."
+   },
+   {
+    "title": "Zebra custom laminate quote request form",
+    "url": "https://devc-downloads.zebra.com/content/dam/zebra_dam/en/form/custom-laminate-request-form.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Wikipedia, Security hologram",
+    "url": "https://en.wikipedia.org/wiki/Security_hologram",
+    "retrieved": "2026-12-14",
+    "note": "Tertiary source."
+   },
+   {
+    "title": "SecurityInfoWatch, The layered look: the latest trend in ID card security (20 June 2006)",
+    "url": "https://www.securityinfowatch.com/access-identity/access-control/article/10560239/the-layered-look-the-latest-trend-in-id-card-security",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "nanotext",
+  "name": "Nanotext",
+  "aka": [
+   "nano text",
+   "nano features"
+  ],
+  "category": "ovd",
+  "level": 3,
+  "threats": [
+   "counterfeit"
+  ],
+  "summary": "Lettering far too small for a hand magnifier, placed inside the fine lines of a custom hologram. Only a microscope shows it. It gives your security team or a laboratory a final test that a forger is unlikely to match.",
+  "detail": "HID (2019) classes nanotext as forensic: viewable only under high-powered magnification, a string of microscopic alphanumeric type placed within the thin lines of an art element, often with a deliberate misspelling. DSA/Intergraf/SIA 2026 lists nano features at Level 3. In holograms, microtext is 50 to 150 micrometres and nanotext under 50 micrometres, needing a microscope; these sizes come only from Wikipedia's security hologram article. HID offers it on HoloMark hot-stamped holograms and High Secure overlaminates; Zebra's form asks for the text in block letters, no more than two lines. It cannot be made by offset or desktop printing at these sizes (an inference), so it is available only where a custom hologram is bought, and its cost, minimum order and lead time (6 to 12 weeks) are those of the hologram. No published assessment of imitation specific to nanotext was found.",
+  "howToCheck": "Examine the marked line of the hologram under a microscope and read the text, including any planned misspelling.",
+  "origin": "brief",
+  "routes": [
+   "desktop-dtc",
+   "desktop-retransfer",
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Included in the origination of the custom hologram that carries it."
+  },
+  "leadTimeWeeks": [
+   6,
+   12
+  ],
+  "resistance": "high",
+  "minQuantity": 5000,
+  "sources": [
+   {
+    "title": "HID FARGO Visual Security Solutions brochure (25 Apr 2019)",
+    "url": "https://landing.jobrien.com/hubfs/Content%20-%20ID%20Card%20Printer%20and%20Supplies/Fargo%20HID%20Content/FARGO%20Technical%20Documents/FARGO%20Visual%20Security%20Brochure.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor brochure; prices are 2019 US list."
+   },
+   {
+    "title": "Zebra custom laminate quote request form",
+    "url": "https://devc-downloads.zebra.com/content/dam/zebra_dam/en/form/custom-laminate-request-form.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Wikipedia, Security hologram",
+    "url": "https://en.wikipedia.org/wiki/Security_hologram",
+    "retrieved": "2026-12-14",
+    "note": "Tertiary source."
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "transparent-dovid",
+  "name": "Transparent hologram over the photo",
+  "aka": [
+   "transparent DOVID",
+   "HRI hologram",
+   "high-refractive-index hologram",
+   "partially demetallised hologram",
+   "combination DOVID"
+  ],
+  "category": "ovd",
+  "level": 1,
+  "threats": [
+   "photo-swap",
+   "counterfeit",
+   "alteration"
+  ],
+  "summary": "A see-through hologram placed so that it overlaps the portrait. The photo stays visible beneath it, and anyone who replaces or alters the photo has to disturb the hologram, which is hard to do without visible damage.",
+  "detail": "ICAO Doc 9303 recommends, as basic portrait protection, a visible security device (an optically variable device is recommended) overlapping the portrait without obscuring it. DSA/Intergraf/SIA 2026 describes transparent DOVIDs that let the underlying print show through and combination DOVIDs that are partially metallic and partially transparent; the metallic part can be laser-ablated with personal data. It is supplier-originated, and the designer chooses coverage and transparency. A manufacturer applies it, or it is bought as a transparent holographic overlaminate, with origination, minimums and lead time as for embedded foil or a custom overlaminate. Limit noted by the hologram industry body IHMA in 2009: traditional metallic and high-refractive-index holograms can lose brightness in lamination and be a weak bond point in polycarbonate. No published assessment of imitation specific to transparent DOVIDs was found.",
+  "howToCheck": "Tilt the card. A holographic image should appear across part of the photo, unbroken, with the face still clear beneath it.",
+  "origin": "brief",
+  "routes": [
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Expect origination, minimum order and lead time similar to an embedded foil or a custom overlaminate."
+  },
+  "leadTimeWeeks": [
+   6,
+   12
+  ],
+  "resistance": "medium",
+  "minQuantity": 1000,
+  "exportLayer": "Hologram",
+  "generator": "hologram",
+  "placement": "patch",
+  "sources": [
+   {
+    "title": "ICAO Doc 9303 Part 2 (8th ed., 2021), Appendix A",
+    "url": "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p2_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "CampusIDNews, New hologram technology adds anti-counterfeiting features (P. Hudson, IHMA, 30 Nov 2009)",
+    "url": "https://www.campusidnews.com/new-hologram-technology-adds-anti-counterfeiting-features",
+    "retrieved": "2026-12-14",
+    "note": "Dated (2009)."
+   }
+  ]
+ },
+ {
+  "id": "core-inclusions",
+  "name": "Printed or coloured card core",
+  "aka": [
+   "pseudo watermark",
+   "card core inclusions",
+   "variable opacity core",
+   "coloured core layer",
+   "secure core print"
+  ],
+  "category": "substrate",
+  "level": 1,
+  "threats": [
+   "counterfeit",
+   "copying"
+  ],
+  "summary": "A design or colour built into the middle layer of the card instead of printed on its surface. It shows as a watermark-like image when the card is held to the light. A print on the surface cannot imitate it.",
+  "detail": "AAMVA 2025 feature 1.7 (Level 1): inner layers that are coloured or have a modulation of opacity simulating a watermark. Regula (2024) describes a printed layer enclosed between layers that imitates a watermark when viewed in transmitted light. The designer supplies greyscale or line art for the core layer and the manufacturer builds the layer stack. The research places it on manufactured runs of around 10,000 cards (an inference). No price or published assessment of imitation was found.",
+  "howToCheck": "Hold the card up to a bright light and look for the watermark-like image inside it.",
+  "origin": "brief",
+  "routes": [
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price depends on the extra printed or coloured core layer and the run length."
+  },
+  "resistance": "medium",
+  "minQuantity": 10000,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Regula, Polycarbonate IDs: security features (12 Dec 2024)",
+    "url": "https://regulaforensics.com/polycarbonate-ids-security-features/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "data-on-separate-layers",
+  "name": "Data on separate layers",
+  "aka": [
+   "fixed and dynamic data on different layers",
+   "multi-layer personalisation"
+  ],
+  "category": "substrate",
+  "level": 2,
+  "threats": [
+   "alteration",
+   "delamination"
+  ],
+  "summary": "The fixed design and the personal details sit on different layers inside the card instead of all on the surface. To change anything, an attacker has to get through several layers without leaving marks.",
+  "detail": "AAMVA 2025 feature 1.2 (Level 2): fixed print and dynamic data placed on different layers of the card, so that an attacker must breach several layers. PRADO notes that a laser can write to inner layers through clear cover layers, which makes this inherent in laser-engraved polycarbonate. The research suggests a desktop near-equivalent: a retransfer print, which sits under the transfer film, with a patch laminate on top. That mapping is an inference, not a published statement. No price or published assessment of imitation was found.",
+  "howToCheck": "Look at the card at a low angle with a loupe. Personal data should sit beneath a clear layer, not on the outer surface.",
+  "origin": "hardware",
+  "routes": [
+   "desktop-retransfer",
+   "high-security"
+  ],
+  "needsPrinterFlags": [
+   "lamination"
+  ],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. It follows from the card construction, or from adding a laminate to a retransfer print."
+  },
+  "resistance": "medium",
+  "minQuantity": 1,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "variable-security-background",
+  "name": "Per-card security background",
+  "aka": [
+   "variable guilloche",
+   "personalised security background",
+   "serialized background",
+   "serialized microtext"
+  ],
+  "category": "print",
+  "level": 2,
+  "threats": [
+   "alteration",
+   "blank-theft"
+  ],
+  "summary": "The background pattern is slightly different on every card, generated from that card's number or the holder's data. A background lifted from one card does not fit another, and each printed card is tied to its intended holder.",
+  "detail": "Digital presses can vary line patterns card by card. HP's Indigo Secure page lists serialized microtext, variable line-width security screens and variable guilloche visible under UV light; this was read as a search summary only and is the sole source found. The supplier's software generates each background from a data file and design rules, so it is a digital-press manufacturing feature and is not available on desktop printers. The inspection level and the threats it addresses are the research's inference. No price, minimum order or published assessment of imitation was found.",
+  "howToCheck": "With a loupe, compare the pattern or serialised microtext with the card number, using the issuer's reference.",
+  "origin": "brief",
+  "routes": [
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price depends on the supplier's variable-data software and press."
+  },
+  "resistance": "medium",
+  "minQuantity": 1000,
+  "sources": [
+   {
+    "title": "HP Indigo Secure, printer security",
+    "url": "https://www.hp.com/gb-en/industrial-printers/indigo-digital-presses/printer-security.html",
+    "retrieved": "2026-12-14",
+    "note": "Read as a search-result summary only."
+   }
+  ]
+ },
+ {
+  "id": "scrambled-indicia",
+  "name": "Scrambled hidden image",
+  "aka": [
+   "scrambled indicia",
+   "encrypted image",
+   "halo",
+   "decoder-lens feature",
+   "latent scrambled image"
+  ],
+  "category": "print",
+  "level": 2,
+  "threats": [
+   "counterfeit",
+   "copying"
+  ],
+  "summary": "A word or logo scrambled into the background so that it cannot be seen until a matching plastic decoder lens is laid over it or special software reads it. Photocopying destroys it.",
+  "detail": "PRADO: static information embedded in the background or security printing as invisible scrambled information, seen only with a special decoder lens, a special viewer or a scanner with software. Wikipedia's security printing article (under Halo) says photocopying erases it. It is originated by the supplier with proprietary software; the designer supplies the hidden content and the host area. It is made by offset pre-print or high-resolution personalisation. No price, minimum order or published assessment of imitation was found. The research judges it unlikely below about 10,000 cards because of the software licence, and its threat mapping is an inference.",
+  "howToCheck": "Lay the supplier's decoder lens over the marked area. The hidden word or image should appear.",
+  "origin": "brief",
+  "routes": [
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price is driven by the software licence and the decoder lenses."
+  },
+  "resistance": "medium",
+  "minQuantity": 10000,
+  "sources": [
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Wikipedia, Security printing",
+    "url": "https://en.wikipedia.org/wiki/Security_printing",
+    "retrieved": "2026-12-14",
+    "note": "Tertiary source."
+   }
+  ]
+ },
+ {
+  "id": "digital-watermark",
+  "name": "Digital watermark",
+  "aka": [
+   "Digimarc",
+   "covert variable pixel manipulation",
+   "copy-detection pattern"
+  ],
+  "category": "data",
+  "level": 2,
+  "threats": [
+   "copying",
+   "counterfeit",
+   "alteration"
+  ],
+  "summary": "An invisible code woven into the printed artwork or the photo by tiny changes to the image. A phone app or scanner can read it, and a copy loses or corrupts it. To the eye the card looks unchanged.",
+  "detail": "AAMVA 2025 feature 4.15, covert variable pixel manipulation: covert dot matrix images that are converted to visible text with a special reader or lens. Wikipedia's security printing article describes an imperceptible pattern inserted into the digital image before printing, designed to be copy-sensitive and verified with an imaging device. The supplier's software embeds it in the artwork or the portrait; in principle any print route can carry it (an inference), but it needs a software licence, so it is listed here for manufacturers. Details of specific products such as Digimarc were not retrieved, and no price, minimum order or published assessment of imitation was found.",
+  "howToCheck": "Scan the card with the supplier's app or reader, which reports whether the hidden code is present and intact.",
+  "origin": "brief",
+  "routes": [
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price is driven by the software licence and the verification app."
+  },
+  "resistance": "medium",
+  "minQuantity": 1000,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Wikipedia, Security printing",
+    "url": "https://en.wikipedia.org/wiki/Security_printing",
+    "retrieved": "2026-12-14",
+    "note": "Tertiary source."
+   }
+  ]
+ },
+ {
+  "id": "ir-metameric-inks",
+  "name": "Infrared and metameric ink pairs",
+  "aka": [
+   "IR drop-out ink",
+   "IR-absorbing ink",
+   "IR-transparent ink",
+   "metameric colours"
+  ],
+  "category": "ink",
+  "level": 2,
+  "threats": [
+   "counterfeit",
+   "copying",
+   "alteration"
+  ],
+  "summary": "Two inks that look the same colour in daylight but differ under infrared light or through a red filter, so that part of a shape vanishes and the rest stays. A forger who matches the visible colour with ordinary ink fails the test.",
+  "detail": "AAMVA 2025 features 3.1.4 and 3.1.6 (Level 2). PRADO: pairs of chemically different colours that can barely be distinguished in daylight but show a noticeable colour contrast in another type of light, often infrared, or through a special optical red filter. A drop-out ink is visible in daylight and vanishes in infrared. The artwork is two spot layers that abut to form one visible shape; the supplier selects the ink pair and prints by offset. AAMVA warns that these inks must not be used where data is machine-read in the near-infrared (B900) band. No price, minimum order or published assessment of imitation was found. Checking needs an infrared viewer or filter, which most badge checkers do not carry.",
+  "howToCheck": "View the marked shape through an infrared viewer or the specified red filter. Part of it should disappear or change contrast.",
+  "origin": "brief",
+  "routes": [
+   "commercial",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price depends on the special inks and the extra press units."
+  },
+  "resistance": "medium",
+  "minQuantity": 1000,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "ICAO Doc 9303 Part 2 (8th ed., 2021), Appendix A",
+    "url": "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p2_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "polycarbonate-body",
+  "name": "Polycarbonate card body",
+  "aka": [
+   "polycarbonate monoblock",
+   "PC card",
+   "fused polycarbonate"
+  ],
+  "category": "substrate",
+  "level": 1,
+  "threats": [
+   "delamination",
+   "alteration"
+  ],
+  "summary": "The card is made of layers of one plastic fused under heat into a single solid block with no glue lines. It cannot be peeled apart to swap a photo, and it can be laser engraved. Fakes are usually glued together instead.",
+  "detail": "DSA/Intergraf/SIA 2026: layers fused at about 180 degrees C into a single, inseparable monoblock unit, eliminating adhesive interfaces; UV-dull; physically and chemically stable for over 10 years; supports laser engraving, windows, CLI/MLI and tactile surfaces. PRADO notes a Level 1 cue: the card sounds with a metallic ring when dropped on a hard surface. Limit: it is rigid and may crack with embedded electronics (PPG, quoted by CampusIDNews in 2016; PPG makes a competing material). Assessment: DSA says counterfeiters are unlikely to use lamination, or even polycarbonate, and prefer gluing the layers, so fused construction still trips them; yet fake-ID sellers now advertise polycarbonate (Biometric Update, 2025). No public price for polycarbonate cards was found.",
+  "howToCheck": "Drop the card on a hard surface: it gives a metallic ring. Check the edge for a single solid block with no visible layers or glue lines.",
+  "origin": "hardware",
+  "routes": [
+   "desktop-laser",
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [
+   "polycarbonate"
+  ],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. No public price for polycarbonate card bodies was found."
+  },
+  "resistance": "medium",
+  "minQuantity": 1,
+  "sources": [
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "CampusIDNews, Evaluating card durability (18 Jan 2016)",
+    "url": "https://www.campusidnews.com/evaluating-card-durability",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Biometric Update, Fake IDs getting more sophisticated (19 Feb 2025)",
+    "url": "https://www.biometricupdate.com/202502/fake-ids-getting-more-sophisticated-as-buyers-shell-out-in-crypto",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "laser-engraving",
+  "name": "Laser engraving",
+  "aka": [
+   "laser-engraved portrait",
+   "laser personalisation",
+   "greyscale laser image"
+  ],
+  "category": "laser",
+  "level": 1,
+  "threats": [
+   "alteration",
+   "photo-swap"
+  ],
+  "summary": "A laser burns the photo and text into the inside of the card in shades of grey, instead of putting ink on the surface. There is nothing to scrape or wash off, and changing the image damages the card.",
+  "detail": "PRADO: data are written by blackening (carbonising) laser-sensitive layers, and the depth can be targeted to inner layers under a clear cover. DSA/Intergraf/SIA 2026: it penetrates deep into the card body, making it very difficult to remove without causing substantial damage, and offers durability and tamper resistance that thermal personalisation cannot match. The UK Home Office (2026) notes that genuine engraved portraits show no coloured dots. It needs a laser-engravable body, normally polycarbonate; an Entrust datasheet (search summary) also lists composite or PVC with a special layer. Desktop and small-footprint systems exist, among them HID ELEMENT LE, the Entrust MX laser module and Matica LCP9660 (all read as search summaries). Keep the laser zone free of heavy dark print. Assessment: cheaper laser equipment has spread the technique (IHMA, 2009), and fake-ID vendors advertise laser engraving (Biometric Update, 2025). There is no consumable; equipment and card-body prices are quote only.",
+  "howToCheck": "Look at the portrait with a loupe. It should be grey tones inside the card with no coloured dots and nothing on the surface to scratch off.",
+  "origin": "hardware",
+  "routes": [
+   "desktop-laser",
+   "high-security"
+  ],
+  "needsPrinterFlags": [
+   "laser-engraving"
+  ],
+  "materials": [
+   "polycarbonate"
+  ],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. There is no per-card consumable; the cost is the laser equipment and the laser-engravable card body."
+  },
+  "resistance": "medium",
+  "minQuantity": 1,
+  "sources": [
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "UK Home Office, Guidance on examining identity documents (2026)",
+    "url": "https://assets.publishing.service.gov.uk/media/6ad882624e6a61c502e89ed7/2026_Guidance_on_examining_identity_documents.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Entrust MX Series laser module datasheet",
+    "url": "https://www.entrust.com/sites/default/files/documentation/datasheets/mx-series-laser-450g-module-ds.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Read as a search-result summary only."
+   }
+  ]
+ },
+ {
+  "id": "tactile-laser-engraving",
+  "name": "Raised laser engraving",
+  "aka": [
+   "tactile laser engraving",
+   "laser embossing",
+   "personalised tactile element"
+  ],
+  "category": "laser",
+  "level": 1,
+  "threats": [
+   "alteration",
+   "counterfeit",
+   "blank-theft"
+  ],
+  "summary": "The laser raises selected details, such as the card number or expiry date, so that they stand slightly proud of the surface. A fingertip feels them. Flat printed fakes and altered cards lack the matching raised detail.",
+  "detail": "AAMVA 2025 feature 4.9 (Level 1): a laser is used to create tactile elements on the card surface. PRADO and DSA/Intergraf/SIA 2026 describe it applied to selected data fields such as a number or date of birth. The designer nominates the tactile fields; relief height is set by the machine and no figure is published. It needs polycarbonate and a laser; HID's ELEMENT LE specification lists sub-surface and tactile engraving (read as a search summary). There is no cost beyond the equipment. The UK Home Office's 2026 guidance shows a counterfeit that lacks raised print; no assessment specific to laser tactile features was found.",
+  "howToCheck": "Run a fingertip or fingernail across the nominated field. The characters should be felt as raised.",
+  "origin": "hardware",
+  "routes": [
+   "desktop-laser",
+   "high-security"
+  ],
+  "needsPrinterFlags": [
+   "laser-engraving"
+  ],
+  "materials": [
+   "polycarbonate"
+  ],
+  "conflicts": [],
+  "cost": {
+   "perCard": {
+    "low": 0,
+    "high": 0,
+    "basis": "derived",
+    "note": "No consumable; made in the same laser pass on a card that is already being engraved."
+   }
+  },
+  "resistance": "medium",
+  "minQuantity": 1,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "HID ELEMENT LE specification sheet",
+    "url": "https://www3.hidglobal.com/sites/default/files/resource_files/si-hid-element-le-spec-en_1.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Read as a search-result summary only."
+   }
+  ]
+ },
+ {
+  "id": "surface-relief",
+  "name": "Embossed surface relief",
+  "aka": [
+   "lamination plate relief",
+   "blind embossing",
+   "embossed surface pattern",
+   "tactile plate feature",
+   "matt and gloss areas",
+   "plate microtext",
+   "ROVID"
+  ],
+  "category": "substrate",
+  "level": 1,
+  "threats": [
+   "counterfeit",
+   "alteration"
+  ],
+  "summary": "A pattern, logo or tiny text pressed into the card surface by the plate that laminates it at the factory. It can be felt, and seen as matt and glossy areas. Placed over the photo, it shows if the surface has been disturbed.",
+  "detail": "AAMVA 2025 feature 1.9 (Levels 1 and 2): a design or image formed on the surface during the card lamination process; feature 4.8 covers areas of different surface reflection (Level 1). FIPS 201-3 gives an embossed surface pattern as a Level 1 example. DSA/Intergraf/SIA 2026 notes that it can carry static microprint and can be placed over the portrait or a DOVID as tamper evidence. The supplier engraves a lamination plate from the designer's line art. It is mainly a polycarbonate feature; press-laminated PVC or composite is possible in principle (an inference). It is not available on desktop printers, where the nearest feature is a tactile impression. After tooling there is no per-card cost. The research places it on manufactured runs of around 10,000 cards. No published assessment of imitation was found.",
+  "howToCheck": "Tilt the card to see the matt and gloss pattern and run a fingertip over it to feel the relief.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "perCard": {
+    "low": 0,
+    "high": 0,
+    "basis": "derived",
+    "note": "Formed in the lamination step once the plate exists."
+   },
+   "note": "The lamination plate tooling is quote only."
+  },
+  "resistance": "medium",
+  "minQuantity": 10000,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "NIST FIPS 201-3, section 4.1 (web edition)",
+    "url": "https://pages.nist.gov/FIPS201/frontend/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "clear-window",
+  "name": "Clear window",
+  "aka": [
+   "transparent window",
+   "look-through element",
+   "window with secondary portrait",
+   "transparent border"
+  ],
+  "category": "substrate",
+  "level": 1,
+  "threats": [
+   "counterfeit",
+   "copying",
+   "photo-swap"
+  ],
+  "summary": "A see-through area built into the card when it is made, often carrying a second small portrait. Holding the card to the light shows it at once. It cannot be photocopied or printed onto an ordinary opaque card.",
+  "detail": "AAMVA 2025 feature 1.5 (Level 1; feature 1.6 with grey levels, Levels 1 and 2) and an additional feature in ICAO Doc 9303, where a window may stand in for an optically variable device on all-plastic cards. PRADO: a transparent area built into the card body during manufacture that can carry a laser-engraved secondary portrait, a diffractive device, a CLI or a decoder lens. Regula (2024) says it protects a document against illegal copying and describes HID Mirage, a negative laser image visible in transmitted light. The supplier originates the window shape; the designer chooses its shape, position and content. It is a polycarbonate feature. Limit: counterfeiters copied the windows of polymer banknotes in large volumes (Wikipedia, Security printing), so a window alone is not sufficient. No price is published; the research places it at about 10,000 cards from a high-security manufacturer.",
+  "howToCheck": "Hold the card up to the light and look through the window. It should be clear, with any image inside it sharp and matching the main photo.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [
+   "polycarbonate"
+  ],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price depends on the window tooling and the card construction."
+  },
+  "resistance": "medium",
+  "minQuantity": 10000,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "ICAO Doc 9303 Part 2 (8th ed., 2021), Appendix A",
+    "url": "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p2_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Regula, Polycarbonate IDs: security features (12 Dec 2024)",
+    "url": "https://regulaforensics.com/polycarbonate-ids-security-features/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "cli-mli",
+  "name": "Changeable laser image (CLI/MLI)",
+  "aka": [
+   "CLI",
+   "MLI",
+   "multiple laser image",
+   "variable laser image",
+   "lenticular laser feature"
+  ],
+  "category": "laser",
+  "level": 1,
+  "threats": [
+   "counterfeit",
+   "alteration",
+   "photo-swap",
+   "blank-theft"
+  ],
+  "summary": "A small patch that shows one image, such as the portrait, from one angle and another, such as a date, when the card is tilted. Tiny lenses moulded into the card make it work, and a laser writes both images. Print cannot imitate the switch.",
+  "detail": "AAMVA 2025 feature 4.10 (Level 1). PRADO: images are engraved at different angles through an array of cylindrical lenses embossed into the surface of the card. Typical content is the portrait and a date or number (Regula, 2024). CLI switches on vertical tilt and MLI on horizontal tilt (Entrust datasheet, read as a search summary). The lens array is made by the lamination plate and the images by a tilting laser, so it needs a polycarbonate card with the lens patch from the manufacturer; some desktop laser systems list CLI/MLI as an option (search summaries). Assessment: DSA/Intergraf/SIA 2026 shows a forged passport caught because its MLI secondary portrait did not match the tampered main photo, while Thales markets a surface feature aimed at forgeries of CLI/MLI features (search summary), which implies they are attempted. No price or minimum order is published.",
+  "howToCheck": "Tilt the card back and forth. The patch should switch cleanly between two images, each matching the printed data.",
+  "origin": "brief",
+  "routes": [
+   "desktop-laser",
+   "high-security"
+  ],
+  "needsPrinterFlags": [
+   "laser-engraving"
+  ],
+  "materials": [
+   "polycarbonate"
+  ],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price is driven by the lamination-plate tooling for the lens patch and a laser that can engrave at two angles."
+  },
+  "resistance": "high",
+  "minQuantity": 10000,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Regula, Polycarbonate IDs: security features (12 Dec 2024)",
+    "url": "https://regulaforensics.com/polycarbonate-ids-security-features/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "laser-perforation",
+  "name": "Laser-perforated image",
+  "aka": [
+   "laser perforation",
+   "microperforated variable data",
+   "laser-perforated secondary image",
+   "perforated number"
+  ],
+  "category": "laser",
+  "level": 1,
+  "threats": [
+   "alteration",
+   "photo-swap",
+   "counterfeit"
+  ],
+  "summary": "A second portrait or the card number made of tiny holes burned through the card by a laser. It looks dark against a surface and shows as points of light when held to a lamp. Changing the main photo leaves the perforated one behind.",
+  "detail": "AAMVA 2025: information created by perforating the card-body material with a laser, positive when viewed in reflected light and negative when viewed against a light source. PRADO: the holes are conical, with burn traces and no raised edges. DSA/Intergraf/SIA 2026 lists microperforated variable data at Level 1, and ICAO Doc 9303 lists a laser-perforated feature as an additional feature that can stand in for an optically variable device on plastic cards. It is done at manufacture or central personalisation (an inference). No price, minimum order or published assessment of imitation was found.",
+  "howToCheck": "Hold the card up to a light. The image or number should appear as a pattern of fine, clean points of light that matches the printed data.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. It needs a perforating laser at the manufacturer or its personalisation centre."
+  },
+  "resistance": "medium",
+  "minQuantity": 10000,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "ICAO Doc 9303 Part 2 (8th ed., 2021), Appendix A",
+    "url": "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p2_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "latent-image",
+  "name": "Latent image and transparent laser portrait",
+  "aka": [
+   "latent filter image",
+   "LFI",
+   "HID MIRAGE",
+   "shadow portrait",
+   "transparent laser portrait"
+  ],
+  "category": "laser",
+  "level": 1,
+  "threats": [
+   "counterfeit",
+   "photo-swap"
+  ],
+  "summary": "An image that stays hidden when you look straight at the card and appears when the card is tilted so that light skims its surface. It is formed in the surface itself, so a flat printed copy shows nothing.",
+  "detail": "AAMVA 2025 defines a latent image as relief line structures whose change of direction makes a hidden image appear at a set angle, visible to the human eye without further equipment; ICAO lists it as an additional feature. On polycarbonate, a transparent laser portrait slightly alters the card surface and is visible only under grazing light; IDEMIA (2022) notes that its drawback is wear. It is supplier-originated and made by laser or lamination plate on polycarbonate. No source states which threats it addresses, and no price, minimum order or published assessment of imitation was found.",
+  "howToCheck": "Tilt the card until light skims across the surface. The hidden image should appear at one angle and vanish at others.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [
+   "polycarbonate"
+  ],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price depends on the plate tooling or the laser process."
+  },
+  "resistance": "medium",
+  "minQuantity": 10000,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "ICAO Doc 9303 Part 2 (8th ed., 2021), Appendix A",
+    "url": "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p2_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "IDEMIA, Securing ID credentials: selecting the right secondary portrait (Sept 2022)",
+    "url": "https://www.idemia.com/wp-content/uploads/2022/09/securing-id-credentials-idemia-brochure-202209.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor position paper."
+   },
+   {
+    "title": "Regula, Polycarbonate IDs: security features (12 Dec 2024)",
+    "url": "https://regulaforensics.com/polycarbonate-ids-security-features/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "edge-features",
+  "name": "Card edge features",
+  "aka": [
+   "edge engraving",
+   "fluorescent edge layer",
+   "Sealys Edge Sealer",
+   "coloured core visible at edge"
+  ],
+  "category": "substrate",
+  "level": 2,
+  "threats": [
+   "counterfeit"
+  ],
+  "summary": "Text engraved on the thin edge of the card, or a layer inside the card that glows along the edge under an ultraviolet torch. It gives a checker one more place to look that a copy of the two faces does not cover.",
+  "detail": "Regula (2024): information engraved on the edge of a polycarbonate page, too thin to see with the naked eye. PRADO cites a laser-engraved number on the top edge of the Netherlands driving licence. DSA/Intergraf/SIA 2026 describes a polycarbonate layer with UV fluorescence visible on the edge. All are supplier-originated polycarbonate features. No source states which threats they address, and no price, minimum order or published assessment of imitation was found.",
+  "howToCheck": "Examine the edge of the card with a loupe for engraved text, or with a UV torch for a glowing line.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [
+   "polycarbonate"
+  ],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price depends on the manufacturer's edge-engraving or layer options."
+  },
+  "resistance": "medium",
+  "minQuantity": 10000,
+  "sources": [
+   {
+    "title": "Regula, Polycarbonate IDs: security features (12 Dec 2024)",
+    "url": "https://regulaforensics.com/polycarbonate-ids-security-features/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "ovi",
+  "name": "Optically variable ink (OVI)",
+  "aka": [
+   "colour-shifting ink",
+   "OVI",
+   "optically variable magnetic ink",
+   "OVMI"
+  ],
+  "category": "ink",
+  "level": 1,
+  "threats": [
+   "counterfeit",
+   "copying",
+   "alteration"
+  ],
+  "summary": "Ink that clearly changes colour as the card is tilted. A copier or printer captures only one of the colours. Supply of the ink is restricted, and a counterfeit shown in EU reference material used ordinary metallic ink instead, which does not shift.",
+  "detail": "AAMVA 2025 feature 3.1.2 (optical effect pigments, Level 1); also given as a Level 1 example by DSA/Intergraf/SIA 2026 and FIPS 201-3. PRADO: microscopic pigments acting as interference filters, resulting in large colour shifts depending on the angle of observation. Optically variable magnetic ink adds a bright bar that moves when the card is tilted (Wikipedia). PRADO says it is used in intaglio and screen printing; on cards it is screen printed by the manufacturer from a bold solid shape on its own layer, and DSA says it works best against a dark background. OVI is a SICPA trademark. Supply is restricted and the ink is not widely available (Wikipedia, a tertiary source). Assessment: PRADO shows a counterfeit that used metallic ink in place of OVI, with no colour shift. No price, minimum order or lead time is published; the research considers it plausible only on manufactured runs.",
+  "howToCheck": "Tilt the card. The inked shape must change clearly from one specified colour to the other.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Supply of the ink is restricted; price depends on the supplier, the printed area and the screen-printing step."
+  },
+  "resistance": "high",
+  "minQuantity": 10000,
+  "exportLayer": "Hologram",
+  "generator": "hologram",
+  "placement": "patch",
+  "sources": [
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Wikipedia, Optically variable ink",
+    "url": "https://en.wikipedia.org/wiki/Optically_variable_ink",
+    "retrieved": "2026-12-14",
+    "note": "Tertiary source."
+   }
+  ]
+ },
+ {
+  "id": "thermochromic-ink",
+  "name": "Thermochromic ink",
+  "aka": [
+   "heat-sensitive ink",
+   "heat-reactive ink"
+  ],
+  "category": "ink",
+  "level": 1,
+  "threats": [
+   "counterfeit",
+   "copying"
+  ],
+  "summary": "Ink that changes colour when warmed, for example by a fingertip, and changes back when it cools. An ordinary printed copy does not react to heat.",
+  "detail": "AAMVA 2025: ink that undergoes a reversible colour change when exposed to heat, for example body heat; AAMVA notes that the change becomes less reactive after prolonged heat exposure. A typical trigger is about 31 degrees C (Wikipedia, Security printing). PRADO lists it, and DSA/Intergraf/SIA 2026 lists it as an advanced element for polycarbonate and laminates. It is printed by the manufacturer from a separate spot layer. The threat mapping is the research's inference. No price, minimum order or published assessment of imitation was found.",
+  "howToCheck": "Press a warm fingertip on the inked area for a few seconds. The colour should change and then return as it cools.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price depends on the special ink and the extra print step."
+  },
+  "resistance": "medium",
+  "minQuantity": 10000,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Wikipedia, Security printing",
+    "url": "https://en.wikipedia.org/wiki/Security_printing",
+    "retrieved": "2026-12-14",
+    "note": "Tertiary source."
+   }
+  ]
+ },
+ {
+  "id": "photochromic-ink",
+  "name": "Photochromic ink",
+  "aka": [
+   "UV colour-change ink"
+  ],
+  "category": "ink",
+  "level": 2,
+  "threats": [
+   "counterfeit",
+   "copying"
+  ],
+  "summary": "Ink that changes colour when lit with an ultraviolet torch and keeps the new colour for a short time before fading back. Ordinary UV ink stops glowing the instant the torch is removed, so the lingering change is a separate test.",
+  "detail": "PRADO: the ink changes colour under UV light, and the colour change stays for a certain time before the colour reverts; its example is an overprint on a laminate. By contrast, PRADO says fluorescence stops within about a hundred-millionth of a second of the lamp being removed. It is a manufacturer feature printed from a separate layer. PRADO is the only source found. The threat mapping is the research's inference, and no price, minimum order or published assessment of imitation was found.",
+  "howToCheck": "Shine a UV torch on the marked area, then take the torch away. The colour change should remain for a moment before fading.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price depends on the special ink and the extra print step."
+  },
+  "resistance": "medium",
+  "minQuantity": 10000,
+  "sources": [
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "phosphorescent-ink",
+  "name": "Phosphorescent ink",
+  "aka": [
+   "afterglow ink"
+  ],
+  "category": "ink",
+  "level": 2,
+  "threats": [
+   "counterfeit",
+   "copying",
+   "alteration"
+  ],
+  "summary": "Ink that keeps glowing for a short while after the lamp shining on it is taken away. Ordinary fluorescent ink stops at once, so the afterglow is an extra test that a simple UV copy fails.",
+  "detail": "AAMVA 2025 feature 3.1.7 (Levels 1 and 2): ink that glows under a specific wavelength, with the reactive glow remaining visible and then fading after the light source is removed. ICAO Doc 9303 lists it as an additional ink. It is printed by the manufacturer from a separate layer. It is listed here at Level 2 because the check needs a lamp. No price, minimum order or published assessment of imitation was found.",
+  "howToCheck": "Light the marked area with the specified lamp, then remove the lamp in dim light. The design should keep glowing briefly and then fade.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price depends on the special ink and the extra print step."
+  },
+  "resistance": "medium",
+  "minQuantity": 10000,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "ICAO Doc 9303 Part 2 (8th ed., 2021), Appendix A",
+    "url": "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p2_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "bi-fluorescent-uv",
+  "name": "Bi-fluorescent UV ink",
+  "aka": [
+   "Bi-UV",
+   "tri-fluorescent ink",
+   "dual-wavelength UV ink"
+  ],
+  "category": "ink",
+  "level": 3,
+  "threats": [
+   "counterfeit",
+   "copying"
+  ],
+  "summary": "A UV ink that glows one colour under an ordinary ultraviolet torch and a different colour under a second, shorter-wavelength lamp. A forger using standard UV ink gets the first colour right and fails the second test.",
+  "detail": "AAMVA 2025: an ink that responds to standard-wavelength UV light with one colour and to shorter-wavelength UV light with another. DSA/Intergraf/SIA 2026 places UV bi- and tri-fluorescent ink at Level 3 and shows a Polish driving licence with additional motifs at 313 nm compared with 365 nm. It is pre-printed by the manufacturer on separate spot layers with ink selected by the supplier. AAMVA cautions that the short-wave response can be rendered ineffective by laminate UV absorption, so test it on the finished card construction. Few badge checkers own a short-wave lamp. The threat mapping is the research's inference. No price, minimum order or published assessment of imitation was found.",
+  "howToCheck": "View the design under a 365 nm lamp and then under the specified short-wave UV lamp. The colour or motif should change between the two.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price depends on the special ink and the extra press unit."
+  },
+  "resistance": "medium",
+  "minQuantity": 10000,
+  "exportLayer": "UV-Blue",
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "ICAO Doc 9303 Part 2 (8th ed., 2021), Appendix A",
+    "url": "https://www.icao.int/sites/default/files/publications/DocSeries/9303_p2_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "anti-stokes-ink",
+  "name": "Anti-Stokes (up-converting) ink",
+  "aka": [
+   "IR-fluorescent ink",
+   "up-converter",
+   "M-Feature"
+  ],
+  "category": "ink",
+  "level": 2,
+  "threats": [
+   "counterfeit",
+   "copying",
+   "alteration"
+  ],
+  "summary": "Ink that is invisible in normal light and gives off visible light when lit with an infrared source. It is checked with a different tool from UV ink, which gives the security team a second hidden test.",
+  "detail": "AAMVA 2025 feature 3.1.3 (IR-fluorescent ink, Level 2): invisible in daylight, emitting visible light when illuminated with infrared. DSA/Intergraf/SIA 2026 places anti-Stokes properties at Level 3 and recommends combining them with UV features by registered silkscreen printing. Austriacard lists an up-converting feature at Level 2. It is screen or offset printed by the manufacturer from a separate spot layer, with the ink controlled by the supplier. No price, minimum order or published assessment of imitation was found. Checking needs an infrared laser or pen, which most badge checkers do not carry.",
+  "howToCheck": "Shine the specified infrared laser pen on the marked area. A visible glow should appear.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price depends on the special ink and the extra print step."
+  },
+  "resistance": "medium",
+  "minQuantity": 10000,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Austriacard, High Secure Identification Documents (undated brochure)",
+    "url": "https://www.austriacard.com/wp-content/uploads/pdf/High-Secure-Identification-Documents.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor brochure."
+   }
+  ]
+ },
+ {
+  "id": "security-fibres",
+  "name": "Security fibres and planchettes",
+  "aka": [
+   "security threads",
+   "fluorescent fibres",
+   "UV fibres",
+   "planchettes",
+   "embedded thread"
+  ],
+  "category": "substrate",
+  "level": 2,
+  "threats": [
+   "counterfeit"
+  ],
+  "summary": "Small coloured or UV-glowing fibres and flecks scattered inside the card material when it is made. They lie at random inside the plastic and cannot be added by printing on the surface.",
+  "detail": "AAMVA 2025 feature 1.10 (Levels 1 and 2): fluorescent or visible particles or platelets incorporated into a card material at the time of manufacture. DSA/Intergraf/SIA 2026 lists visible security fibres at Level 1 and UV-reactive fibres at Level 2; this entry assumes the UV kind. Regula (2024) notes that German identity cards have UV fibres scattered across the reverse. It is specified to the card-body manufacturer and has no artwork. No price, minimum order or published assessment of imitation on cards was found.",
+  "howToCheck": "Under a UV torch, look for small glowing fibres scattered at random inside the card, not printed on it.",
+  "origin": "hardware",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. It is a card-body specification from the manufacturer."
+  },
+  "resistance": "medium",
+  "minQuantity": 10000,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Regula, Polycarbonate IDs: security features (12 Dec 2024)",
+    "url": "https://regulaforensics.com/polycarbonate-ids-security-features/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "kinegram",
+  "name": "Kinegram",
+  "aka": [
+   "TKO",
+   "transparent Kinegram overlay",
+   "Kinefilm"
+  ],
+  "category": "ovd",
+  "level": 1,
+  "threats": [
+   "counterfeit",
+   "copying",
+   "photo-swap"
+  ],
+  "summary": "A hologram-type foil from a single specialist supplier that shows sharp images which move, change colour and reverse contrast as the card is tilted. A forger would have to imitate those exact effects, and supply is treated as government-grade.",
+  "detail": "PRADO: a computer-generated hologram (DOVID) capable of producing multiple high-resolution images with kinematic, colour-changing and contrast-reversal effects; it exists in transparent, partially demetallised and metallised forms. Austriacard rates it across Levels 1 to 3. It is originated by the supplier (OVD Kinegram) and applied by the card manufacturer to polycarbonate or laminates. Like other diffractive devices it protects the portrait when it overlaps it. No price, minimum order or lead time is published, and no assessment of imitation specific to Kinegram was found; the research treats supply as government-grade, which is an inference.",
+  "howToCheck": "Tilt and rotate the card. The image should show the specific movements and contrast changes described for the genuine design.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Origination and supply come from one specialist; price depends on the design and volume."
+  },
+  "resistance": "high",
+  "minQuantity": 10000,
+  "exportLayer": "Hologram",
+  "generator": "hologram",
+  "placement": "patch",
+  "sources": [
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Austriacard, High Secure Identification Documents (undated brochure)",
+    "url": "https://www.austriacard.com/wp-content/uploads/pdf/High-Secure-Identification-Documents.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor brochure."
+   }
+  ]
+ },
+ {
+  "id": "did",
+  "name": "Zero-order diffractive device (DID)",
+  "aka": [
+   "DID",
+   "Diffractive Identification Device"
+  ],
+  "category": "ovd",
+  "level": 1,
+  "threats": [
+   "counterfeit",
+   "copying"
+  ],
+  "summary": "A patch that shows one clear colour and switches to a second colour when the card is turned a quarter turn in its own plane. The single, simple colour switch is easy to teach to checkers, and an ordinary print or foil does not make it.",
+  "detail": "PRADO: perform a 90 degree in-plane rotation and a clear colour switch is visible; the DID contains two diffractive colours visible at the direct reflection angle. It is a trademarked device of Hologram.Industries (SURYS), originated by the supplier and applied by the manufacturer, often in a transparent window. PRADO is the only source found. No price, minimum order, lead time or published assessment of imitation was found.",
+  "howToCheck": "Look at the patch in direct reflection, then rotate the card 90 degrees in its own plane. The colour should switch cleanly to the second colour.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Origination and supply come from one specialist; price depends on the design and volume."
+  },
+  "resistance": "high",
+  "minQuantity": 10000,
+  "exportLayer": "Hologram",
+  "generator": "hologram",
+  "placement": "patch",
+  "sources": [
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "lens-features",
+  "name": "Micro-lens motion feature",
+  "aka": [
+   "micro-lens array",
+   "MOTION strip",
+   "moiré magnifier",
+   "lenticular printed image",
+   "Veridos MAGIC-ID"
+  ],
+  "category": "ovd",
+  "level": 1,
+  "threats": [
+   "counterfeit",
+   "copying"
+  ],
+  "summary": "Rows of microscopic lenses formed in the card surface make an image beneath them appear to move or switch as the card is tilted. Printing alone cannot recreate the effect.",
+  "detail": "Regula (2024): an image on one layer, viewed through a lens on the surface, creates a motion effect. DSA/Intergraf/SIA 2026 describes a moiré magnifier formed by structures embossed on both surfaces of a clear window. PRADO lists tilting-effect products such as the MOTION strip. On cards the lenses are embossed during lamination of a polycarbonate body, and the feature is supplier-originated. The threat mapping is the research's inference. No price, minimum order or published assessment of imitation was found.",
+  "howToCheck": "Tilt the card slowly. The image under the lens area should move or switch in the expected way.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [
+   "polycarbonate"
+  ],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price is driven by the lens tooling in the lamination plate."
+  },
+  "resistance": "high",
+  "minQuantity": 10000,
+  "sources": [
+   {
+    "title": "Regula, Polycarbonate IDs: security features (12 Dec 2024)",
+    "url": "https://regulaforensics.com/polycarbonate-ids-security-features/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "embedded-hologram-pc",
+  "name": "Hologram fused into polycarbonate",
+  "aka": [
+   "Optaglio OVMesh",
+   "microholograms",
+   "JDSU Holofuse",
+   "laser-personalised DOVID",
+   "embedded metallic hologram"
+  ],
+  "category": "ovd",
+  "level": 1,
+  "threats": [
+   "delamination",
+   "alteration",
+   "counterfeit"
+  ],
+  "summary": "A metallic hologram sealed inside a polycarbonate card so that the plastic flows through and around it. Trying to remove it for reuse on another card destroys it. It can also be marked by laser with the holder's own details.",
+  "detail": "Optaglio's white paper (a vendor source) describes a perforated metallic hologram through which molten polycarbonate flows, so that removal disintegrates it, and microholograms from 40 micrometres that appear as metallic dust and can be randomly scattered with their positions recorded (a Level 3 check). DSA/Intergraf/SIA 2026 notes that a DOVID laser-engraved with holder data is permanently marked, which defeats harvesting it for reuse, and counts integration of features across layers among the things that still trip counterfeiters. It is supplier-originated and built into the card at manufacture. Beyond that, the evidence of resistance is vendor claims only. No price, minimum order or lead time is published.",
+  "howToCheck": "Tilt the card to see the hologram inside the card body, and check that any personal data engraved through it matches the printed data.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [
+   "polycarbonate"
+  ],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price depends on the hologram origination and the card construction."
+  },
+  "resistance": "high",
+  "minQuantity": 10000,
+  "exportLayer": "Hologram",
+  "generator": "hologram",
+  "placement": "patch",
+  "sources": [
+   {
+    "title": "Optaglio white paper, Clever anti-counterfeit solution for polycarbonate cards (undated)",
+    "url": "https://www.optaglio.cz/public/useruploads/files/clever-solution-for-polycarbonate-protection-white-paper.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor white paper."
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "CampusIDNews, New hologram technology adds anti-counterfeiting features (P. Hudson, IHMA, 30 Nov 2009)",
+    "url": "https://www.campusidnews.com/new-hologram-technology-adds-anti-counterfeiting-features",
+    "retrieved": "2026-12-14",
+    "note": "Dated (2009)."
+   }
+  ]
+ },
+ {
+  "id": "colour-laser",
+  "name": "Colour laser portrait in polycarbonate",
+  "aka": [
+   "IDEMIA LASINK",
+   "Thales Color Laser Shield",
+   "colour personalisation in polycarbonate",
+   "inkjet-in-polycarbonate"
+  ],
+  "category": "laser",
+  "level": 1,
+  "threats": [
+   "photo-swap",
+   "alteration",
+   "counterfeit"
+  ],
+  "summary": "A full-colour photo created inside a polycarbonate card by a laser, instead of the usual grey laser image or a colour print on the surface. The colour sits inside the plastic and needs a proprietary card and machine.",
+  "detail": "IDEMIA (2022) describes LASINK as a laser engraving technology that generates secure high-quality colour portraits in polycarbonate and calls forging the specific technique almost impossible; that is a vendor claim. Thales Color Laser Shield varies laser intensity per pixel, with each primary colour split into 256 levels (read as a search summary). PRADO also notes inkjet colour personalisation inside the multi-layer laminate structure. All need proprietary card bodies and lasers; the designer only reserves the portrait zone. The name Veridos CLIP ID is associated with this class of product, but no documentation was retrieved. No price or minimum order is published; the research judges it government-scale and not realistic for most badges.",
+  "howToCheck": "Look closely at the colour portrait at a low angle. It should lie inside the card beneath a smooth surface, with no ink layer on top.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [
+   "polycarbonate"
+  ],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. It needs the vendor's proprietary card bodies and laser system."
+  },
+  "resistance": "high",
+  "minQuantity": 10000,
+  "sources": [
+   {
+    "title": "IDEMIA, Securing ID credentials: selecting the right secondary portrait (Sept 2022)",
+    "url": "https://www.idemia.com/wp-content/uploads/2022/09/securing-id-credentials-idemia-brochure-202209.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor position paper."
+   },
+   {
+    "title": "Thales, Color Laser Shield",
+    "url": "https://thalesgroup.com/en/node/2730386",
+    "retrieved": "2026-12-14",
+    "note": "Read as a search-result summary only."
+   },
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "ipi",
+  "name": "Invisible personal information (IPI)",
+  "aka": [
+   "Jura IPI",
+   "E-IPI",
+   "embedded data in portrait",
+   "steganographic image",
+   "hidden image IPI"
+  ],
+  "category": "personalisation",
+  "level": 2,
+  "threats": [
+   "photo-swap",
+   "alteration",
+   "blank-theft",
+   "counterfeit"
+  ],
+  "summary": "The holder's name or number is hidden inside the printed photo itself. It is invisible until a matching decoder lens or app is used. A swapped photo will not contain the right hidden data.",
+  "detail": "PRADO: holder data invisibly embedded, for example in the photograph of the holder, and revealed by a decoder lens or by a scanner with software. AAMVA 2025 lists embedded data in the portrait image as optional feature 4.5, and Austriacard rates Hidden Image IPI at Level 2. Jura's E-IPI variant hides an encrypted 2D barcode in the photo. It is added by the supplier's software at personalisation; Jura claims that any digital personalisation with sufficient resolution can carry it, which is a vendor claim. No price, minimum order or published assessment of imitation was found.",
+  "howToCheck": "Place the decoder lens on the photo, or scan it with the supplier's app. The hidden name or number should appear and match the card.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price is driven by the software licence and the decoder lenses or app."
+  },
+  "resistance": "medium",
+  "minQuantity": 1000,
+  "sources": [
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Jura, Travel and ID Documents",
+    "url": "https://jura.hu/?p=297",
+    "retrieved": "2026-12-14",
+    "note": "Vendor page, undated."
+   },
+   {
+    "title": "Austriacard, High Secure Identification Documents (undated brochure)",
+    "url": "https://www.austriacard.com/wp-content/uploads/pdf/High-Secure-Identification-Documents.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor brochure."
+   }
+  ]
+ },
+ {
+  "id": "text-built-portrait",
+  "name": "Portrait built from personal microtext",
+  "aka": [
+   "Jura LetterScreen++",
+   "personalised line portrait",
+   "personalised guilloche"
+  ],
+  "category": "personalisation",
+  "level": 2,
+  "threats": [
+   "photo-swap"
+  ],
+  "summary": "A second portrait drawn entirely from wavy lines of tiny text that spell out the holder's own name and card number. A forger replacing the photo would have to rebuild the whole picture from the new person's details.",
+  "detail": "Jura (vendor page, undated): the portrait is built from personalised microtext in wavy lines citing the name and document number, and the wave structure is generated by an algorithm from the personal data, so it differs on every document. Jura describes checks at three levels: comparison with a magnifier, an app, and deliberate marks for forensic use. Jura says it works with all ICAO-recommended printing and personalisation technologies; realistically it needs high-resolution inkjet or laser (an inference). It is supplier software under licence, and the designer reserves the area. Jura is the only source. No price or independent assessment of imitation was found, and the product is aimed at government documents.",
+  "howToCheck": "With a loupe, read the text that forms the portrait and confirm that it spells the name and number printed on the card.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Price is driven by the software licence."
+  },
+  "resistance": "medium",
+  "minQuantity": 1000,
+  "sources": [
+   {
+    "title": "Jura, Travel and ID Documents",
+    "url": "https://jura.hu/?p=297",
+    "retrieved": "2026-12-14",
+    "note": "Vendor page, undated."
+   }
+  ]
+ },
+ {
+  "id": "retroreflective-laminate",
+  "name": "Retroreflective laminate",
+  "aka": [
+   "3M Confirm",
+   "retro-reflective security laminate"
+  ],
+  "category": "ovd",
+  "level": 2,
+  "threats": [
+   "counterfeit"
+  ],
+  "summary": "A clear laminate that hides an image visible only through a special viewer that lights the card along the line of sight. Without the viewer the card looks normal, so a forger may not know the image is there.",
+  "detail": "PRADO: an invisible image is incorporated into the laminate and only rendered visible by the use of co-axial light, with a retro-viewer; PRADO classes it among variable-reflection optical devices. It is a supplier-made laminate applied at manufacture. PRADO is the only source found. No source states which threats it addresses, and no price, minimum order or published assessment of imitation was found.",
+  "howToCheck": "View the card through the retro-viewer (a co-axial light viewer). The hidden image should appear across the laminate.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. It needs the supplier's laminate and viewers."
+  },
+  "resistance": "medium",
+  "minQuantity": 10000,
+  "sources": [
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "volume-hologram",
+  "name": "Volume hologram (photopolymer)",
+  "aka": [
+   "reflection hologram",
+   "photopolymer hologram",
+   "Identigram"
+  ],
+  "category": "ovd",
+  "level": 1,
+  "threats": [
+   "counterfeit"
+  ],
+  "summary": "A hologram recorded through the depth of a special film instead of pressed into a foil surface. Public documentation for its use on cards was not found, so treat this entry as a starting point for a conversation with a high-security supplier.",
+  "detail": "Public documentation was not found for this feature. The description (a hologram recorded through the depth of a photopolymer film, as opposed to embossed on a surface), the Level 1 rating and the association with Covestro (formerly Bayer) Bayfol HX film are background knowledge and are unverified. The nearest documented example is the Identigram in the PRADO glossary: an individualised holographic element combining a holographic portrait, the machine-readable zone, a 3D eagle and kinematic structures. No price, minimum order, lead time, threat mapping or assessment of imitation was found, and the resistance rating given here is a placeholder.",
+  "howToCheck": "Ask the supplier for the intended check. In general, tilt the card and look for the image the genuine design is specified to show.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. No public information was found; ask a high-security supplier."
+  },
+  "resistance": "medium",
+  "minQuantity": 10000,
+  "exportLayer": "Hologram",
+  "generator": "hologram",
+  "placement": "patch",
+  "sources": [
+   {
+    "title": "Council of the EU, PRADO Glossary, doc. 12344/22 (2022)",
+    "url": "https://www.parlament.gv.at/dokument/XXVII/EU/117395/imfname_11187622.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Describes the Identigram only; no source for volume holograms was retrieved."
+   }
+  ]
+ },
+ {
+  "id": "taggant",
+  "name": "Taggant (forensic marker)",
+  "aka": [
+   "tagged ink",
+   "micro tags",
+   "chemical taggant",
+   "forensic marker"
+  ],
+  "category": "ink",
+  "level": 3,
+  "threats": [
+   "counterfeit",
+   "blank-theft",
+   "alteration"
+  ],
+  "summary": "A secret chemical or particle mixed into the ink or the card material. It cannot be seen and is detected only with a dedicated reader or in a laboratory. It gives the issuer a final proof of a genuine card that a forger does not know how to copy.",
+  "detail": "AAMVA 2025 features 1.4 and 3.1.8: special materials or chemicals hidden inside the card core, or in the ink, which can only be detected and authenticated with special equipment; AAMVA rates it Level 2 with a dedicated reader. DSA/Intergraf/SIA 2026 gives chemical taggants as its example of a Level 3 forensic feature, and Austriacard rates micro tags at Levels 3 to 4. AAMVA requires at least one Level 3 feature but does not specify it, because such features are disclosed and discussed only between experts on a need-to-know basis. It is specified by the supplier, has no artwork, and belongs to the high-security tier. By design there is no public assessment of imitation and no published price.",
+  "howToCheck": "Not checkable in the field. The issuer's security team uses the supplier's dedicated reader or sends the card for laboratory analysis.",
+  "origin": "brief",
+  "routes": [
+   "high-security"
+  ],
+  "needsPrinterFlags": [],
+  "materials": [],
+  "conflicts": [],
+  "cost": {
+   "note": "Quote only. Supplied and disclosed on a need-to-know basis by a high-security manufacturer."
+  },
+  "resistance": "high",
+  "minQuantity": 10000,
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard 2025, Annex B and glossary",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "DSA / Intergraf / Secure Identity Alliance, Best Practice Guidelines and Minimum Security Standards for Identity Documents (2026)",
+    "url": "https://www.intergraf.eu/images/2026/pdf/Best%20Practice%20Guidelines%20and%20Minimum%20Security%20Standards%20for%20IDs%20-%20FINAL.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Austriacard, High Secure Identification Documents (undated brochure)",
+    "url": "https://www.austriacard.com/wp-content/uploads/pdf/High-Secure-Identification-Documents.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Vendor brochure."
+   }
+  ]
+ }
+]

@@ -1,0 +1,39 @@
+{
+  "name": "badgeforge",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tsconfig/svelte": "^5.0.9",
+    "@types/node": "^26.6.12",
+    "@types/opentype.js": "^1.3.10",
+    "@types/papaparse": "^5.5.3",
+    "svelte": "^5.61.0",
+    "svelte-check": "^4.8.0",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/inter": "^5.3.2",
+    "@fontsource/public-sans": "^5.3.1",
+    "@fontsource/source-sans-3": "^5.3.2",
+    "bwip-js": "^4.11.4",
+    "fflate": "^0.8.4",
+    "opentype.js": "^2.0.2",
+    "papaparse": "^5.7.2",
+    "pdf-lib": "^1.17.1"
+  },
+  "description": "Design a secure staff ID badge in the browser and export files a card manufacturer or desktop card printer can use.",
+  "license": "Apache-2.0"
+}

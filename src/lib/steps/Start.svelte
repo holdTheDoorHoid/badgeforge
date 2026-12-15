@@ -1,0 +1,258 @@
+<script lang="ts">
+  import { manufacturers, printers, ROUTE_CLASS_HELP, ROUTE_CLASS_LABEL } from '../data'
+  import { formatMoney } from '../engine/pricing'
+  import type { Route, RouteClass } from '../model/types'
+  import { app } from '../state.svelte'
+  import Explain from '../ui/Explain.svelte'
+  import Help from '../ui/Help.svelte'
+  import OptionCard from '../ui/OptionCard.svelte'
+  import Sources from '../ui/Sources.svelte'
+
+  type Mode = 'undecided' | 'desktop' | 'supplier'
+  const route = $derived(app.design.route)
+  const mode = $derived<Mode>(route.kind === 'undecided' ? 'undecided' : app.spec.desktop ? 'desktop' : 'supplier')
+
+  const DESKTOP: RouteClass[] = ['desktop-dtc', 'desktop-retransfer', 'desktop-inkjet', 'desktop-laser']
+  const SUPPLIER: RouteClass[] = ['bureau', 'commercial', 'high-security']
+
+  const printerBrands = $derived([...new Set(printers.map((p) => p.brand))].sort())
+  let region = $state('any')
+  const regions = $derived([...new Set(manufacturers.map((m) => m.region))].sort())
+  const makers = $derived(manufacturers.filter((m) => region === 'any' || m.region === region || m.region === 'global'))
+
+  function pick(r: Route) {
+    app.setRoute(r)
+  }
+
+  const sameRoute = (r: Route) => JSON.stringify(r) === JSON.stringify(route)
+
+  // A nudge, not a rule: what organisations of this size usually do.
+  const suggestion = $derived.by(() => {
+    const q = app.design.quantity
+    if (q <= 50) return 'For a few dozen cards, an online print bureau is usually cheapest: no equipment, and you can reorder singles for new starters.'
+    if (q <= 1500) return 'At this size most organisations print in-house on a desktop printer, so that new starters and replacements get a card the same day. Blank cards with the chip already inside can be bought in boxes.'
+    return 'At this volume, having a manufacturer pre-print the secure background (special inks, hologram, microtext) and then adding each person’s name and photo on a desktop printer gives the best security for the money.'
+  })
+
+  const selectedPrinter = $derived(route.kind === 'printer' ? app.spec.printer : undefined)
+  const selectedMaker = $derived(route.kind === 'manufacturer' ? app.spec.manufacturer : undefined)
+</script>
+
+<div class="stack">
+  <h1>How will the cards be made?</h1>
+  <Explain>
+    <p>
+      This decides what is possible. A desktop card printer and a card factory can do very different things, so choosing here means later steps only offer
+      what your route can actually produce, and the files at the end come out in the right format.
+    </p>
+    <p>You can change this at any time. If you are not sure, leave it open and decide once you have seen the options and prices.</p>
+  </Explain>
+
+  <section class="card stack">
+    <h2>The basics</h2>
+    <div class="basics">
+      <label class="field">
+        <span>How many cards?</span>
+        <input type="number" min="1" max="1000000" step="1" bind:value={app.design.quantity} onchange={() => ((app.design.quantity = Math.max(1, Math.round(app.design.quantity || 1))), app.commit())} />
+      </label>
+      <fieldset class="field">
+        <legend class="label">Worn which way up?</legend>
+        <div class="row">
+          <label class="radio"><input type="radio" name="orient" checked={app.design.card.orientation === 'portrait'} onchange={() => app.setOrientation('portrait')} /> Portrait (tall)</label>
+          <label class="radio"><input type="radio" name="orient" checked={app.design.card.orientation === 'landscape'} onchange={() => app.setOrientation('landscape')} /> Landscape (wide)</label>
+        </div>
+      </fieldset>
+      <fieldset class="field">
+        <legend class="label">Printed on</legend>
+        <div class="row">
+          <label class="radio"><input type="radio" name="sides" checked={app.design.card.sides === 2} onchange={() => ((app.design.card.sides = 2), app.commit())} /> Both sides</label>
+          <label class="radio"><input type="radio" name="sides" checked={app.design.card.sides === 1} onchange={() => ((app.design.card.sides = 1), app.commit())} /> Front only</label>
+        </div>
+      </fieldset>
+    </div>
+    {#if app.explain}
+      <p class="small muted">
+        Portrait suits badges worn on a lanyard or clip, which is most staff badges. Changing the orientation rebuilds the layout, so choose before you
+        start designing. The card is the standard credit-card size (<Help term="CR80">CR80</Help>).
+      </p>
+    {/if}
+  </section>
+
+  <div class="stack" role="radiogroup" aria-label="Production route">
+    <h2>Production route</h2>
+    <p class="small suggestion"><strong>For {app.design.quantity.toLocaleString()} cards:</strong> {suggestion}</p>
+
+    <OptionCard selected={mode === 'desktop'} onselect={() => mode !== 'desktop' && pick({ kind: 'generic', cls: 'desktop-dtc' })} title="Print them myself on a desktop card printer">
+      A machine about the size of a shoebox that prints one card at a time. Best when you issue cards regularly.
+    </OptionCard>
+    {#if mode === 'desktop'}
+      <div class="sub stack">
+        <label class="check">
+          <input type="checkbox" bind:checked={app.design.ownsPrinter} onchange={() => app.commit()} />
+          I already own the printer (leave its purchase price out of the estimate)
+        </label>
+        <label class="field">
+          <span>Which printer?</span>
+          <select
+            value={route.kind === 'printer' ? `p:${route.id}` : route.kind === 'generic' ? `g:${route.cls}` : ''}
+            onchange={(e) => {
+              const v = e.currentTarget.value
+              pick(v.startsWith('p:') ? { kind: 'printer', id: v.slice(2) } : { kind: 'generic', cls: v.slice(2) as RouteClass })
+            }}
+          >
+            <optgroup label="Not chosen yet, or not listed">
+              {#each DESKTOP as cls (cls)}
+                <option value={`g:${cls}`}>Any {ROUTE_CLASS_LABEL[cls].toLowerCase()}</option>
+              {/each}
+            </optgroup>
+            {#each printerBrands as brand (brand)}
+              <optgroup label={brand}>
+                {#each printers.filter((p) => p.brand === brand) as p (p.id)}
+                  <option value={`p:${p.id}`}>{p.brand} {p.model}{p.status === 'discontinued' ? ' (discontinued)' : ''}</option>
+                {/each}
+              </optgroup>
+            {/each}
+          </select>
+        </label>
+        {#if app.spec.cls}
+          <p class="small"><strong>{ROUTE_CLASS_LABEL[app.spec.cls]}.</strong> {ROUTE_CLASS_HELP[app.spec.cls]}</p>
+        {/if}
+        {#if selectedPrinter}
+          <dl class="facts">
+            <div><dt>Resolution</dt><dd>{selectedPrinter.dpi} dpi</dd></div>
+            <div><dt>Edge</dt><dd>{selectedPrinter.marginMm > 0 ? `${selectedPrinter.marginMm} mm unprinted border` : 'Prints over the edge'}</dd></div>
+            <div><dt>Printer price</dt><dd>{formatMoney(selectedPrinter.price)}</dd></div>
+            <div><dt>Supplies per card</dt><dd>{formatMoney(selectedPrinter.costPerCard, { perCard: true })}</dd></div>
+          </dl>
+          {#if selectedPrinter.notes}<p class="small muted">{selectedPrinter.notes}</p>{/if}
+          <Sources sources={selectedPrinter.sources} />
+        {/if}
+      </div>
+    {/if}
+
+    <OptionCard selected={mode === 'supplier'} onselect={() => mode !== 'supplier' && pick({ kind: 'generic', cls: 'commercial' })} title="Order from a manufacturer or print bureau">
+      You send files; they send cards. Needed for holograms, special inks and anything else a desktop printer cannot do.
+    </OptionCard>
+    {#if mode === 'supplier'}
+      <div class="sub stack">
+        <div class="row">
+          <label class="field grow">
+            <span>Which supplier?</span>
+            <select
+              value={route.kind === 'manufacturer' ? `m:${route.id}` : route.kind === 'generic' ? `g:${route.cls}` : ''}
+              onchange={(e) => {
+                const v = e.currentTarget.value
+                pick(v.startsWith('m:') ? { kind: 'manufacturer', id: v.slice(2) } : { kind: 'generic', cls: v.slice(2) as RouteClass })
+              }}
+            >
+              <optgroup label="Not chosen yet, or not listed">
+                {#each SUPPLIER as cls (cls)}
+                  <option value={`g:${cls}`}>Any {ROUTE_CLASS_LABEL[cls].toLowerCase()}</option>
+                {/each}
+              </optgroup>
+              {#each SUPPLIER as cls (cls)}
+                {@const list = makers.filter((m) => m.cls === cls)}
+                {#if list.length}
+                  <optgroup label={ROUTE_CLASS_LABEL[cls] + 's'}>
+                    {#each list as m (m.id)}
+                      <option value={`m:${m.id}`}>{m.name} ({m.country})</option>
+                    {/each}
+                  </optgroup>
+                {/if}
+              {/each}
+            </select>
+          </label>
+          <label class="field">
+            <span>Region</span>
+            <select bind:value={region}>
+              <option value="any">Anywhere</option>
+              {#each regions as r (r)}
+                <option value={r}>{r.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase())}</option>
+              {/each}
+            </select>
+          </label>
+        </div>
+        {#if app.spec.cls}
+          <p class="small"><strong>{ROUTE_CLASS_LABEL[app.spec.cls]}.</strong> {ROUTE_CLASS_HELP[app.spec.cls]}</p>
+        {/if}
+        {#if selectedMaker}
+          <p class="small">{selectedMaker.summary} <a href={selectedMaker.url} target="_blank" rel="noopener noreferrer">Website</a></p>
+          <dl class="facts">
+            <div><dt>Minimum order</dt><dd>{selectedMaker.moq ? selectedMaker.moq.toLocaleString() + ' cards' : 'Not published'}</dd></div>
+            <div><dt>Lead time</dt><dd>{selectedMaker.leadTimeDays ? `${selectedMaker.leadTimeDays[0]}–${selectedMaker.leadTimeDays[1]} days` : 'Not published'}</dd></div>
+            <div><dt>Artwork files</dt><dd>{selectedMaker.artwork.formats.join(', ') || 'Not published'}</dd></div>
+            <div><dt>Bleed / safe margin</dt><dd>{app.spec.bleedMm} mm / {app.spec.safeMm} mm{selectedMaker.artwork.published ? '' : ' (our defaults)'}</dd></div>
+          </dl>
+          {#if !selectedMaker.artwork.published}
+            <p class="small muted">This supplier does not publish artwork requirements, so the export uses the settings nearly every card maker accepts. Confirm with them before ordering.</p>
+          {:else if selectedMaker.artwork.notes}
+            <p class="small muted">{selectedMaker.artwork.notes}</p>
+          {/if}
+          <Sources sources={selectedMaker.sources} />
+        {/if}
+      </div>
+    {/if}
+
+    <OptionCard selected={mode === 'undecided'} onselect={() => pick({ kind: 'undecided' })} title="Not sure yet">
+      Design first and decide later. Every option stays available, and the summary shows which printers and suppliers can still make your design as you
+      add to it.
+    </OptionCard>
+  </div>
+</div>
+
+<style>
+  .basics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+  fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  legend {
+    padding: 0;
+    margin-bottom: 0.25rem;
+  }
+  .radio,
+  .check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 36px;
+    font-size: 0.92rem;
+    cursor: pointer;
+  }
+  .suggestion {
+    padding: 0.6rem 0.8rem;
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    max-width: 80ch;
+  }
+  .sub {
+    margin: -0.3rem 0 0.2rem 1.2rem;
+    padding: 0.9rem 1rem;
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 0.5rem 1rem;
+    margin: 0;
+  }
+  .facts dt {
+    font-size: 0.75rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .facts dd {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+</style>
