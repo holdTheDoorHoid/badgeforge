@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte'
+  import { fontsUsed } from './lib/render/elements'
   import { saveDesignFile } from './lib/files'
   import type { Design } from './lib/model/types'
   import { app, STEPS, type Theme } from './lib/state.svelte'
@@ -12,6 +13,11 @@
   import Technology from './lib/steps/Technology.svelte'
   import DesignMenu from './lib/ui/DesignMenu.svelte'
   import Summary from './lib/ui/Summary.svelte'
+
+  // Whatever typefaces the open design uses are fetched as soon as they are chosen.
+  $effect(() => {
+    void app.ensureFonts(fontsUsed(app.design))
+  })
 
   onMount(() => {
     app.loadFonts()

@@ -89,6 +89,22 @@ Added in version 0.3:
     cannot make
   - Keyboard access to every item's settings in the layout editor
 
+Added in version 0.4:
+
+- Twenty-nine typefaces instead of five, grouped by look: plain, warm and
+  geometric sans-serifs, narrow faces, serifs and fixed-width. All are openly
+  licensed. They include stand-ins with the same letter widths as Arial, Times
+  New Roman and Calibri, and the faces most often named in brand guides that
+  use free fonts. A claim that one face matches another is shown only where
+  its maker says so, with the source in `src/lib/data/typefaces.json`
+- Upload your own font (TTF, OTF or WOFF) for a brand typeface that is not in
+  the list. The file stays in the browser; designs and export packages carry
+  outlines only, never the font
+- Changing the brand typeface now changes all the text that followed the old
+  one, not only the organisation name
+- Typefaces are fetched when first used, so the tool starts with three of them
+  loaded and not all twenty-nine
+
 ## Known gaps
 
 These are stated in the interface or the README where they affect a user.
@@ -159,6 +175,9 @@ Roughly in order of value to users:
 12. A layout that fits a 1024 px window, and a full keyboard and screen-reader
     review.
 13. Typefaces for Chinese, Japanese and Korean names.
+14. Italic styles, WOFF2 files and variable-font weights for uploaded fonts.
+    Today an upload fills up to three upright weights (regular, semibold,
+    bold).
 14. Self-expiring paper visitor badges and adhesive label sizes as card types.
 15. Other card sizes and a second language.
 16. A dated data-refresh routine: recheck every source and price on a schedule

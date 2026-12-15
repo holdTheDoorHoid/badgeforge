@@ -13,7 +13,7 @@ stay in memory and are gone when you close the tab.
 
 badgeforge walks you through seven steps. You can jump between them freely.
 
-1. **Start.** Enter your brand (name, colours, logo) and pick a starting
+1. **Start.** Enter your brand (name, colours, typeface, logo) and pick a starting
    layout from sample cards drawn in that brand: staff, contractor, visitor
    or temporary pass. Then say how many cards you need and how they will be
    made: on your own desktop printer, by a manufacturer, or undecided. Choosing a specific
@@ -133,6 +133,12 @@ two packages split the card between them:
 
 ## Limits you should know about
 
+- **Typefaces.** Twenty-nine openly licensed typefaces are built in. For any
+  other, upload the font file (TTF, OTF or WOFF, not WOFF2) from a copy your
+  organisation is licensed to use. An uploaded font stays in the browser it
+  was uploaded to: a design opened on another computer shows the text in a
+  stand-in face, with a warning, until the font is uploaded there too. There
+  are no italics, and three weights (regular, semibold, bold).
 - **Estimates are not quotations.** Prices are planning ranges compiled from
   public sources, each marked as published, derived or estimated. Ask suppliers
   for quotes.

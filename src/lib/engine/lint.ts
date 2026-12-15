@@ -3,7 +3,7 @@
 // mechanical, offer to apply it.
 
 import { rule as ruleById, tech as techById, feature as featureById } from '../data'
-import { FONTS } from '../render/fonts'
+import { FONTS, fontLabel, isCustomFont } from '../render/fonts'
 import { cardSize, techPhysical, zones } from '../model/card'
 import type { Design, Element, SideId } from '../model/types'
 import { barcode, SYMBOLOGIES } from '../gen/barcode'
@@ -354,9 +354,20 @@ export function lint(design: Design, fonts: FontSet | null): Issue[] {
             })
           }
         }
+        if (isCustomFont(el.font) && !fonts.hasFace(el.font)) {
+          push('font-not-here', {
+            side,
+            elementId: el.id,
+            severity: 'error',
+            message: `${label} is set in ${fontLabel(el.font)}, a font that is not on this computer. It is drawn in Inter until you upload the font again or choose another typeface.`,
+            rationale: 'A font you upload stays in the browser it was uploaded to. A design opened on another computer, or after the font was removed, records only the name.',
+            fix: { label: 'Use Inter', apply: (d) => update(d, side, el.id, { font: 'inter' } as Partial<Element>) },
+          })
+        }
         const lost = fonts.missing(el.font, el.weight, fillTemplate(el.text, { design }))
         if (lost.length) {
-          const other = FONTS.find((f) => f.id !== el.font && fonts.missing(f.id, el.weight, fillTemplate(el.text, { design })).length === 0)
+          // Only a face that is loaded can be vouched for; Inter is always loaded and covers the most.
+          const other = FONTS.filter((f) => fonts.hasFace(f.id)).sort((a, b) => Number(b.id === 'inter') - Number(a.id === 'inter')).find((f) => f.id !== el.font && fonts.missing(f.id, el.weight, fillTemplate(el.text, { design })).length === 0)
           push('letters-missing', {
             side,
             elementId: el.id,

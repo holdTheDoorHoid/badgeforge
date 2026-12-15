@@ -6,7 +6,7 @@
   import { newId } from '../model/templates'
   import type { Asset, BrandKit } from '../model/types'
   import { contrast } from '../render/colour'
-  import { FONTS } from '../render/fonts'
+  import FontPicker from './FontPicker.svelte'
   import { app } from '../state.svelte'
   import Help from './Help.svelte'
 
@@ -89,13 +89,8 @@
       <span>Organisation name</span>
       <input type="text" value={brand.org} onchange={(e) => app.setBrand({ org: e.currentTarget.value })} />
     </label>
-    <label class="field">
-      <span>Typeface</span>
-      <select value={brand.font} onchange={(e) => app.setBrand({ font: e.currentTarget.value as BrandKit['font'] })}>
-        {#each FONTS as f (f.id)}<option value={f.id}>{f.label}</option>{/each}
-      </select>
-    </label>
   </div>
+  <FontPicker value={brand.font} onpick={(id) => app.setBrand({ font: id })} {compact} />
 
   <div class="logo">
     <div class="well" class:empty={!logo}>

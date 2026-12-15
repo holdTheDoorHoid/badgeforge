@@ -8,6 +8,7 @@
   import type { Element, HoloEffect, UvInk } from '../model/types'
   import { addedOnSite, isVariable } from '../render/elements'
   import { FONTS } from '../render/fonts'
+  import FontPicker from '../ui/FontPicker.svelte'
   import { app } from '../state.svelte'
   import Help from '../ui/Help.svelte'
 
@@ -27,6 +28,15 @@
 
   // How many times the microtext repeats, so the place of the deliberate error can be chosen.
   const micro = $derived(el.type === 'microtext' && app.fontsReady ? microtext(app.fonts, { text: el.text, heightMm: el.heightMm, style: el.style, w: el.w, h: el.h, deliberateError: el.deliberateError, errorAt: el.errorAt }) : null)
+
+  /** Weights the chosen typeface has: bundled, or the user's own. */
+  const weightsOf = (id: string): (400 | 600 | 700)[] => FONTS.find((f) => f.id === id)?.weights ?? app.customFonts.find((f) => f.id === id)?.weights ?? [400, 600, 700]
+  /** After a change of typeface, move to the nearest weight it has. */
+  function fitWeight() {
+    if (el.type !== 'text') return
+    const ws = weightsOf(el.font)
+    if (!ws.includes(el.weight)) el.weight = [...ws].sort((a, b) => Math.abs(a - el.weight) - Math.abs(b - el.weight))[0]
+  }
 
   /** A colour set by hand stops following the brand colours. */
   function ownColour(label: string) {
@@ -119,17 +129,12 @@
         {#each app.design.fields.filter((f) => f.kind !== 'photo') as f (f.key)}<option value={f.key}>{f.label}</option>{/each}
       </select>
     </label>
+    <FontPicker value={el.font} compact onpick={(id) => ((el.font = id), fitWeight(), commit())} />
     <div class="grid2">
-      <label class="field">
-        <span>Typeface</span>
-        <select bind:value={el.font} onchange={commit}>
-          {#each FONTS as f (f.id)}<option value={f.id}>{f.label}</option>{/each}
-        </select>
-      </label>
       <label class="field">
         <span>Weight</span>
         <select value={el.weight} onchange={(e) => ((el.weight = +e.currentTarget.value as 400 | 600 | 700), commit())}>
-          {#each FONTS.find((f) => f.id === el.font)?.weights ?? [400] as w (w)}<option value={w}>{w === 400 ? 'Regular' : w === 600 ? 'Semibold' : 'Bold'}</option>{/each}
+          {#each weightsOf(el.font) as w (w)}<option value={w}>{w === 400 ? 'Regular' : w === 600 ? 'Semibold' : 'Bold'}</option>{/each}
         </select>
       </label>
       {@render num('Size', () => el.size, (v) => (el.size = v), 0.5, 2, 72, 'pt')}

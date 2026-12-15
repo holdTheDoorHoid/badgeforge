@@ -11,8 +11,11 @@ import { repairAssets } from './model/assets'
 import { defaultDesign, defaultHoloArt, featureElements, fromTemplate, newId, reorient, template as templateById } from './model/templates'
 import type { Asset, BadgeKind, BrandKit, CardSpec, Design, Element, PersonRecord, Route, SideId } from './model/types'
 import type { PhotoSource } from './render/elements'
-import { FontSet, type FontKey } from './render/fonts'
+import { CUSTOM, FALLBACK, FontSet, FONTS, isCustomFont, type FontKey } from './render/fonts'
 import { FONT_URLS } from './render/fonts.browser'
+import { FontFileError, pickWeights, readFontFile, type FontFileInfo } from './render/fontfile'
+import { forgetFont, storedFonts, storeFont, type StoredFont } from './fontstore'
+import { fontsUsed } from './render/elements'
 
 export type StepId = 'start' | 'technology' | 'features' | 'layout' | 'people' | 'review' | 'export'
 
@@ -108,8 +111,17 @@ class App {
   selected = $state<string | null>(null)
   view = $state<'normal' | 'uv' | 'technical'>('normal')
 
-  fonts = new FontSet()
+  private fontSet = new FontSet()
+  /** Goes up each time font files arrive, so everything drawn with `fonts` is drawn again. */
+  private fontsTick = $state(0)
+  get fonts(): FontSet {
+    void this.fontsTick
+    return this.fontSet
+  }
   fontsReady = $state(false)
+  /** Fonts the user has uploaded. The files stay in this browser. */
+  customFonts = $state<{ id: string; family: string; weights: (400 | 600 | 700)[]; styles: string[]; restricted: boolean }[]>([])
+  private fontJobs = new Map<string, Promise<void>>()
 
   /** People for batch printing. Kept in memory only; never saved with the design. */
   people = $state<PersonRecord[]>([])
@@ -178,24 +190,139 @@ class App {
     else document.documentElement.dataset.theme = this.theme
   }
 
+  /** At start: the fallback face, whatever the open design uses, and the user's own fonts. */
   async loadFonts() {
-    const entries = Object.entries(FONT_URLS) as [FontKey, string[]][]
-    // Files of one face must be added in order (Latin first), so fetch them all, then add.
+    await this.loadCustomFonts()
+    await this.ensureFonts([FALLBACK, 'atkinson', 'plex-mono', ...fontsUsed(this.design)])
+    this.fontsReady = this.fontSet.size > 0
+  }
+
+  /**
+   * Fetch the files of these typefaces if they are not loaded yet. Bundled faces are fetched the
+   * first time something uses them, not all at once: there are several hundred files.
+   */
+  async ensureFonts(ids: Iterable<string>) {
+    const jobs: Promise<void>[] = []
+    for (const id of new Set(ids)) {
+      if (isCustomFont(id) || !FONTS.some((f) => f.id === id)) continue
+      let job = this.fontJobs.get(id)
+      if (!job) {
+        job = this.fetchFace(id)
+        this.fontJobs.set(id, job)
+      }
+      jobs.push(job)
+    }
+    await Promise.all(jobs)
+  }
+
+  private async fetchFace(id: string) {
+    const keys = ([400, 600, 700] as const).map((w) => `${id}-${w}` as FontKey).filter((k) => FONT_URLS[k])
+    // Files of one weight must be added in order (Latin first), so fetch them all, then add.
     const loaded = await Promise.all(
-      entries.map(async ([key, urls]) => {
-        const bufs = await Promise.all(urls.map(async (url) => {
-          try {
-            const res = await fetch(url)
-            return res.ok ? await res.arrayBuffer() : null
-          } catch {
-            return null
-          }
-        }))
+      keys.map(async (key) => {
+        const bufs = await Promise.all(
+          FONT_URLS[key].map(async (url) => {
+            try {
+              const res = await fetch(url)
+              return res.ok ? await res.arrayBuffer() : null
+            } catch {
+              return null
+            }
+          }),
+        )
         return [key, bufs] as const
       }),
     )
-    for (const [key, bufs] of loaded) for (const b of bufs) if (b) this.fonts.add(key, b)
-    this.fontsReady = this.fonts.size > 0
+    let got = false
+    for (const [key, bufs] of loaded) {
+      // Without its Latin file a weight is useless; leave it out and let the nearest weight stand in.
+      if (!bufs[0]) continue
+      for (const b of bufs) if (b) this.fontSet.add(key, b)
+      got = true
+    }
+    if (got) this.fontsTick++
+    // A failed fetch (offline, say) may be tried again later.
+    else this.fontJobs.delete(id)
+  }
+
+  private useStored(f: StoredFont) {
+    this.fontSet.removeFace(f.id)
+    for (const file of f.files) this.fontSet.add(`${f.id}-${file.slot}` as FontKey, file.data.slice(0))
+    const entry = { id: f.id, family: f.family, weights: f.files.map((x) => x.slot).sort(), styles: f.files.map((x) => x.styleName), restricted: f.restricted }
+    const at = this.customFonts.findIndex((c) => c.id === f.id)
+    if (at >= 0) this.customFonts[at] = entry
+    else this.customFonts.push(entry)
+    this.customFonts.sort((a, b) => a.family.localeCompare(b.family))
+  }
+
+  private async loadCustomFonts() {
+    for (const f of await storedFonts()) {
+      try {
+        this.useStored(f)
+      } catch {
+        // A stored file that no longer reads is skipped; the design checks say the font is missing.
+      }
+    }
+    this.fontsTick++
+  }
+
+  /**
+   * Take font files the user chose. Files are grouped by the family name inside them; a family
+   * already here gains or replaces weights. Returns what was added and what was turned away.
+   */
+  async addFontFiles(files: File[]): Promise<{ added: { id: string; family: string; weights: (400 | 600 | 700)[] }[]; notes: string[] }> {
+    const notes: string[] = []
+    const read: { info: FontFileInfo; data: ArrayBuffer; fileName: string }[] = []
+    for (const file of files) {
+      try {
+        const data = await file.arrayBuffer()
+        read.push({ info: readFontFile(data, `“${file.name}”`), data, fileName: file.name })
+      } catch (e) {
+        notes.push(e instanceof FontFileError ? e.message : `“${file.name}” could not be read.`)
+      }
+    }
+    const added: { id: string; family: string; weights: (400 | 600 | 700)[] }[] = []
+    const existing = await storedFonts()
+    for (const id of new Set(read.map((r) => r.info.id))) {
+      const mine = read.filter((r) => r.info.id === id)
+      const family = mine[0].info.family
+      const picked = pickWeights(mine)
+      const unused = mine.filter((m) => !Object.values(picked).includes(m))
+      if (unused.length) notes.push(`Not used from ${family}: ${unused.map((u) => u.info.styleName).join(', ')}. The tool has three weights (regular, semibold, bold) and no italics.`)
+      if (mine.some((m) => !m.info.latin)) notes.push(`${family} lacks some ordinary letters or digits. It may be a symbol font; missing letters are drawn in Inter.`)
+      if (mine.some((m) => m.info.variable)) notes.push(`${family} is a variable font. Only its default weight is used; upload separate files for bold if you have them.`)
+      const before = existing.find((f) => f.id === id)
+      const merged = new Map<number, StoredFont['files'][number]>((before?.files ?? []).map((f) => [f.slot, f]))
+      for (const slot of [400, 600, 700] as const) {
+        const p = picked[slot]
+        if (p) merged.set(slot, { slot, styleName: p.info.styleName, fileName: p.fileName, data: p.data })
+      }
+      const stored: StoredFont = {
+        id,
+        family,
+        files: [...merged.values()].sort((a, b) => a.slot - b.slot),
+        restricted: mine.some((m) => m.info.restricted) || !!before?.restricted,
+        added: new Date().toISOString().slice(0, 10),
+      }
+      try {
+        await storeFont(stored)
+      } catch {
+        notes.push(`${family} is in use now, but this browser would not keep it. You will have to upload it again next time.`)
+      }
+      this.useStored(stored)
+      added.push({ id, family, weights: stored.files.map((f) => f.slot) })
+    }
+    if (added.length) this.fontsTick++
+    return { added, notes }
+  }
+
+  /** Remove an uploaded font from this browser. Text set in it is then drawn in the fallback face and flagged. */
+  async removeFont(id: string) {
+    if (!id.startsWith(CUSTOM)) return
+    await forgetFont(id).catch(() => undefined)
+    this.fontSet.removeFace(id)
+    this.customFonts = this.customFonts.filter((f) => f.id !== id)
+    this.fontsTick++
   }
 
   go(step: StepId) {
@@ -463,8 +590,9 @@ class App {
 
   setBrand(patch: Partial<BrandKit>) {
     const brand = this.ensureBrand()
+    const fontWas = brand.font
     Object.assign(brand, patch)
-    applyBrand(this.design)
+    applyBrand(this.design, { fontWas })
     this.rememberBrand()
     this.commit()
   }

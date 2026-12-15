@@ -3,24 +3,47 @@
 // stays a true vector at any size.
 
 import opentype from 'opentype.js'
-import type { FontId } from '../model/types'
+import typefaces from '../data/typefaces.json'
+import type { FontId, Source } from '../model/types'
+import { FONT_FILES, FONT_WEIGHTS } from './fonts.files'
 import type { Seg } from './path'
+
+export { FONT_FILES }
+
+export type FontStyle = 'neutral' | 'humanist' | 'geometric' | 'condensed' | 'serif' | 'mono'
 
 export interface FontInfo {
   id: FontId
   label: string
-  /** Why you would pick it; shown in the font menu. */
+  style: FontStyle
+  /** Why you would pick it; shown under the font menu. */
   hint: string
   weights: (400 | 600 | 700)[]
+  licence: string
+  /** A well-known typeface this one is tied to by its maker, with the source of the claim. */
+  related?: { to: string; how: 'same-widths' | 'revival' | 'based-on' | 'spirit' | 'influenced'; quote: string; /** Worth showing in the menu: it names a typeface a brand guide might ask for. */ menu: boolean }
+  sources: Source[]
 }
 
-export const FONTS: FontInfo[] = [
-  { id: 'atkinson', label: 'Atkinson Hyperlegible', hint: 'Designed for maximum legibility; letters are hard to confuse', weights: [400, 700] },
-  { id: 'inter', label: 'Inter', hint: 'Clean, neutral sans-serif', weights: [400, 600, 700] },
-  { id: 'source-sans', label: 'Source Sans 3', hint: 'Slightly narrower; fits long names', weights: [400, 600, 700] },
-  { id: 'public-sans', label: 'Public Sans', hint: 'Plain and sturdy; used on US government sites', weights: [400, 600, 700] },
-  { id: 'plex-mono', label: 'IBM Plex Mono', hint: 'Fixed width, for numbers and codes', weights: [400, 600] },
+/** The typefaces that ship with the tool. All carry an open licence. */
+export const FONTS: FontInfo[] = (typefaces as unknown as Omit<FontInfo, 'weights'>[]).map((f) => ({ ...f, weights: FONT_WEIGHTS[f.id] ?? [400] }))
+
+export const FONT_STYLES: { id: FontStyle; label: string }[] = [
+  { id: 'neutral', label: 'Sans-serif: plain and neutral' },
+  { id: 'humanist', label: 'Sans-serif: warm and readable' },
+  { id: 'geometric', label: 'Sans-serif: round and geometric' },
+  { id: 'condensed', label: 'Narrow' },
+  { id: 'serif', label: 'Serif' },
+  { id: 'mono', label: 'Fixed width, for numbers and codes' },
 ]
+
+/** A font the user supplied is known by its family name: "custom:Gotham". */
+export const CUSTOM = 'custom:'
+export const isCustomFont = (id: string) => id.startsWith(CUSTOM)
+export const fontLabel = (id: string) => FONTS.find((f) => f.id === id)?.label ?? (isCustomFont(id) ? id.slice(CUSTOM.length) : id)
+/** What a related typeface means for someone matching a brand guide. */
+export const relatedWords = (f: FontInfo) =>
+  f.related ? { 'same-widths': 'same letter widths as', revival: 'a revival of', 'based-on': 'based on', spirit: 'in the spirit of', influenced: 'influenced by' }[f.related.how] + ' ' + f.related.to : ''
 
 export type FontKey = `${FontId}-${400 | 600 | 700}`
 
@@ -34,6 +57,19 @@ export class FontSet {
     const list = this.files.get(key)
     if (list) list.push(data)
     else this.files.set(key, [data])
+    // Letters drawn with a stand-in while this face was still loading must be drawn again.
+    this.glyphCache.clear()
+  }
+
+  /** True once any weight of the face is loaded. */
+  hasFace(id: FontId) {
+    return WEIGHTS.some((w) => this.files.has(`${id}-${w}`))
+  }
+
+  /** Forget a face (a font the user has removed or replaced). */
+  removeFace(id: FontId) {
+    for (const w of WEIGHTS) this.files.delete(`${id}-${w}`)
+    this.glyphCache.clear()
   }
 
   has(key: FontKey) {
@@ -54,9 +90,8 @@ export class FontSet {
   }
 
   private nearest(id: FontId, weight: number): string | null {
-    const info = FONTS.find((f) => f.id === id) ?? FONTS[0]
-    const order = [...info.weights].sort((a, b) => Math.abs(a - weight) - Math.abs(b - weight))
-    for (const w of order) if (this.files.has(`${info.id}-${w}`)) return `${info.id}-${w}`
+    const order = [...WEIGHTS].sort((a, b) => Math.abs(a - weight) - Math.abs(b - weight))
+    for (const w of order) if (this.files.has(`${id}-${w}`)) return `${id}-${w}`
     return null
   }
 
@@ -153,8 +188,9 @@ export class FontSet {
   }
 }
 
-/** The face that lends its letters when the chosen typeface lacks one. */
-const FALLBACK: FontId = 'inter'
+/** The face that lends its letters when the chosen typeface lacks one, or is not loaded. */
+export const FALLBACK: FontId = 'inter'
+const WEIGHTS = [400, 600, 700] as const
 
 type Cmd = { type: string; x?: number; y?: number; x1?: number; y1?: number; x2?: number; y2?: number }
 
@@ -195,88 +231,3 @@ function commandsToSegs(cmds: Cmd[]): Seg[] {
   }
   return out
 }
-
-/**
- * Font files to load, resolved by the bundler (browser) or from disk (tests). Each face has its
- * Latin file first, then the files that add accented Latin, Vietnamese, Greek and Cyrillic
- * letters where the typeface has them. Generated together with fonts.browser.ts.
- */
-export const FONT_FILES: Record<FontKey, string[]> = {
-  'atkinson-400': [
-    '@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff',
-    '@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-ext-400-normal.woff',
-  ],
-  'atkinson-700': [
-    '@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff',
-    '@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-ext-700-normal.woff',
-  ],
-  'inter-400': [
-    '@fontsource/inter/files/inter-latin-400-normal.woff',
-    '@fontsource/inter/files/inter-latin-ext-400-normal.woff',
-    '@fontsource/inter/files/inter-vietnamese-400-normal.woff',
-    '@fontsource/inter/files/inter-greek-400-normal.woff',
-    '@fontsource/inter/files/inter-cyrillic-400-normal.woff',
-  ],
-  'inter-600': [
-    '@fontsource/inter/files/inter-latin-600-normal.woff',
-    '@fontsource/inter/files/inter-latin-ext-600-normal.woff',
-    '@fontsource/inter/files/inter-vietnamese-600-normal.woff',
-    '@fontsource/inter/files/inter-greek-600-normal.woff',
-    '@fontsource/inter/files/inter-cyrillic-600-normal.woff',
-  ],
-  'inter-700': [
-    '@fontsource/inter/files/inter-latin-700-normal.woff',
-    '@fontsource/inter/files/inter-latin-ext-700-normal.woff',
-    '@fontsource/inter/files/inter-vietnamese-700-normal.woff',
-    '@fontsource/inter/files/inter-greek-700-normal.woff',
-    '@fontsource/inter/files/inter-cyrillic-700-normal.woff',
-  ],
-  'source-sans-400': [
-    '@fontsource/source-sans-3/files/source-sans-3-latin-400-normal.woff',
-    '@fontsource/source-sans-3/files/source-sans-3-latin-ext-400-normal.woff',
-    '@fontsource/source-sans-3/files/source-sans-3-vietnamese-400-normal.woff',
-    '@fontsource/source-sans-3/files/source-sans-3-greek-400-normal.woff',
-    '@fontsource/source-sans-3/files/source-sans-3-cyrillic-400-normal.woff',
-  ],
-  'source-sans-600': [
-    '@fontsource/source-sans-3/files/source-sans-3-latin-600-normal.woff',
-    '@fontsource/source-sans-3/files/source-sans-3-latin-ext-600-normal.woff',
-    '@fontsource/source-sans-3/files/source-sans-3-vietnamese-600-normal.woff',
-    '@fontsource/source-sans-3/files/source-sans-3-greek-600-normal.woff',
-    '@fontsource/source-sans-3/files/source-sans-3-cyrillic-600-normal.woff',
-  ],
-  'source-sans-700': [
-    '@fontsource/source-sans-3/files/source-sans-3-latin-700-normal.woff',
-    '@fontsource/source-sans-3/files/source-sans-3-latin-ext-700-normal.woff',
-    '@fontsource/source-sans-3/files/source-sans-3-vietnamese-700-normal.woff',
-    '@fontsource/source-sans-3/files/source-sans-3-greek-700-normal.woff',
-    '@fontsource/source-sans-3/files/source-sans-3-cyrillic-700-normal.woff',
-  ],
-  'public-sans-400': [
-    '@fontsource/public-sans/files/public-sans-latin-400-normal.woff',
-    '@fontsource/public-sans/files/public-sans-latin-ext-400-normal.woff',
-    '@fontsource/public-sans/files/public-sans-vietnamese-400-normal.woff',
-  ],
-  'public-sans-600': [
-    '@fontsource/public-sans/files/public-sans-latin-600-normal.woff',
-    '@fontsource/public-sans/files/public-sans-latin-ext-600-normal.woff',
-    '@fontsource/public-sans/files/public-sans-vietnamese-600-normal.woff',
-  ],
-  'public-sans-700': [
-    '@fontsource/public-sans/files/public-sans-latin-700-normal.woff',
-    '@fontsource/public-sans/files/public-sans-latin-ext-700-normal.woff',
-    '@fontsource/public-sans/files/public-sans-vietnamese-700-normal.woff',
-  ],
-  'plex-mono-400': [
-    '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff',
-    '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-ext-400-normal.woff',
-    '@fontsource/ibm-plex-mono/files/ibm-plex-mono-vietnamese-400-normal.woff',
-    '@fontsource/ibm-plex-mono/files/ibm-plex-mono-cyrillic-400-normal.woff',
-  ],
-  'plex-mono-600': [
-    '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff',
-    '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-ext-600-normal.woff',
-    '@fontsource/ibm-plex-mono/files/ibm-plex-mono-vietnamese-600-normal.woff',
-    '@fontsource/ibm-plex-mono/files/ibm-plex-mono-cyrillic-600-normal.woff',
-  ],
-} as Record<FontKey, string[]>

@@ -1,0 +1,598 @@
+[
+ {
+  "id": "inter",
+  "label": "Inter",
+  "package": "@fontsource/inter",
+  "style": "neutral",
+  "hint": "Clean and neutral; made for screens, prints crisply",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/inter 5.3.2 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/inter",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   }
+  ]
+ },
+ {
+  "id": "arimo",
+  "label": "Arimo",
+  "package": "@fontsource/arimo",
+  "style": "neutral",
+  "hint": "Plain and familiar. Arial was itself drawn to match the letter widths of Helvetica",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/arimo 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/arimo",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   },
+   {
+    "title": "Arimo on Google Fonts",
+    "url": "https://fonts.google.com/specimen/Arimo/about",
+    "retrieved": "2026-12-15",
+    "note": "States the relationship quoted in this record."
+   },
+   {
+    "title": "Arial, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Arial",
+    "retrieved": "2026-12-15",
+    "note": "For the statement that Arial matches the character widths of Helvetica. The references the article cites were not opened."
+   }
+  ],
+  "related": {
+   "to": "Arial",
+   "how": "same-widths",
+   "menu": true,
+   "quote": "Arimo was designed by Steve Matteson as an innovative, refreshing sans serif design that is metrically compatible with Arial."
+  }
+ },
+ {
+  "id": "roboto",
+  "label": "Roboto",
+  "package": "@fontsource/roboto",
+  "style": "neutral",
+  "hint": "Plain and mechanical; the Android system typeface",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/roboto 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/roboto",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   }
+  ]
+ },
+ {
+  "id": "noto-sans",
+  "label": "Noto Sans",
+  "package": "@fontsource/noto-sans",
+  "style": "neutral",
+  "hint": "Neutral, with very wide language cover",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/noto-sans 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/noto-sans",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   }
+  ]
+ },
+ {
+  "id": "ibm-plex-sans",
+  "label": "IBM Plex Sans",
+  "package": "@fontsource/ibm-plex-sans",
+  "style": "neutral",
+  "hint": "Engineered look with squared details",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/ibm-plex-sans 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/ibm-plex-sans",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   }
+  ]
+ },
+ {
+  "id": "public-sans",
+  "label": "Public Sans",
+  "package": "@fontsource/public-sans",
+  "style": "neutral",
+  "hint": "Plain and sturdy; used on US government sites",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/public-sans 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/public-sans",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   },
+   {
+    "title": "Public Sans on Google Fonts",
+    "url": "https://fonts.google.com/specimen/Public+Sans/about",
+    "retrieved": "2026-12-15",
+    "note": "States the relationship quoted in this record."
+   }
+  ],
+  "related": {
+   "to": "Libre Franklin",
+   "how": "based-on",
+   "menu": false,
+   "quote": "Based on Libre Franklin, Public Sans is a strong, neutral typeface for interfaces, text, and headings."
+  }
+ },
+ {
+  "id": "libre-franklin",
+  "label": "Libre Franklin",
+  "package": "@fontsource/libre-franklin",
+  "style": "neutral",
+  "hint": "A sturdy American gothic",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/libre-franklin 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/libre-franklin",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   },
+   {
+    "title": "Libre Franklin on Google Fonts",
+    "url": "https://fonts.google.com/specimen/Libre+Franklin/about",
+    "retrieved": "2026-12-15",
+    "note": "States the relationship quoted in this record."
+   }
+  ],
+  "related": {
+   "to": "Morris Fuller Benton’s 1912 design",
+   "how": "based-on",
+   "menu": false,
+   "quote": "Libre Franklin is an interpretation and expansion of the 1912 Morris Fuller Benton classic."
+  }
+ },
+ {
+  "id": "barlow",
+  "label": "Barlow",
+  "package": "@fontsource/barlow",
+  "style": "neutral",
+  "hint": "Slightly narrow, in the manner of road signs and number plates; fits long names",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/barlow 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/barlow",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   },
+   {
+    "title": "Barlow on Google Fonts",
+    "url": "https://fonts.google.com/specimen/Barlow/about",
+    "retrieved": "2026-12-15",
+    "note": "“Barlow shares qualities with the state’s car plates, highway signs, busses, and trains.” The state is California."
+   }
+  ]
+ },
+ {
+  "id": "atkinson",
+  "label": "Atkinson Hyperlegible",
+  "package": "@fontsource/atkinson-hyperlegible",
+  "style": "humanist",
+  "hint": "Designed for maximum legibility; letters are hard to confuse",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/atkinson-hyperlegible 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/atkinson-hyperlegible",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   }
+  ]
+ },
+ {
+  "id": "open-sans",
+  "label": "Open Sans",
+  "package": "@fontsource/open-sans",
+  "style": "humanist",
+  "hint": "Open and friendly; reads well small",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/open-sans 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/open-sans",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   }
+  ]
+ },
+ {
+  "id": "source-sans",
+  "label": "Source Sans 3",
+  "package": "@fontsource/source-sans-3",
+  "style": "humanist",
+  "hint": "Slightly narrower; fits long names",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/source-sans-3 5.3.2 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/source-sans-3",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   }
+  ]
+ },
+ {
+  "id": "lato",
+  "label": "Lato",
+  "package": "@fontsource/lato",
+  "style": "humanist",
+  "hint": "Warm, with a serious build",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/lato 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/lato",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   }
+  ]
+ },
+ {
+  "id": "carlito",
+  "label": "Carlito",
+  "package": "@fontsource/carlito",
+  "style": "humanist",
+  "hint": "Soft, rounded strokes",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/carlito 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/carlito",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   },
+   {
+    "title": "Carlito on Google Fonts",
+    "url": "https://fonts.google.com/specimen/Carlito/about",
+    "retrieved": "2026-12-15",
+    "note": "States the relationship quoted in this record."
+   }
+  ],
+  "related": {
+   "to": "Calibri",
+   "how": "same-widths",
+   "menu": true,
+   "quote": "Carlito is a font designed derived from Lato (also designed by Łukasz Dziedzic) that is metric-compatible with Calibri."
+  }
+ },
+ {
+  "id": "nunito-sans",
+  "label": "Nunito Sans",
+  "package": "@fontsource/nunito-sans",
+  "style": "humanist",
+  "hint": "Rounded and approachable",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/nunito-sans 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/nunito-sans",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   }
+  ]
+ },
+ {
+  "id": "montserrat",
+  "label": "Montserrat",
+  "package": "@fontsource/montserrat",
+  "style": "geometric",
+  "hint": "Wide, round letters with a strong presence",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/montserrat 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/montserrat",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   }
+  ]
+ },
+ {
+  "id": "poppins",
+  "label": "Poppins",
+  "package": "@fontsource/poppins",
+  "style": "geometric",
+  "hint": "Near-perfect circles; modern and friendly",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/poppins 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/poppins",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   }
+  ]
+ },
+ {
+  "id": "jost",
+  "label": "Jost",
+  "package": "@fontsource/jost",
+  "style": "geometric",
+  "hint": "Classic geometric shapes with pointed capitals",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/jost 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/jost",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   },
+   {
+    "title": "Jost, on the maker’s site",
+    "url": "https://indestructibletype.com/Jost.html",
+    "retrieved": "2026-12-15",
+    "note": "States the relationship quoted in this record."
+   }
+  ],
+  "related": {
+   "to": "Futura",
+   "how": "spirit",
+   "menu": true,
+   "quote": "Jost* aims to keep the attitude of Futura rather than the exact design."
+  }
+ },
+ {
+  "id": "raleway",
+  "label": "Raleway",
+  "package": "@fontsource/raleway",
+  "style": "geometric",
+  "hint": "Elegant and light on its feet",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/raleway 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/raleway",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   }
+  ]
+ },
+ {
+  "id": "roboto-condensed",
+  "label": "Roboto Condensed",
+  "package": "@fontsource/roboto-condensed",
+  "style": "condensed",
+  "hint": "Narrow; fits long names and job titles",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/roboto-condensed 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/roboto-condensed",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   }
+  ]
+ },
+ {
+  "id": "oswald",
+  "label": "Oswald",
+  "package": "@fontsource/oswald",
+  "style": "condensed",
+  "hint": "Tall and narrow, for headings and category words",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/oswald 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/oswald",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   },
+   {
+    "title": "Oswald on Google Fonts",
+    "url": "https://fonts.google.com/specimen/Oswald/about",
+    "retrieved": "2026-12-15",
+    "note": "States the relationship quoted in this record."
+   }
+  ],
+  "related": {
+   "to": "the Alternate Gothic style",
+   "how": "based-on",
+   "menu": false,
+   "quote": "Oswald is a reworking of the classic style historically represented by the ‘Alternate Gothic’ sans serif typefaces."
+  }
+ },
+ {
+  "id": "source-serif-4",
+  "label": "Source Serif 4",
+  "package": "@fontsource/source-serif-4",
+  "style": "serif",
+  "hint": "A clear, modern serif",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/source-serif-4 5.3.2 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/source-serif-4",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   }
+  ]
+ },
+ {
+  "id": "merriweather",
+  "label": "Merriweather",
+  "package": "@fontsource/merriweather",
+  "style": "serif",
+  "hint": "A sturdy serif that stays readable small",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/merriweather 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/merriweather",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   }
+  ]
+ },
+ {
+  "id": "eb-garamond",
+  "label": "EB Garamond",
+  "package": "@fontsource/eb-garamond",
+  "style": "serif",
+  "hint": "A classic book serif; formal and traditional",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/eb-garamond 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/eb-garamond",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   },
+   {
+    "title": "EB Garamond on Google Fonts",
+    "url": "https://fonts.google.com/specimen/EB+Garamond/about",
+    "retrieved": "2026-12-15",
+    "note": "States the relationship quoted in this record."
+   }
+  ],
+  "related": {
+   "to": "Claude Garamond’s 16th-century types",
+   "how": "revival",
+   "menu": true,
+   "quote": "It is a community project to create a revival of Claude Garamont’s famous humanist typefaces from the mid-16th century."
+  }
+ },
+ {
+  "id": "libre-baskerville",
+  "label": "Libre Baskerville",
+  "package": "@fontsource/libre-baskerville",
+  "style": "serif",
+  "hint": "A wide, open traditional serif",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/libre-baskerville 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/libre-baskerville",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   },
+   {
+    "title": "Libre Baskerville on Google Fonts",
+    "url": "https://fonts.google.com/specimen/Libre+Baskerville/about",
+    "retrieved": "2026-12-15",
+    "note": "States the relationship quoted in this record."
+   }
+  ],
+  "related": {
+   "to": "the American Type Founders’ Baskerville of 1941",
+   "how": "based-on",
+   "menu": true,
+   "quote": "It is based on the American Type Founder’s Baskerville from 1941"
+  }
+ },
+ {
+  "id": "playfair-display",
+  "label": "Playfair Display",
+  "package": "@fontsource/playfair-display",
+  "style": "serif",
+  "hint": "High contrast, for large names and headings",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/playfair-display 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/playfair-display",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   },
+   {
+    "title": "Playfair Display on Google Fonts",
+    "url": "https://fonts.google.com/specimen/Playfair+Display/about",
+    "retrieved": "2026-12-15",
+    "note": "States the relationship quoted in this record."
+   }
+  ],
+  "related": {
+   "to": "Baskerville and Scotch Roman designs",
+   "how": "influenced",
+   "menu": false,
+   "quote": "it takes influence from the designs of John Baskerville and from ‘Scotch Roman’ designs"
+  }
+ },
+ {
+  "id": "tinos",
+  "label": "Tinos",
+  "package": "@fontsource/tinos",
+  "style": "serif",
+  "hint": "A plain newspaper-style serif",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/tinos 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/tinos",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   },
+   {
+    "title": "Tinos on Google Fonts",
+    "url": "https://fonts.google.com/specimen/Tinos/about",
+    "retrieved": "2026-12-15",
+    "note": "States the relationship quoted in this record."
+   }
+  ],
+  "related": {
+   "to": "Times New Roman",
+   "how": "same-widths",
+   "menu": true,
+   "quote": "Tinos was designed by Steve Matteson as an innovative, refreshing serif design that is metrically compatible with Times New Roman."
+  }
+ },
+ {
+  "id": "roboto-slab",
+  "label": "Roboto Slab",
+  "package": "@fontsource/roboto-slab",
+  "style": "serif",
+  "hint": "Block serifs; solid and technical",
+  "licence": "Apache-2.0",
+  "sources": [
+   {
+    "title": "@fontsource/roboto-slab 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/roboto-slab",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   }
+  ]
+ },
+ {
+  "id": "plex-mono",
+  "label": "IBM Plex Mono",
+  "package": "@fontsource/ibm-plex-mono",
+  "style": "mono",
+  "hint": "Fixed width, for numbers and codes",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/ibm-plex-mono 5.3.2 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/ibm-plex-mono",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   }
+  ]
+ },
+ {
+  "id": "roboto-mono",
+  "label": "Roboto Mono",
+  "package": "@fontsource/roboto-mono",
+  "style": "mono",
+  "hint": "Fixed width, plain and compact",
+  "licence": "OFL-1.1",
+  "sources": [
+   {
+    "title": "@fontsource/roboto-mono 5.3.1 on npm",
+    "url": "https://www.npmjs.com/package/@fontsource/roboto-mono",
+    "retrieved": "2026-12-15",
+    "note": "Licence as declared in the package. These are the font files the tool bundles."
+   }
+  ]
+ }
+]

@@ -99,6 +99,19 @@ export function fieldsUsed(el: Element): string[] {
   return [...src.matchAll(FIELD)].map((m) => m[1])
 }
 
+/** Every typeface a design draws with, so the files can be fetched before it is rendered. */
+export function fontsUsed(d: Design): string[] {
+  const out = new Set<string>()
+  if (d.brand?.font) out.add(d.brand.font)
+  for (const side of ['front', 'back'] as const) {
+    for (const el of d.sides[side] ?? []) {
+      const f = (el as { font?: unknown }).font
+      if (typeof f === 'string' && f) out.add(f)
+    }
+  }
+  return [...out]
+}
+
 export function fillTemplate(template: string, ctx: Pick<RenderCtx, 'design' | 'record'>): string {
   return template.replace(FIELD, (_, key: string) => {
     const v = ctx.record?.[key]

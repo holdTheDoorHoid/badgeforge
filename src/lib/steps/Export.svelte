@@ -6,6 +6,7 @@
   import { specHtml, specMarkdown } from '../export/spec'
   import { personProblems } from '../engine/people'
   import type { Design } from '../model/types'
+  import { fontsUsed } from '../render/elements'
   import { app, storedDesign } from '../state.svelte'
   import Explain from '../ui/Explain.svelte'
   import Help from '../ui/Help.svelte'
@@ -60,6 +61,7 @@
     done = null
     progress = 'Starting'
     try {
+      await app.ensureFonts(fontsUsed(app.design))
       // Let the "working" state paint before the heavy lifting starts.
       await new Promise((r) => setTimeout(r, 30))
       // The package builder (PDF writer, zip) is loaded only when it is first needed.
@@ -92,6 +94,8 @@
       const [{ playbookPdf }, { resolveImage }] = await Promise.all([import('../export/playbook'), import('../export/raster')])
       const design = $state.snapshot(app.design) as Design
       const others = withOthers ? otherDesigns.filter((e) => !leftOut.includes(e.id)).map((e) => storedDesign(e.id)).filter((d): d is Design => !!d) : []
+      // The page of other passes draws designs that are not open, in typefaces that may not be loaded yet.
+      await app.ensureFonts([design, ...others].flatMap(fontsUsed))
       const bytes = await playbookPdf({ design, others, fonts: app.fonts, image: resolveImage, edition, paper, date: today() })
       const name = `${design.name.replace(/[^\w-]+/g, '-').toLowerCase()}-playbook-${edition}.pdf`
       download(name, bytes, 'application/pdf')

@@ -25,6 +25,27 @@ Because they share a source, what you see is what is exported.
 
 ## Typefaces and letters
 
+The bundled typefaces are listed in `src/lib/data/typefaces.json`, each with
+its licence, the npm package its files come from, and a source. Where a face
+is said to match a well-known one (Arimo and Arial, say), the record quotes
+the maker's own words; faces with no such statement make no claim.
+`npm run fonts` (`scripts/fonts.mjs`) reads that list, checks each licence
+against the installed package, and writes the two generated modules
+`render/fonts.files.ts` and `render/fonts.browser.ts`.
+
+There are several hundred font files, so the browser fetches a face only when
+a design uses it: `app.ensureFonts()` in `state.svelte.ts`. Inter is always
+loaded, because it lends letters to every other face. Exports wait for the
+faces they need before drawing.
+
+A user can upload their own font (TTF, OTF or WOFF). `render/fontfile.ts`
+reads the family name and weight from the file; `fontstore.ts` keeps the file
+in the browser's IndexedDB. A design refers to it as `custom:` plus the family
+name and never contains the font itself, so neither a saved design file nor an
+export package passes the font on. Opened on a computer that lacks the font,
+the text is drawn in Inter and the layout checks raise an error
+(`font-not-here`) until the font is uploaded again.
+
 Each bundled typeface comes as several files, one per script range (Latin,
 Latin Extended, Vietnamese, Greek, Cyrillic, where the family has them).
 `render/fonts.ts` keeps them in order and, for each letter, uses the first

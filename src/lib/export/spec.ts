@@ -12,7 +12,7 @@ import type { Design, Element, SideId } from '../model/types'
 import { addedOnSite, exportLayer, fieldsUsed, isVariable } from '../render/elements'
 import { hexToCmyk } from '../render/colour'
 import { LAYERS, type ExportLayer } from '../render/prims'
-import { FONTS } from '../render/fonts'
+import { fontLabel, isCustomFont } from '../render/fonts'
 import { SECRET_FEATURES } from './checks'
 
 export interface SpecInput {
@@ -33,7 +33,15 @@ export interface SpecInput {
   tender?: boolean
 }
 
-const fontName = (id: string) => FONTS.find((f) => f.id === id)?.label ?? id
+const fontName = (id: string) => fontLabel(id)
+/** The typefaces someone setting live text fields has to install, and where each comes from. */
+function fontsNeeded(els: { type: string }[]): string {
+  const ids = [...new Set(els.filter((el) => el.type === 'text').map((el) => (el as unknown as { font: string }).font))]
+  const open = ids.filter((id) => !isCustomFont(id)).map(fontName)
+  const own = ids.filter(isCustomFont).map(fontName)
+  if (!ids.length) return 'none.'
+  return [open.length ? `${open.join(', ')} (free, open-licensed ${open.length === 1 ? 'typeface' : 'typefaces'})` : '', own.length ? `${own.join(', ')} (your organisation’s own ${own.length === 1 ? 'font' : 'fonts'}: install from your licensed copy; ${own.length === 1 ? 'it is' : 'they are'} not included here)` : ''].filter(Boolean).join('; ') + '.'
+}
 
 const mm = (v: number) => v.toFixed(2).replace(/\.?0+$/, '')
 const cell = (s: string | number) => String(s).replace(/\|/g, '\\|').replace(/\n/g, ' ')
@@ -108,7 +116,7 @@ export function specMarkdown(input: SpecInput): string {
         ['Bleed', spec.bleedMm ? `${spec.bleedMm} mm on every edge` : 'None (printed at card size)'],
         ['Safe margin', `${spec.safeMm} mm`],
         ['Colour', spec.colour === 'cmyk' ? 'CMYK process. Barcodes, items set to Black (K), and grey or near-black colours use black ink only; other dark colours are a mix of inks' : 'RGB, as card-printer drivers expect; pure black prints from the resin K panel'],
-        ['Fonts', `All text in the artwork files is converted to outlines.${factory ? ' No fonts are needed.' : ` To set up live name fields in card software, install: ${[...new Set(all.filter(({ el }) => el.type === 'text').map(({ el }) => fontName((el as { font: string }).font)))].join(', ') || 'none'} (free, open-licensed typefaces).`}`],
+        ['Fonts', `All text in the artwork files is converted to outlines.${factory ? ' No fonts are needed.' : ` To set up live name fields in card software, install: ${fontsNeeded(all.map(({ el }) => el))}`}`],
         ['Pictures', 'Logos and other placed pictures are images, not vector artwork, converted to CMYK the same way as the flat colours. Where the logo was supplied as a file, the original is in the artwork folder: use it if you prefer to place it yourselves.'],
         ['Special inks', 'Each on its own named layer and spot colour, set to overprint'],
         ['Requirements source', spec.specPublished ? 'The supplier’s published artwork specification' : 'General card-industry defaults; confirm with the supplier'],

@@ -59,16 +59,18 @@ export function tintElement(el: Element, brand: BrandKit): void {
 }
 
 /**
- * Make the design follow its brand kit: colours, organisation name, typeface of the name line
- * and the logo. `logoChanged` says the logo was added or removed, which moves the organisation
- * name between its two positions.
+ * Make the design follow its brand kit: colours, organisation name, typeface and the logo.
+ * `logoChanged` says the logo was added or removed, which moves the organisation name between
+ * its two positions. `fontWas` is the brand typeface before a change: text still set in it
+ * follows to the new one, and text given another face by hand (a fixed-width number, say) stays.
  */
-export function applyBrand(design: Design, opts: { logoChanged?: boolean } = {}): void {
+export function applyBrand(design: Design, opts: { logoChanged?: boolean; fontWas?: string } = {}): void {
   const brand = design.brand
   if (!brand) return
   for (const side of ['front', 'back'] as const) {
     for (const el of design.sides[side]) {
       tintElement(el, brand)
+      if (opts.fontWas && opts.fontWas !== brand.font && el.type === 'text' && el.font === opts.fontWas) el.font = brand.font
       if (el.role === 'org' && el.type === 'text') {
         el.text = brand.org
         el.font = brand.font

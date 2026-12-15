@@ -7,12 +7,41 @@ Creative Commons Attribution 4.0 International (see LICENSE-DATA.md).
 
 This product bundles the following third-party works, each under its own licence:
 
-Fonts (SIL Open Font License 1.1), packaged by Fontsource:
-  Atkinson Hyperlegible  Copyright Braille Institute of America, Inc.
+Fonts (SIL Open Font License 1.1), packaged by Fontsource and bundled unchanged:
   Inter                  Copyright The Inter Project Authors
-  Source Sans 3          Copyright Adobe
+  Arimo                  Copyright The Arimo Project Authors
+  Roboto                 Copyright The Roboto Project Authors
+  Noto Sans              Copyright The Noto Project Authors
+  IBM Plex Sans          Copyright IBM Corp.
   Public Sans            Copyright The Public Sans Project Authors
+  Libre Franklin         Copyright The Libre Franklin Project Authors
+  Barlow                 Copyright The Barlow Project Authors
+  Atkinson Hyperlegible  Copyright Braille Institute of America, Inc.
+  Open Sans              Copyright The Open Sans Project Authors
+  Source Sans 3          Copyright Adobe
+  Lato                   Copyright tyPoland Lukasz Dziedzic
+  Carlito                Copyright The Carlito Project Authors
+  Nunito Sans            Copyright The Nunito Sans Project Authors
+  Montserrat             Copyright The Montserrat Project Authors
+  Poppins                Copyright The Poppins Project Authors
+  Jost                   Copyright The Jost Project Authors
+  Raleway                Copyright The Raleway Project Authors
+  Roboto Condensed       Copyright Google Inc.
+  Oswald                 Copyright The Oswald Project Authors
+  Source Serif 4         Copyright Adobe Systems Incorporated
+  Merriweather           Copyright The Merriweather Project Authors
+  EB Garamond            Copyright The EB Garamond Project Authors
+  Libre Baskerville      Copyright The Libre Baskerville Project Authors
+  Playfair Display       Copyright The Playfair Display Project Authors
+  Tinos                  Copyright The Tinos Project Authors
   IBM Plex Mono          Copyright IBM Corp.
+  Roboto Mono            Copyright The Roboto Mono Project Authors
+
+Font (Apache License 2.0), packaged by Fontsource and bundled unchanged:
+  Roboto Slab            Copyright The Roboto Slab Project Authors
+
+The full licence text of each font is in its package under node_modules/@fontsource.
+The list, with the source of each entry, is src/lib/data/typefaces.json.
 
 Libraries:
   Svelte        MIT

@@ -3,7 +3,7 @@
   // template gallery and the list of designs.
   import { CR80, cardSize } from '../model/card'
   import type { Design, SideId } from '../model/types'
-  import { sidePrims } from '../render/elements'
+  import { fontsUsed, sidePrims } from '../render/elements'
   import { rectPath, segsToD } from '../render/path'
   import { primsToSvg } from '../render/svg'
   import { app } from '../state.svelte'
@@ -13,6 +13,10 @@
   const uid = $props.id()
   const size = $derived(cardSize(design.card))
   const outline = $derived(segsToD(rectPath(0, 0, size.w, size.h, CR80.radius)))
+  // A design shown here may use typefaces the open design does not.
+  $effect(() => {
+    void app.ensureFonts(fontsUsed(design))
+  })
   const body = $derived(app.fontsReady ? primsToSvg(sidePrims(side, { fonts: app.fonts, design }), { id: uid, layers: (l) => !l.startsWith('UV-') && l !== 'Technical' }) : '')
 </script>
 

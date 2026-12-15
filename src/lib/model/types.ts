@@ -351,7 +351,12 @@ export interface BrandKit {
 
 export type BadgeKind = 'staff' | 'contractor' | 'visitor' | 'temporary'
 
-export type FontId = 'inter' | 'atkinson' | 'source-sans' | 'public-sans' | 'plex-mono'
+/**
+ * A typeface: the id of a bundled one (see src/lib/data/typefaces.json), or "custom:" followed by
+ * the family name of a font the user uploaded. An uploaded font stays in the user's browser; the
+ * design only records its name.
+ */
+export type FontId = string
 
 export interface TextEl extends ElBase {
   type: 'text'
