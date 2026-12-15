@@ -2,7 +2,10 @@
   // Properties of the selected element. Every value that can be dragged on the canvas can also
   // be typed here.
   import { SYMBOLOGIES } from '../gen/barcode'
-  import type { Element, UvInk } from '../model/types'
+  import { EFFECT_LABEL } from '../gen/hologram'
+  import { microtext } from '../gen/microtext'
+  import { defaultHoloArt } from '../model/templates'
+  import type { Element, HoloEffect, UvInk } from '../model/types'
   import { FONTS } from '../render/fonts'
   import { app } from '../state.svelte'
   import Help from '../ui/Help.svelte'
@@ -18,6 +21,11 @@
     { id: 'UV-Red', label: 'Red' },
   ]
   const canUv = $derived(el.type !== 'photo' && el.type !== 'image' && el.type !== 'hologram')
+  const EFFECTS = Object.keys(EFFECT_LABEL) as HoloEffect[]
+  const effectShort = (e: HoloEffect) => EFFECT_LABEL[e].split(':')[0]
+
+  // How many times the microtext repeats, so the place of the deliberate error can be chosen.
+  const micro = $derived(el.type === 'microtext' && app.fontsReady ? microtext(app.fonts, { text: el.text, heightMm: el.heightMm, style: el.style, w: el.w, h: el.h, deliberateError: el.deliberateError, errorAt: el.errorAt }) : null)
 
   function setLayer(v: string) {
     if (v === 'uv') {
@@ -228,8 +236,36 @@
     </div>
     <label class="field">
       <span><Help term="Deliberate error" text="One copy of the text is spelt wrongly on purpose. A forger who retypes the text will usually ‘correct’ it, and your security staff know exactly where to look.">Deliberate error (optional)</Help></span>
-      <input type="text" bind:value={el.deliberateError} onchange={commit} placeholder="for example AUTHORISED STAFE" />
+      <input
+        type="text"
+        bind:value={el.deliberateError}
+        onchange={() => {
+          if (el.type === 'microtext' && el.deliberateError.trim() && !app.hasFeature('deliberate-error')) app.addFeature('deliberate-error', false)
+          commit()
+        }}
+        placeholder="for example AUTHORISED STAFE"
+      />
     </label>
+    {#if el.deliberateError.trim() && micro}
+      <label class="field">
+        <span>Which repeat is misspelt (1 to {micro.repeats})</span>
+        <input
+          type="number"
+          min="1"
+          max={micro.repeats}
+          step="1"
+          value={micro.error?.index ?? 1}
+          onchange={(e) => {
+            const v = Math.round(+e.currentTarget.value)
+            if (v >= 1) ((el.errorAt = Math.min(v, micro.repeats)), commit())
+          }}
+        />
+      </label>
+      <p class="small muted">
+        The error is copy number {micro.error?.index ?? '?'} of {micro.repeats}, counting from the {el.style === 'border' ? 'top-left corner, clockwise' : 'left'}. The checking playbook (Export
+        step) tells your supervisors exactly where to look; nobody else needs to know.
+      </p>
+    {/if}
     <p class="small muted">Smallest that prints on {app.spec.label === 'Not decided yet' ? 'a typical press' : app.spec.label}: about {app.spec.minMicrotextMm.toFixed(2)} mm.</p>
   {:else if el.type === 'pattern'}
     <label class="field">
@@ -257,11 +293,156 @@
         <option value="ellipse">Round patch</option><option value="rect">Rectangular patch</option><option value="full-face">Film over the whole card</option>
       </select>
     </label>
+    {#if !el.art}
+      <div class="callout">
+        <p class="small"><strong>Design the hologram here</strong>, or just mark where a stock one goes.</p>
+        <button class="btn small primary" onclick={() => ((el.art = defaultHoloArt({ motif: app.design.brand?.logo ? 'logo' : 'shield' })), commit())}>Design this hologram</button>
+      </div>
+      <label class="field">
+        <span><Help term="Origination">Brief for the supplier</Help></span>
+        <textarea rows="4" bind:value={el.brief} onchange={commit} placeholder="What the hologram should show, or the catalogue name of a stock design."></textarea>
+      </label>
+      <p class="small muted">Without a design, the tool marks the position and size only, and the supplier works from this brief.</p>
+    {:else}
+      {@const art = el.art}
+      <label class="field tilt">
+        <span>Tilt the card: {Math.round(app.tilt * 100)}%</span>
+        <input type="range" min="0" max="1" step="0.01" bind:value={app.tilt} />
+        <span class="small muted">A preview of how the colours shift{art.flipText.trim() ? ', and where the second image takes over' : ''}. Real foil is brighter and changes with the light.</span>
+      </label>
+
+      <fieldset class="group">
+        <legend>Foil</legend>
+        <label class="field">
+          <span><Help term="Demetallisation" text="Metallised foil is mirror-like and hides what is under it. Transparent foil is a clear film: the hologram appears over the printing, which stays readable. Use transparent over a photo.">Finish</Help></span>
+          <select bind:value={art.finish} onchange={commit}>
+            <option value="metallised">Metallised (mirror-like)</option><option value="transparent">Transparent (print shows through)</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Background</legend>
+        <div class="grid2">
+          <label class="field">
+            <span>Pattern</span>
+            <select bind:value={art.background} onchange={commit}>
+              <option value="none">None</option><option value="rays">Rays from the centre</option><option value="rings">Concentric lines</option><option value="guilloche">Guilloche</option><option value="wallpaper">Repeated word</option>
+            </select>
+          </label>
+          {#if art.background !== 'none'}
+            <label class="field">
+              <span>Effect</span>
+              <select bind:value={art.backgroundEffect} onchange={commit}>
+                {#each EFFECTS as e (e)}<option value={e}>{effectShort(e)}</option>{/each}
+              </select>
+            </label>
+          {/if}
+        </div>
+        {#if art.background === 'wallpaper'}
+          <label class="field"><span>Word</span><input type="text" maxlength="16" bind:value={art.wallpaperText} onchange={commit} /></label>
+        {/if}
+        {#if art.background === 'rays' || art.background === 'guilloche'}
+          {@render num('Variation', () => art.seed, (v) => (art.seed = Math.round(v)), 1, 0, 9999, '#')}
+        {/if}
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Main image</legend>
+        <div class="grid2">
+          <label class="field">
+            <span>Image</span>
+            <select bind:value={art.motif} onchange={commit}>
+              <option value="none">None</option>
+              <option value="logo" disabled={!app.design.brand?.logo}>Your logo{app.design.brand?.logo ? '' : ' (upload one first)'}</option>
+              <option value="text">Lettering</option><option value="shield">Shield</option><option value="star">Star</option><option value="tick">Tick</option><option value="lock">Padlock</option><option value="key">Key</option>
+            </select>
+          </label>
+          {#if art.motif !== 'none'}
+            <label class="field">
+              <span>Effect</span>
+              <select bind:value={art.motifEffect} onchange={commit}>
+                {#each EFFECTS as e (e)}<option value={e}>{effectShort(e)}</option>{/each}
+              </select>
+            </label>
+          {/if}
+        </div>
+        {#if art.motif === 'text'}
+          <label class="field"><span>Lettering</span><input type="text" maxlength="10" bind:value={art.motifText} onchange={commit} /></label>
+        {/if}
+        {#if art.motif === 'logo'}
+          <p class="small muted">The hologram maker needs the logo as vector artwork; send it with the package. The file here shows where it goes.</p>
+        {/if}
+        <label class="field">
+          <span><Help term="Flip image" text="Two images share the same spot. Tilt the card one way and you see the first; tilt it the other way and the second replaces it. Easy to explain to a guard and hard to imitate with print.">Flips to this word when tilted</Help></span>
+          <input type="text" maxlength="10" bind:value={art.flipText} onchange={commit} placeholder="for example VALID (leave empty for none)" />
+        </label>
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Small text round the edge</legend>
+        {#if el.shape === 'full-face'}
+          <p class="small muted">Not used on a film that covers the whole card.</p>
+        {:else}
+          <div class="grid2">
+            <label class="field"><span>Text</span><input type="text" maxlength="40" bind:value={art.ringText} onchange={commit} /></label>
+            {@render num('Letter height', () => art.ringHeightMm, (v) => (art.ringHeightMm = v), 0.05, 0.1, 1.5)}
+          </div>
+          <label class="field">
+            <span><Help term="Deliberate error">One misspelt copy (optional)</Help></span>
+            <input type="text" maxlength="40" bind:value={art.ringError} onchange={commit} placeholder="for example GENIUNE" />
+          </label>
+        {/if}
+      </fieldset>
+
+      <fieldset class="group">
+        <legend>Described to the maker, not drawn</legend>
+        <label class="field">
+          <span><Help term="Nanotext">Nanotext</Help></span>
+          <input type="text" maxlength="60" bind:value={art.nanotext} onchange={commit} placeholder="Text too small for a loupe, for forensic checks" />
+        </label>
+        <label class="field">
+          <span><Help term="Hidden laser image" text="An image built into the hologram that cannot be seen on the card. Shining a laser pointer through or onto the foil projects it onto a surface, or a small viewer reveals it.">Hidden image</Help></span>
+          <input type="text" maxlength="80" bind:value={art.covert} onchange={commit} placeholder="for example the letters ACME, shown by a laser pointer" />
+        </label>
+        <label class="field">
+          <span>Other notes for the maker</span>
+          <textarea rows="2" bind:value={el.brief} onchange={commit}></textarea>
+        </label>
+      </fieldset>
+      <p class="small muted">
+        Each part goes to the manufacturer as its own layer, enlarged, with a written brief (Export step). A hologram maker will redraw fine detail to suit
+        their process, so treat this as the design intent and ask for a proof.
+      </p>
+      <button class="btn small quiet" onclick={() => (delete el.art, commit())}>Remove the design (keep the position)</button>
+    {/if}
+  {:else if el.type === 'mark'}
     <label class="field">
-      <span><Help term="Origination">Brief for the supplier</Help></span>
-      <textarea rows="4" bind:value={el.brief} onchange={commit} placeholder="What the hologram should show: for example the company crest with the word GENUINE that flips to a tick when tilted. Or the catalogue name of a stock design."></textarea>
+      <span>Kind of mark</span>
+      <select
+        bind:value={el.style}
+        onchange={() => {
+          if (el.type === 'mark' && el.style === 'gap') el.color = '#ffffff'
+          commit()
+        }}
+      >
+        <option value="dot">A dot of ink</option><option value="gap">A gap (a speck of card colour over a line or band)</option><option value="letter">A single tiny letter</option>
+      </select>
     </label>
-    <p class="small muted">The tool marks the position and size. The supplier creates the image itself from your brief, which goes into the specification sheet.</p>
+    <div class="grid2">
+      {#if el.style === 'letter'}
+        <label class="field"><span>Letter</span><input type="text" maxlength="1" bind:value={el.char} onchange={commit} /></label>
+      {/if}
+      {@render colour('Colour', () => el.color, (v) => (el.color = v))}
+    </div>
+    <label class="field">
+      <span>What the checker is told</span>
+      <textarea rows="3" bind:value={el.note} onchange={commit} placeholder="for example: a small dot just under the second E of EMPLOYEE"></textarea>
+    </label>
+    <p class="small muted">
+      A secret mark looks like a printing flaw. A forger who cleans up the artwork removes it, and one who never noticed it leaves it out. Keep it
+      between 0.2 and 0.5 mm, away from the card edge, and tell only the people who need to know. It appears only in the supervisor copy of the playbook.
+    </p>
   {/if}
 
   <fieldset class="group">
@@ -394,6 +575,17 @@
   }
   .danger {
     color: var(--bad);
+  }
+  .callout {
+    display: grid;
+    gap: 0.45rem;
+    justify-items: start;
+    padding: 0.6rem 0.7rem;
+    border-radius: 8px;
+    background: var(--accent-soft);
+  }
+  .tilt input {
+    width: 100%;
   }
   textarea {
     resize: vertical;

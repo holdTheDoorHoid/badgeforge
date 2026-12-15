@@ -43,7 +43,116 @@ export const TIER_LABEL: Record<Tier, string> = {
   high: 'High security',
 }
 
+/**
+ * A visitor or temporary pass does a different job from a staff badge, so it is judged against
+ * a different list: is it unmistakable, does it expire, is someone responsible, does it come
+ * back. The reasons are in data/guidance.json with their sources.
+ */
+function ratePass(design: Design, kind: 'visitor' | 'temporary'): Rating {
+  const fs = design.features.map(featureById).filter((f): f is SecurityFeature => !!f)
+  const ts = design.techs.map(techById).filter((t): t is CredentialTech => !!t)
+  const electronic = ts.filter((t) => t.band !== 'none' && t.band !== 'magstripe' && t.band !== 'contact')
+  const front = design.sides.front.filter((e) => !e.hidden)
+  const els = [...front, ...design.sides.back.filter((e) => !e.hidden)]
+  const uses = (...keys: string[]) => els.some((el) => fieldsUsed(el).some((k) => keys.includes(k)))
+  const onFront = (...keys: string[]) => front.some((el) => fieldsUsed(el).some((k) => keys.includes(k)))
+  const hasPhoto = els.some((el) => el.type === 'photo' && !el.ghost)
+  const word = kind === 'visitor' ? 'VISITOR' : 'TEMPORARY'
+  const marked = front.some((el) => el.type === 'text' && el.size >= 12 && (fieldsUsed(el).includes('category') || /visitor|temporary|guest|contractor/i.test(el.text)))
+  const multiDay = uses('valid_to')
+  const person = kind === 'visitor' ? 'visitor' : 'holder'
+  // A reusable numbered pass carries no name and cannot carry a date; the sign-out sheet does that job.
+  const reusable = !uses('visitor_name', 'first_name', 'last_name', 'valid_date', 'valid_to', 'expires') && uses('badge_no', 'card_id')
+
+  const items: CheckItem[] = [
+    {
+      id: 'pass-marked',
+      title: `The word ${word} is printed large on the front`,
+      ok: marked,
+      why: 'The pass must be visibly different from a staff badge at a glance, and the word does not depend on colour vision.',
+      todo: `Add the word ${word} to the front in large letters.`,
+      step: 'layout',
+      weight: 8,
+    },
+    {
+      id: 'pass-dated',
+      title: 'The date it is valid for is printed on the front',
+      ok: onFront('valid_date', 'valid_to', 'expires'),
+      why: 'A pass that shows when it stops being valid cannot quietly be used again another day.',
+      todo: reusable
+        ? 'A reusable pass cannot show a date. Sign each one out against the visitor’s name and count them all back in at the end of the day, or switch to a dated pass.'
+        : 'Add the valid-on date (or the from and to dates) to the front.',
+      step: 'layout',
+      weight: 8,
+    },
+    {
+      id: 'pass-numbered',
+      title: 'Each pass carries a number',
+      ok: uses('badge_no', 'card_id'),
+      why: 'Numbered passes can be signed out and counted back in, so a missing one is noticed the same day.',
+      todo: 'Add a pass number.',
+      step: 'layout',
+      weight: 5,
+    },
+    {
+      id: 'pass-host',
+      title: kind === 'visitor' ? 'The host is named on the pass' : 'The pass says who issued it',
+      ok: kind === 'visitor' ? uses('host') : uses('issued_by', 'host', 'sponsor'),
+      why: `Anyone who finds the ${person} alone or in the wrong place knows whom to call.`,
+      todo: kind === 'visitor' ? 'Add the host field.' : 'Add the issued-by field.',
+      step: 'layout',
+      weight: 5,
+    },
+    {
+      id: 'pass-photo',
+      title: multiDay ? 'A pass valid for several days carries a photo' : 'A one-day pass may go without a photo',
+      ok: !multiDay || hasPhoto,
+      why: 'Over several days a pass can change hands. A photo ties it to one person.',
+      todo: 'Add a portrait, or issue a fresh one-day pass each day.',
+      step: 'layout',
+      weight: 4,
+    },
+    {
+      id: 'pass-no-doors',
+      title: 'The pass opens no doors on its own',
+      ok: electronic.length === 0,
+      why: `A ${person} should not have unescorted access. With no chip in the pass there is nothing to forget to switch off.`,
+      todo: 'If the pass must open doors, limit it to escorted areas in the door system and deactivate it when the visit ends.',
+      step: 'technology',
+      weight: 3,
+    },
+    {
+      id: 'overt',
+      title: 'One feature a home printer cannot copy',
+      ok: fs.length > 0,
+      why: 'A pass printed on plain stock can be imitated with any printer. One distinctive feature, such as a fine-line pattern or a numbered self-expiring label, stops the casual copy.',
+      todo: 'Add one security feature, or issue passes on pre-numbered stock.',
+      step: 'features',
+      weight: 3,
+    },
+  ]
+  const max = items.reduce((s, i) => s + i.weight, 0)
+  const got = items.reduce((s, i) => s + (i.ok ? i.weight : 0), 0)
+  const ok = (id: string) => items.find((i) => i.id === id)!.ok
+  let tier: Tier = 'minimal'
+  if (ok('pass-marked') && (ok('pass-dated') || reusable)) tier = 'basic'
+  if (tier === 'basic' && ok('pass-numbered') && ok('pass-host') && ok('pass-photo')) tier = 'enhanced'
+  if (tier === 'enhanced' && ok('pass-no-doors') && ok('overt')) tier = 'high'
+  const firstMissing = items.filter((i) => !i.ok).sort((a, b) => b.weight - a.weight)[0]
+  const headline =
+    tier === 'high'
+      ? `Does everything a ${kind} pass should: unmistakable, dated, numbered and tied to a named person.`
+      : tier === 'enhanced'
+        ? `A sound ${kind} pass. One or two additions would finish it.`
+        : tier === 'basic'
+          ? `Recognisable as a ${kind} pass and dated. It still needs a number and a named ${kind === 'visitor' ? 'host' : 'issuer'}.`
+          : `Not yet clearly a ${kind} pass, or not dated.`
+  if (tier === 'basic' && reusable) return { tier, score: Math.round((got / max) * 100), items, weakestTech: null, headline: 'A reusable numbered pass. It relies on the sign-out sheet for the date and the name, so count the passes back in every day.', next: firstMissing ? (firstMissing.todo ?? firstMissing.title) : null }
+  return { tier, score: Math.round((got / max) * 100), items, weakestTech: null, headline, next: firstMissing ? (firstMissing.todo ?? firstMissing.title) : null }
+}
+
 export function rate(design: Design): Rating {
+  if (design.kind === 'visitor' || design.kind === 'temporary') return ratePass(design, design.kind)
   const fs = design.features.map(featureById).filter((f): f is SecurityFeature => !!f)
   const ts = design.techs.map(techById).filter((t): t is CredentialTech => !!t)
   // Only technologies a door reader talks to count. A magnetic stripe or a contact-only chip is an
@@ -146,7 +255,7 @@ export function rate(design: Design): Rating {
     {
       id: 'expiry',
       title: 'An expiry date is printed on the front',
-      ok: usesField('expires'),
+      ok: usesField('expires') || usesField('valid_to'),
       why: 'An expiry date limits how long a lost or copied card stays plausible and forces a fresh photo.',
       todo: 'Add the expiry field to the front.',
       step: 'layout',

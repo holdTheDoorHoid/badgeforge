@@ -8,7 +8,7 @@ import type { Design, Element, SideId } from '../model/types'
 import { barcode, SYMBOLOGIES } from '../gen/barcode'
 import { fieldsUsed, fillTemplate, layoutText } from '../render/elements'
 import type { FontSet } from '../render/fonts'
-import { hexToRgb } from '../render/colour'
+import { contrast } from '../render/colour'
 import { featureAvailability, routeSpec } from './routes'
 
 export interface Issue {
@@ -42,21 +42,11 @@ export function bounds(el: Element): Box {
   return { x: el.x + el.w / 2 - w / 2, y: el.y + el.h / 2 - h / 2, w, h }
 }
 
-function luminance(hex: string): number {
-  const lin = (v: number) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
-  const [r, g, b] = hexToRgb(hex).map(lin)
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b
-}
-
-export function contrast(a: string, b: string): number {
-  const la = luminance(a)
-  const lb = luminance(b)
-  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)
-}
+export { contrast }
 
 /** Background elements may run to the edge; content elements must respect the safe area. */
 function isBackground(el: Element, w: number, h: number): boolean {
-  if (el.type === 'guilloche' || el.type === 'pattern' || el.type === 'hologram' || el.type === 'microtext') return true
+  if (el.type === 'guilloche' || el.type === 'pattern' || el.type === 'hologram' || el.type === 'microtext' || el.type === 'mark') return true
   if (el.layer === 'uv') return true
   if (el.type === 'shape') return true
   if (el.type === 'image') return el.w * el.h > 0.5 * w * h
@@ -283,8 +273,10 @@ export function lint(design: Design, fonts: FontSet | null): Issue[] {
   // --- Whole-design checks ------------------------------------------------------------------
   const front = design.sides.front
   const photo = mainPhoto as Element | null
+  // A day visitor pass or a temporary pass may reasonably carry no portrait.
+  const passKind = design.kind ?? 'staff'
   if (!photo) {
-    push('photo-missing', {})
+    if (passKind === 'staff' || passKind === 'contractor') push('photo-missing', {})
   } else {
     if (photo.w < 26 - 1e-6 || photo.h < 32 - 1e-6) {
       push('photo-min-size', {
@@ -300,8 +292,8 @@ export function lint(design: Design, fonts: FontSet | null): Issue[] {
   }
   const all = [...front, ...(design.card.sides === 2 ? design.sides.back : [])]
   const used = new Set(all.flatMap(fieldsUsed))
-  if (!used.has('expires')) push('expiry-missing', {})
-  if (!used.has('card_id')) push('serial-missing', {})
+  if (!['expires', 'valid_date', 'valid_to'].some((k) => used.has(k))) push('expiry-missing', {})
+  if (!used.has('card_id') && !used.has('badge_no')) push('serial-missing', {})
   if (fontsUsed.size > 2) push('typefaces', { message: `The design uses ${fontsUsed.size} typefaces. Two is the most a card can carry before it looks cluttered.` })
 
   // Layers the chosen route cannot print.

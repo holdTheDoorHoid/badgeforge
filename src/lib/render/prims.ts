@@ -15,6 +15,10 @@ export type ExportLayer =
   | 'UV-Yellow'
   | 'UV-Red'
   | 'Hologram'
+  | 'Holo-Background'
+  | 'Holo-Image-A'
+  | 'Holo-Image-B'
+  | 'Holo-Microtext'
   | 'Technical'
   | 'Placeholder'
 
@@ -40,6 +44,10 @@ export const LAYERS: LayerInfo[] = [
   { id: 'UV-Yellow', label: 'UV ink, yellow', instruction: 'Print in invisible ink that fluoresces yellow under 365 nm UV light.', spot: 'UV-Yellow', preview: '#ffe94d', alt: [0, 0.05, 0.8, 0], printing: true },
   { id: 'UV-Red', label: 'UV ink, red', instruction: 'Print in invisible ink that fluoresces red under 365 nm UV light.', spot: 'UV-Red', preview: '#ff5a4d', alt: [0, 0.75, 0.7, 0], printing: true },
   { id: 'Hologram', label: 'Hologram / foil position', instruction: 'Position and outline of the hologram or foil. The image itself is described in the specification sheet.', spot: 'Hologram', preview: '#b9c4d6', alt: [0.2, 0.1, 0, 0.2], printing: true },
+  { id: 'Holo-Background', label: 'Hologram artwork: background', instruction: 'Background pattern of the custom hologram. Not printed: artwork for the hologram maker, with the optical effect given in the hologram brief.', spot: 'Holo-Background', preview: '#2f9bd6', alt: [0.75, 0.2, 0, 0], printing: true },
+  { id: 'Holo-Image-A', label: 'Hologram artwork: main image', instruction: 'Main image of the custom hologram (seen at the first viewing angle). Artwork for the hologram maker; see the hologram brief.', spot: 'Holo-Image-A', preview: '#d6308f', alt: [0, 0.85, 0.1, 0], printing: true },
+  { id: 'Holo-Image-B', label: 'Hologram artwork: second image', instruction: 'Image that replaces the main image when the card is tilted (second channel). Artwork for the hologram maker; see the hologram brief.', spot: 'Holo-Image-B', preview: '#2fb36a', alt: [0.75, 0, 0.8, 0], printing: true },
+  { id: 'Holo-Microtext', label: 'Hologram artwork: microtext', instruction: 'Very small lettering inside the custom hologram. Artwork for the hologram maker; see the hologram brief.', spot: 'Holo-Microtext', preview: '#6b4fd6', alt: [0.6, 0.7, 0, 0], printing: true },
   { id: 'Technical', label: 'Technical (do not print)', instruction: 'Cut line, bleed, safe area and keep-out zones. For reference only. Do not print.', spot: 'Technical', preview: '#e6007e', alt: [0, 1, 0, 0], printing: false },
   { id: 'Placeholder', label: 'Variable data sample', instruction: 'Sample personal data showing where each person\'s name and photo go. Replace per card.', spot: null, preview: '#000000', alt: [0, 0, 0, 1], printing: true },
 ]
@@ -94,3 +102,6 @@ export function rng(seed: number) {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296
   }
 }
+
+/** The hologram position and every layer of hologram artwork. */
+export const isHolo = (l: ExportLayer) => l.startsWith('Holo')

@@ -51,10 +51,37 @@ each special ink lands on its own plate.
 - `lint.ts` runs the layout checks; each check refers to a rule in
   `layout-rules.json` that gives the reason and source
 
+## The checking playbook
+
+`src/lib/export/checks.ts` walks the design and returns a list of check
+points: what to look at, where it is on the card in millimetres, how to check
+it, what a genuine card shows and what gives a copy away. A check is marked
+`restricted` when it only works while few people know it (a deliberate error,
+a secret mark, a hidden image).
+
+`src/lib/export/playbook.ts` turns that list into a PDF. Text is real text in
+a standard font. Card pictures are small vector PDFs made by the same PDF
+writer as the print files and embedded once each; an enlarged detail is the
+same picture drawn larger inside a clipping box. The guard edition is drawn
+from a copy of the design with every restricted element removed, so the file
+cannot leak them. General advice comes from `guidance.json`, and the sources
+of every item used are printed at the back.
+
+## Holograms
+
+A hologram element may carry a design (`HoloArt`). `src/lib/gen/hologram.ts`
+generates its parts as outlines, and each part is drawn on its own export
+layer (`Holo-Background`, `Holo-Image-A`, `Holo-Image-B`, `Holo-Microtext`),
+which the press PDF writes as separate spot colours. On screen the layers are
+filled with a foil-like gradient that shifts with a tilt value, and the second
+image replaces the first past the halfway point.
+
 ## State and privacy
 
 `src/lib/state.svelte.ts` holds one application state object with undo and
-redo. The design is saved to `localStorage`. People and photos are held in
+redo. Designs are saved to `localStorage`, one key per design plus an index,
+and the brand kit is remembered separately so a new design starts in the same
+brand. People and photos are held in
 memory only and never saved or sent anywhere. There is no analytics and no
 network request after the page has loaded.
 

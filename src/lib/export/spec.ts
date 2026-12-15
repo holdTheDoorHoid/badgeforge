@@ -6,6 +6,7 @@ import type { Issue } from '../engine/lint'
 import { formatMoney, type Estimate } from '../engine/pricing'
 import { MATERIAL_LABEL, type RouteSpec } from '../engine/routes'
 import { TIER_LABEL, type Rating } from '../engine/security'
+import { holoBrief } from '../gen/hologram'
 import { CR80, cardSize, mmToIn } from '../model/card'
 import type { Design, Element, SideId } from '../model/types'
 import { exportLayer, fieldsUsed, isVariable } from '../render/elements'
@@ -137,7 +138,12 @@ export function specMarkdown(input: SpecInput): string {
       p('### Briefs for supplier-originated features')
       for (const { el, side } of briefs) {
         if (el.type !== 'hologram') continue
-        p(`**${el.name}** (${side}, ${where(el)}, ${el.shape === 'full-face' ? 'film over the whole face' : el.shape === 'ellipse' ? 'round patch' : 'rectangular patch'})`, el.brief.trim() || '_No brief written yet. Describe the image, any movement or colour change when tilted, hidden text, and whether a stock design is acceptable._')
+        const head = `**${el.name}** (${side}, ${where(el)}, ${el.shape === 'full-face' ? 'film over the whole face' : el.shape === 'ellipse' ? 'round patch' : 'rectangular patch'})`
+        if (el.art) {
+          p(head, 'Custom design. The layered artwork is in the `hologram` folder of the package.')
+          p(holoBrief(el).map((l) => `- ${l}`).join('\n'))
+          if (el.brief.trim()) p(`Other notes: ${el.brief.trim()}`)
+        } else p(head, el.brief.trim() || '_No brief written yet. Describe the image, any movement or colour change when tilted, hidden text, and whether a stock design is acceptable._')
       }
       p(
         'Ask the supplier for: origination cost and who owns the master; minimum order; lead time; a proof before production; and written confirmation that the design is exclusive to this organisation.',
@@ -205,7 +211,9 @@ function detailOf(el: Element): string {
     case 'pattern':
       return `${el.style}, pitch ${el.pitch} mm, line width ${el.strokeW} mm`
     case 'hologram':
-      return el.shape
+      return el.art ? `${el.shape}, custom design (see the hologram brief)` : el.shape
+    case 'mark':
+      return `secret mark: ${el.style === 'letter' ? `letter “${el.char}”` : el.style}, ${Math.max(el.w, el.h).toFixed(2)} mm, ${el.color}. Reproduce exactly; do not clean up.`
     case 'shape':
       return el.fill2 ? `blend ${el.fill} to ${el.fill2}` : (el.fill ?? '')
     default:

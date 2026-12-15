@@ -3,9 +3,10 @@
   import Canvas from '../editor/Canvas.svelte'
   import Inspector from '../editor/Inspector.svelte'
   import { cardSize } from '../model/card'
-  import { barcodeEl, guillocheEl, hologramEl, microtextEl, newId, patternEl, photo, shape, text, type GeneratorKind } from '../model/templates'
+  import { barcodeEl, defaultHoloArt, guillocheEl, hologramEl, markEl, microtextEl, newId, patternEl, photo, shape, text, type GeneratorKind } from '../model/templates'
   import type { Asset, Element, ImageEl } from '../model/types'
   import { app } from '../state.svelte'
+  import BrandPanel from '../ui/BrandPanel.svelte'
   import Explain from '../ui/Explain.svelte'
   import Summary from '../ui/Summary.svelte'
 
@@ -38,7 +39,14 @@
       app.addElement(el)
       return
     }
-    app.addElement(make())
+    const el = make()
+    if (el.type === 'mark') {
+      // A secret mark is one form of the "deliberate error" feature; record it so the rating,
+      // the specification and the playbook all know about it.
+      if (!app.hasFeature('deliberate-error')) app.addFeature('deliberate-error', false)
+      el.feature = 'deliberate-error'
+    }
+    app.addElement(el)
   }
 
   const cx = (w: number) => (size.w - w) / 2
@@ -65,7 +73,8 @@
         { label: 'Anti-copy pattern', hint: 'Hidden word shows on photocopies', generator: 'pattern', make: () => patternEl('Anti-copy pattern', cx(40), cy(12), 40, 12) },
         { label: 'UV ink text', hint: 'Invisible until lit with a UV lamp', generator: 'uv', make: () => ({ ...text('UV text', cx(40), cy(10), 40, 10, 'GENUINE', { weight: 700, size: 20, align: 'center', color: '#000000' }), layer: 'uv', uvInk: 'UV-Yellow' }) },
         { label: 'Ghost image', hint: 'Faded second portrait', generator: 'ghost', make: () => photo('Ghost image', cx(13), cy(16.5), 13, 16.5, { ghost: true, shape: 'rect' }) },
-        { label: 'Hologram position', hint: 'Marks where the supplier applies it', generator: 'hologram', make: () => hologramEl('Hologram', cx(13), cy(13), 13, 13) },
+        { label: 'Hologram', hint: 'Design your own, or mark where a stock one goes', generator: 'hologram', make: () => hologramEl('Hologram', cx(16), cy(16), 16, 16, { art: defaultHoloArt() }) },
+        { label: 'Secret mark', hint: 'A tiny deliberate flaw at an exact spot', make: () => markEl('Secret mark', cx(0.35), cy(0.35)) },
       ],
     },
   ]
@@ -107,7 +116,7 @@
     }
   }
 
-  const TYPE_LABEL: Record<Element['type'], string> = { text: 'Text', photo: 'Portrait', image: 'Image', shape: 'Shape', barcode: 'Code', guilloche: 'Guilloche', microtext: 'Microtext', pattern: 'Pattern', hologram: 'Hologram' }
+  const TYPE_LABEL: Record<Element['type'], string> = { text: 'Text', photo: 'Portrait', image: 'Image', shape: 'Shape', barcode: 'Code', guilloche: 'Guilloche', microtext: 'Microtext', pattern: 'Pattern', hologram: 'Hologram', mark: 'Secret mark' }
 </script>
 
 <div class="stack">
@@ -225,28 +234,10 @@
       {:else}
         <h2>Nothing selected</h2>
         <p class="small muted">Click an item on the card or in the list to change it. Use <strong>Add</strong> for text, a portrait, shapes, codes and security artwork.</p>
-        <fieldset class="swatch">
-          <legend class="label">Brand colour</legend>
-          <div class="row">
-            <input
-              type="color"
-              value={app.design.swatches[0]?.hex ?? '#1f4e8c'}
-              onchange={(e) => {
-                const from = app.design.swatches[0]?.hex
-                const to = e.currentTarget.value
-                for (const s of ['front', 'back'] as const) for (const el of app.design.sides[s]) if (el.type === 'shape' && el.fill === from) el.fill = to
-                app.design.swatches[0] = { name: 'Brand', hex: to, pantone: app.design.swatches[0]?.pantone }
-                app.commit()
-              }}
-              aria-label="Brand colour"
-            />
-            <label class="field grow">
-              <span class="sr-only">Pantone reference</span>
-              <input type="text" placeholder="Pantone reference, if you have one" value={app.design.swatches[0]?.pantone ?? ''} onchange={(e) => ((app.design.swatches[0] = { ...app.design.swatches[0], pantone: e.currentTarget.value || undefined }), app.commit())} />
-            </label>
-          </div>
-          <p class="tiny muted">Changes every block in the current brand colour. Screens cannot show print colour exactly; a Pantone reference tells the manufacturer what to match.</p>
-        </fieldset>
+        <div class="swatch">
+          <p class="label">Brand</p>
+          <BrandPanel compact />
+        </div>
       {/if}
     </section>
   </div>

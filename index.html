@@ -5,6 +5,13 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>badgeforge: design a secure ID badge</title>
+    <script>
+      // Apply a chosen light or dark theme before the page paints, so it never flashes.
+      try {
+        var t = JSON.parse(localStorage.getItem('badgeforge.prefs.v1') || '{}').theme
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
     <meta name="description" content="Free, open-source tool that walks you through designing a secure staff ID badge and exports print-ready files for card printers and manufacturers." />
   </head>
   <body>

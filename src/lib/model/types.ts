@@ -286,7 +286,43 @@ interface ElBase {
   hidden?: boolean
   /** Id of the security feature this element was added for; removed with the feature. */
   feature?: string
+  /** Brand colour this element follows. Changing the brand kit recolours it. */
+  tint?: Tint
+  /** Brand colour for the element's second colour (blend end, alternate guilloche curve). */
+  tint2?: Tint
+  /** `org` text shows the organisation name; a `logo` image shows the brand logo. */
+  role?: 'org' | 'logo'
+  /** Position used when the brand has no logo (the main position assumes one). Swapped by the brand kit. */
+  alt?: { x: number; y: number; w: number; h: number; size?: number; align?: 'left' | 'center' | 'right' }
 }
+
+/** Colours derived from the brand kit. `on-*` is a readable text colour for that background. */
+export type Tint =
+  | 'primary'
+  | 'secondary'
+  | 'accent'
+  | 'on-primary'
+  | 'on-secondary'
+  | 'on-accent'
+  | 'primary-soft'
+  | 'secondary-soft'
+  | 'primary-pale'
+  | 'secondary-pale'
+
+/** What the organisation looks like: the answers a brand guide would give. */
+export interface BrandKit {
+  org: string
+  primary: string
+  secondary: string
+  accent: string
+  /** Print references for the three colours, for the specification sheet. */
+  pantone?: { primary?: string; secondary?: string; accent?: string }
+  font: FontId
+  /** Asset id of the logo, if one has been uploaded. */
+  logo?: string
+}
+
+export type BadgeKind = 'staff' | 'contractor' | 'visitor' | 'temporary'
 
 export type FontId = 'inter' | 'atkinson' | 'source-sans' | 'public-sans' | 'plex-mono'
 
@@ -371,6 +407,8 @@ export interface MicrotextEl extends ElBase {
   color: string
   /** Deliberate misspelling inserted once, as a covert check. Empty for none. */
   deliberateError: string
+  /** Which repeat carries the error, counting from 1. Left out or 0: about a third of the way along. */
+  errorAt?: number
 }
 
 export interface PatternEl extends ElBase {
@@ -386,11 +424,59 @@ export interface PatternEl extends ElBase {
   seed: number
 }
 
+/** How a part of a hologram behaves when the card is tilted. */
+export type HoloEffect = 'rainbow' | 'colour-switch' | 'kinetic' | 'depth' | 'white'
+
+/**
+ * The artwork of a custom hologram, drawn here and handed to the supplier as layered vector
+ * files. Each part is a separate layer because a hologram maker assigns one optical effect per
+ * layer of the artwork.
+ */
+export interface HoloArt {
+  /** Mirror-like metal, or a clear film that lets the print beneath show through. */
+  finish: 'metallised' | 'transparent'
+  background: 'none' | 'rays' | 'rings' | 'guilloche' | 'wallpaper'
+  backgroundEffect: HoloEffect
+  /** Word repeated across the background when `background` is `wallpaper`. */
+  wallpaperText: string
+  motif: 'none' | 'text' | 'logo' | 'shield' | 'star' | 'tick' | 'lock' | 'key'
+  motifText: string
+  motifEffect: HoloEffect
+  /** Second image that replaces the motif when the card is tilted the other way. Empty for none. */
+  flipText: string
+  /** Text set in a ring (or frame) of very small letters round the edge. Empty for none. */
+  ringText: string
+  ringHeightMm: number
+  /** One misspelt copy in the ring, as a covert check. */
+  ringError: string
+  /** Text too small to read with a loupe; described to the supplier, not drawn. */
+  nanotext: string
+  /** Hidden image only visible with a laser pointer or a special viewer; described, not drawn. */
+  covert: string
+  seed: number
+}
+
 export interface HologramEl extends ElBase {
   type: 'hologram'
   shape: 'rect' | 'ellipse' | 'full-face'
   /** What the supplier should originate or which stock design to use. */
   brief: string
+  /** Set when the hologram has been designed here rather than only described. */
+  art?: HoloArt
+}
+
+/**
+ * A deliberate, tiny mark at an exact spot: a covert check known only to the issuer. It looks
+ * like a printing flaw to anyone who has not been told about it.
+ */
+export interface MarkEl extends ElBase {
+  type: 'mark'
+  style: 'dot' | 'gap' | 'letter'
+  /** The character for style `letter`. */
+  char: string
+  color: string
+  /** What the checker is told to look for. Printed only in the supervisor playbook. */
+  note: string
 }
 
 export type Element =
@@ -403,6 +489,7 @@ export type Element =
   | MicrotextEl
   | PatternEl
   | HologramEl
+  | MarkEl
 
 export interface Asset {
   id: string
@@ -435,6 +522,11 @@ export interface CardSpec {
 export interface Design {
   schema: 1
   name: string
+  /** Who the badge is for. Changes the checklist and the guidance. Left out means staff. */
+  kind?: BadgeKind
+  /** Id of the starting template, for reference. */
+  template?: string
+  brand?: BrandKit
   route: Route
   /** Number of cards to order or print; drives pricing. */
   quantity: number

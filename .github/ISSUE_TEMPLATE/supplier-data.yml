@@ -1,0 +1,119 @@
+name: "Supplier or printer data: add or correct"
+description: Add or correct what badgeforge says about a card supplier, a print bureau or a desktop card printer.
+title: "[data] "
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. badgeforge shows organisations which suppliers and printers can make their staff badge, from the datasets in `src/lib/data/`. A listing is free and never depends on a commercial relationship.
+
+        **This issue is public.** Do not include prices or documents you were given in confidence, or anyone's personal contact details. Every fact in the datasets needs a source, so a link to a public page helps most. Fill in only the parts you know: everything except the first few fields is optional.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this about?
+      options:
+        - Card manufacturer
+        - Online print bureau
+        - High-security manufacturer
+        - Desktop card printer (one model)
+        - Desktop card printer brand (several models)
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Supplier, or printer brand and model
+      placeholder: Example Cards Ltd, or Example Brand X100
+    validations:
+      required: true
+  - type: input
+    id: record
+    attributes:
+      label: Record id, if there is already an entry
+      description: The `id` in `manufacturers.json` or `printers.json`. Leave empty for a new entry.
+      placeholder: example-cards
+  - type: input
+    id: website
+    attributes:
+      label: Website
+      description: The page an organisation should use to enquire.
+      placeholder: https://
+  - type: dropdown
+    id: relationship
+    attributes:
+      label: How do you know this?
+      options:
+        - I work for this supplier or printer maker
+        - I am a reseller or partner of theirs
+        - I am a customer
+        - I read it on a public page
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should be added or corrected?
+      description: In a sentence or two. Say what the tool shows now, if it is wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: artwork
+    attributes:
+      label: Artwork requirements (card suppliers)
+      description: File formats, colour mode (CMYK, RGB or either), resolution, bleed and safe margin in mm, smallest font size, thinnest line, whether fonts must be outlined, and the address of a specification or template.
+  - type: textarea
+    id: offer
+    attributes:
+      label: Card bodies and credential technologies (card suppliers)
+      description: For example PVC, composite, PETG, polycarbonate, recycled. Chips, proximity cards, magnetic stripe.
+  - type: textarea
+    id: features
+    attributes:
+      label: Security features offered (card suppliers)
+      description: Names only, for example UV ink, guilloche, microtext, foil, holograms, laser engraving. Say whether this is the full list. Please do not describe how a feature is made.
+  - type: input
+    id: moq
+    attributes:
+      label: Minimum order
+      placeholder: 100 cards
+  - type: input
+    id: lead-time
+    attributes:
+      label: Lead time
+      description: Shortest and longest, and what starts the clock.
+      placeholder: 5 to 10 working days from proof approval
+  - type: textarea
+    id: prices
+    attributes:
+      label: Indicative prices
+      description: Public or publishable figures only. Give the quantity (for example 100, 500, 1,000, 5,000, 10,000 cards), the currency, the date, and whether tax is included. Setup or origination costs for a custom hologram, UV artwork or guilloche go here too.
+  - type: textarea
+    id: printer
+    attributes:
+      label: Printer details (printers)
+      description: For each model, any of these. Resolution in dpi, unprintable edge margin in mm, driver canvas size in pixels, UV or fluorescent panel options, lamination and custom holographic overlaminate options with minimum orders, list price, ribbon yields and prices, and whether the model is still on sale.
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Links to the public pages, datasheets or price lists that support the above. If there is no public page and you speak for the company, say so here and give your role (not your name), so the entry can be cited as a supplier statement with today's date.
+    validations:
+      required: true
+  - type: dropdown
+    id: price-publication
+    attributes:
+      label: If you gave prices, how may they be shown?
+      options:
+        - Not applicable, no prices given
+        - With the supplier's name and the date
+        - Only as part of an unnamed range for this kind of supplier
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I confirm that I may share this information publicly, that it contains nothing confidential, and that it may be published in the badgeforge datasets under CC BY 4.0.
+          required: true

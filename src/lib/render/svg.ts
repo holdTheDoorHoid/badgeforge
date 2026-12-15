@@ -22,7 +22,34 @@ export interface SvgOpts {
   id?: string
   /** Draw everything in black, for single-ink (K panel) images. */
   mono?: boolean
+  /**
+   * How hologram artwork is drawn: `shine` imitates foil (the default), `flat` gives each layer
+   * its own solid colour, as in the files for the hologram maker.
+   */
+  holo?: 'shine' | 'flat'
+  /** Viewing angle for `shine`, 0 to 1. Shifts the colours; past the middle the second image shows. */
+  tilt?: number
 }
+
+// Foil colours, cycled along the gradient. Starting further along the list imitates a tilt.
+const FOIL = ['#9fb4ff', '#8ff0c0', '#fff08a', '#ff9ccb', '#b59cff', '#8fd8ff']
+const FOIL_DEEP = ['#2a5bd7', '#0e9f6e', '#c98a00', '#d6308f', '#6b3fd6', '#1d8fc2']
+
+function foilGradient(id: string, palette: string[], tilt: number, angle: number): string {
+  const n = palette.length
+  const shift = tilt * n
+  const stops: string[] = []
+  for (let i = 0; i <= n; i++) {
+    const f = (i + shift) % n
+    const a = palette[Math.floor(f) % n]
+    stops.push(`<stop offset="${n4(i / n)}" stop-color="${a}"/>`)
+  }
+  const r = ((angle + tilt * 90) * Math.PI) / 180
+  const x = Math.cos(r) / 2
+  const y = Math.sin(r) / 2
+  return `<linearGradient id="${id}" x1="${n4(0.5 - x)}" y1="${n4(0.5 - y)}" x2="${n4(0.5 + x)}" y2="${n4(0.5 + y)}">${stops.join('')}</linearGradient>`
+}
+const n4 = (v: number) => +v.toFixed(4)
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 const n = (v: number) => +v.toFixed(4)
@@ -35,10 +62,20 @@ export function primsToSvg(prims: Prim[], opts: SvgOpts = {}): string {
   let seq = 0
   let needGrey = false
   let needHolo = false
+  const shine = (opts.holo ?? 'shine') === 'shine' && spotMode === 'preview' && !opts.mono
+  const tilt = Math.min(1, Math.max(0, opts.tilt ?? 0.25))
+  // The second image replaces the first past the middle of the tilt, if the design has one.
+  const hasB = prims.some((p) => p.layer === 'Holo-Image-B')
+  const showB = hasB && tilt >= 0.5
+  const holoFill: Partial<Record<ExportLayer, string>> = { 'Holo-Background': `${id}-hb`, 'Holo-Image-A': `${id}-hi`, 'Holo-Image-B': `${id}-hi`, 'Holo-Microtext': `${id}-hm` }
+  let needHoloArt = false
 
   for (const p of prims) {
     if (opts.layers && !opts.layers(p.layer)) continue
+    if (shine && ((p.layer === 'Holo-Image-B' && !showB) || (p.layer === 'Holo-Image-A' && showB))) continue
     const info = layerInfo(p.layer)
+    const foil = shine ? holoFill[p.layer] : undefined
+    if (foil) needHoloArt = true
     const isUv = p.layer.startsWith('UV-')
     let opacity = p.opacity ?? 1
     const colour = (hex: string | undefined): string | undefined => {
@@ -79,16 +116,17 @@ export function primsToSvg(prims: Prim[], opts: SvgOpts = {}): string {
       fill = '#000000'
     } else if (p.fill !== undefined) {
       fill = colour(p.fill)!
-      if (p.layer === 'Hologram' && spotMode === 'preview') {
+      if (p.layer === 'Hologram' && spotMode === 'preview' && shine) {
         needHolo = true
         fill = `url(#${id}-holo)`
         opacity *= 0.8
       }
+      if (foil) fill = `url(#${foil})`
     }
     let a = ` d="${segsToD(p.segs)}" fill="${fill}"`
     if (p.evenOdd) a += ' fill-rule="evenodd"'
     if (p.stroke !== undefined && p.strokeW) {
-      a += ` stroke="${colour(p.stroke)}" stroke-width="${n(p.strokeW)}" stroke-linecap="round" stroke-linejoin="round"`
+      a += ` stroke="${foil ? `url(#${foil})` : colour(p.stroke)}" stroke-width="${n(p.strokeW)}" stroke-linecap="round" stroke-linejoin="round"`
       if (p.dash) a += ` stroke-dasharray="${p.dash.map(n).join(' ')}"`
     }
     if (opacity < 1) a += ` opacity="${n(opacity)}"`
@@ -98,7 +136,10 @@ export function primsToSvg(prims: Prim[], opts: SvgOpts = {}): string {
 
   if (needGrey) defs += `<filter id="${id}-grey"><feColorMatrix type="saturate" values="0"/></filter>`
   if (needHolo) {
-    defs += `<linearGradient id="${id}-holo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9d6ff"/><stop offset=".25" stop-color="#d9f7e6"/><stop offset=".5" stop-color="#fff3c4"/><stop offset=".75" stop-color="#ffd1e8"/><stop offset="1" stop-color="#cfd8ff"/></linearGradient>`
+    defs += foilGradient(`${id}-holo`, ['#c9d6ff', '#d9f7e6', '#fff3c4', '#ffd1e8', '#cfd8ff', '#e3d6ff'], tilt, 45)
+  }
+  if (needHoloArt) {
+    defs += foilGradient(`${id}-hb`, FOIL, tilt, 20) + foilGradient(`${id}-hi`, FOIL_DEEP, 1 - tilt, 110) + `<linearGradient id="${id}-hm"><stop offset="0" stop-color="#4a5a86"/><stop offset="1" stop-color="#6b4f8c"/></linearGradient>`
   }
   if (spotMode === 'glow') {
     defs += `<filter id="${id}-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="0.35" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`

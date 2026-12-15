@@ -39,6 +39,25 @@ Design principles:
   finished cards
 - Transparent security checklist and sourced cost estimate
 
+Added in version 0.2:
+
+- A library of designs in the browser, with a menu to switch, rename,
+  duplicate, clear and delete them
+- Brand kit: organisation name, three colours with Pantone references,
+  typeface and an uploaded logo, applied to every template
+- Template gallery: five staff layouts, contractor, three visitor passes and a
+  temporary pass, each drawn as a sample card in the user's brand
+- Visitor and temporary passes rated against their own checklist, with sourced
+  good-practice notes
+- Hologram designer, with layered artwork and a brief in the manufacturer
+  package
+- Covert checks: a chosen misspelt copy in microtext or hologram text, and
+  secret marks
+- Checking playbook PDF in guard and supervisor editions
+- Light and dark colour themes with a switch
+- A supplier outreach pack in `docs/outreach/` (drafts only; nothing has been
+  sent)
+
 ## Known gaps
 
 These are stated in the interface or the README where they affect a user.
@@ -72,11 +91,12 @@ Roughly in order of value to users:
 4. Supplier-specific export presets: guides inside or outside the press file,
    crop marks on or off, uneven bleeds.
 5. A PDF/X-4 output intent, or an optional preflight step.
-6. A printable "how to check this badge" sheet for guards and reception staff,
-   built from the features chosen.
-7. Visitor and contractor badge templates with time-limited designs.
-8. Other card sizes and a second language.
-9. A dated data-refresh routine: recheck every source and price on a schedule
+6. Work through the supplier outreach plan in `docs/outreach/`, record the
+   replies in the datasets, and fix the inconsistent records the plan lists.
+7. Have a hologram maker review the layered hologram artwork and brief.
+8. Self-expiring paper visitor badges and adhesive label sizes as card types.
+9. Other card sizes and a second language.
+10. A dated data-refresh routine: recheck every source and price on a schedule
    and show the age of each record.
 
 ## Hosting

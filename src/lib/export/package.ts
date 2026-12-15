@@ -17,10 +17,12 @@ import type { RouteSpec } from '../engine/routes'
 import type { Rating } from '../engine/security'
 import { cardSize } from '../model/card'
 import type { Design, PersonRecord, SideId } from '../model/types'
-import { lookupPhoto, sidePrims, technicalPrims, type PhotoSource, type RenderCtx } from '../render/elements'
+import { holoBrief, hologramParts } from '../gen/hologram'
+import { holoPrims, lookupPhoto, sidePrims, technicalPrims, type PhotoSource, type RenderCtx } from '../render/elements'
+import { scale, transformSegs } from '../render/path'
 import type { FontSet } from '../render/fonts'
 import { buildPdf, type PdfPage } from '../render/pdf'
-import type { ExportLayer, Prim } from '../render/prims'
+import { isHolo, type ExportLayer, type Prim } from '../render/prims'
 import { svgDocument } from '../render/svg'
 import { resolveImage, svgToPng } from './raster'
 import { specHtml, specMarkdown } from './spec'
@@ -93,7 +95,7 @@ export async function manufacturerPackage(input: PackageInput): Promise<{ name: 
 
   say('Writing SVG and proof images')
   for (const side of sidesOf(d)) {
-    put(`artwork/${name}-${side}.svg`, svgDocument(prims[side], { w, h, bleedMm: bleed, id: side, layers: PRINTING, uvOpacity: 1 }), `Vector artwork for the ${side}, for suppliers who prefer SVG or want to open it in a drawing program.`)
+    put(`artwork/${name}-${side}.svg`, svgDocument(prims[side], { w, h, bleedMm: bleed, id: side, layers: PRINTING, uvOpacity: 1, holo: 'flat' }), `Vector artwork for the ${side}, for suppliers who prefer SVG or want to open it in a drawing program.`)
     const px = pixelSize(d, 300)
     put(
       `proofs/${name}-${side}-proof.png`,
@@ -107,6 +109,33 @@ export async function manufacturerPackage(input: PackageInput): Promise<{ name: 
         '</svg>'
       put(`proofs/${name}-${side}-uv-proof.png`, await svgToPng(uv, px.w, px.h, '#12092b'), `Simulation of the ${side} under a 365 nm ultraviolet lamp.`)
     }
+  }
+
+  // Custom holograms: the artwork for the hologram maker, enlarged, one layer per part.
+  const holos = sidesOf(d).flatMap((side) => d.sides[side].filter((e) => e.type === 'hologram' && !e.hidden && e.art).map((el) => ({ side, el })))
+  if (holos.length) say('Writing the hologram artwork')
+  for (const [i, { side, el }] of holos.entries()) {
+    if (el.type !== 'hologram') continue
+    const S = el.shape === 'full-face' ? 2 : 10
+    const m = scale(S)
+    const big: Prim[] = holoPrims(el, ctx).map((p) =>
+      p.t === 'image'
+        ? { ...p, m: [p.m[0] * S, p.m[1] * S, p.m[2] * S, p.m[3] * S, p.m[4] * S, p.m[5] * S] }
+        : { ...p, segs: transformSegs(p.segs, m), strokeW: p.strokeW ? p.strokeW * S : p.strokeW },
+    )
+    const tag = `${name}-hologram${holos.length > 1 ? `-${i + 1}` : ''}`
+    put(
+      `hologram/${tag}-artwork-${S}x.pdf`,
+      await buildPdf({ title: `${d.name}: hologram artwork (${S}× size)`, pages: [{ w: el.w * S, h: el.h * S, bleedMm: 0, prims: big }], colour: 'cmyk', image: resolveImage }),
+      `Artwork for the custom hologram on the ${side}, drawn at ${S} times its real size (${el.w.toFixed(1)} × ${el.h.toFixed(1)} mm). Each part is on its own named layer and in its own spot colour: foil outline, background, main image, second image and microtext. For the hologram maker, with the brief.`,
+    )
+    put(`hologram/${tag}-artwork-${S}x.svg`, svgDocument(big, { w: el.w * S, h: el.h * S, id: `h${i}`, holo: 'flat' }), 'The same hologram artwork as SVG, one colour per layer, for makers who prefer to open it in a drawing program.')
+    const parts = hologramParts(input.fonts, el.art!, el.w, el.h, el.shape, d.brand?.font ?? 'inter')
+    put(
+      `hologram/${tag}-brief.txt`,
+      [`Hologram brief: ${d.name}`, `Position: ${side} of the card, ${el.x.toFixed(1)} mm from the left edge and ${el.y.toFixed(1)} mm from the top edge.`, '', ...holoBrief(el, parts).map((l) => `- ${l}`), '', 'The artwork shows the design intent. Please redraw fine detail to suit your process and send a proof before making the master.', ''].join('\n'),
+      'What each layer of the hologram artwork is and the optical effect wanted for it. Send it with the artwork when asking for a quotation.',
+    )
   }
 
   put('data/people-template.csv', csvTemplate(d), 'Column layout for the list of cardholders, with one example row. Fill in one row per card.')
@@ -141,7 +170,7 @@ export async function printerPackage(input: PackageInput, opts: { batch: boolean
   say('Rendering template images')
   for (const side of sidesOf(d)) {
     const prims = sidePrims(side, ctx)
-    const vis = (l: ExportLayer) => !isUv(l) && l !== 'Technical' && l !== 'Hologram'
+    const vis = (l: ExportLayer) => !isUv(l) && l !== 'Technical' && l !== 'Hologram' && !isHolo(l)
     put(
       `template/${name}-${side}-${dpi}dpi.png`,
       await svgToPng(svgDocument(prims, { w, h, id: side, layers: vis, background: '#ffffff' }), px.w, px.h),
@@ -166,7 +195,7 @@ export async function printerPackage(input: PackageInput, opts: { batch: boolean
   say('Writing the print-at-size PDF')
   const pdfPages = (record?: PersonRecord): PdfPage[] => {
     const c = ctxFor(input, record)
-    return sidesOf(d).map((side) => ({ w, h, bleedMm: 0, prims: sidePrims(side, c).filter((p) => !isUv(p.layer) && p.layer !== 'Technical' && p.layer !== 'Hologram') }))
+    return sidesOf(d).map((side) => ({ w, h, bleedMm: 0, prims: sidePrims(side, c).filter((p) => !isUv(p.layer) && p.layer !== 'Technical' && p.layer !== 'Hologram' && !isHolo(p.layer)) }))
   }
   put(
     `template/${name}-sample.pdf`,

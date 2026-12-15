@@ -1,0 +1,785 @@
+[
+ {
+  "id": "routine-person",
+  "group": "routine",
+  "title": "Person",
+  "text": "Start with the person, not the card. Is the pass being worn where you can see it, is it the right kind of pass for this place and time, and does the face match the photo?",
+  "sources": [
+   {
+    "title": "Pre-employment screening: document verification, edition 4 (NPSA, archived copy)",
+    "url": "https://web.archive.org/web/20250427135711id_/https://www.npsa.gov.uk/system/files/documents/pre-employment-screening-guidance-doc-verification-edition-4_0.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "FIPS 201-3, Personal Identity Verification of Federal Employees and Contractors (NIST, 2022)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.201-3.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "routine-feel",
+  "group": "routine",
+  "title": "Feel",
+  "text": "Take the card in your hand. Run a thumb over the photo and the edges. A genuine card is one smooth piece, with nothing stuck on top.",
+  "sources": [
+   {
+    "title": "The Europa series: security features worth a closer look (ECB public leaflet)",
+    "url": "https://www.ecb.europa.eu/euro/pdf/material/discover5/Leaflet_Public.en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "False ID guidance (UK Home Office)",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7aeb7ee5274a319e77ba66/False_ID_guidance.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Fake IDs (Pennsylvania Liquor Control Board, RAMP)",
+    "url": "https://www.pa.gov/agencies/lcb/alcohol-education-training/ramp/fake-ids",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "routine-look",
+  "group": "routine",
+  "title": "Look",
+  "text": "Look at the printing as a whole: the date, the colours, the lettering and the photo. Check more than one feature, never only one.",
+  "sources": [
+   {
+    "title": "The Europa series: security features worth a closer look (ECB public leaflet)",
+    "url": "https://www.ecb.europa.eu/euro/pdf/material/discover5/Leaflet_Public.en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Quick guide to the security features of euro banknotes (ECB, 2007)",
+    "url": "https://www.ecb.europa.eu/euro/pdf/material/quick_guide_specimen_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Guidance on examining identity documents (UK Home Office)",
+    "url": "https://www.gov.uk/government/publications/recognising-fraudulent-identity-documents/guidance-on-examining-identity-documents-accessible",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "routine-tilt",
+  "group": "routine",
+  "title": "Tilt",
+  "text": "Tilt the card under a light and watch the parts that are meant to change. Print from an office printer does not change when tilted.",
+  "sources": [
+   {
+    "title": "The Europa series: security features worth a closer look (ECB public leaflet)",
+    "url": "https://www.ecb.europa.eu/euro/pdf/material/discover5/Leaflet_Public.en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Guidance on examining identity documents (UK Home Office)",
+    "url": "https://www.gov.uk/government/publications/recognising-fraudulent-identity-documents/guidance-on-examining-identity-documents-accessible",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "How to check your banknotes (Bank of England)",
+    "url": "https://www.bankofengland.co.uk/banknotes/counterfeit-banknotes/how-to-check-your-banknotes",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "routine-compare",
+  "group": "routine",
+  "title": "If in doubt, compare",
+  "text": "If you are not sure, hold the card next to one you know is genuine, or next to the pictures in this playbook. Fakes are found by the small differences.",
+  "sources": [
+   {
+    "title": "Quick guide to the security features of euro banknotes (ECB, 2007)",
+    "url": "https://www.ecb.europa.eu/euro/pdf/material/quick_guide_specimen_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Pre-employment screening: document verification, edition 4 (NPSA, archived copy)",
+    "url": "https://web.archive.org/web/20250427135711id_/https://www.npsa.gov.uk/system/files/documents/pre-employment-screening-guidance-doc-verification-edition-4_0.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "ICAO Doc 9303 Part 2, security of design, manufacture and issuance (archived copy)",
+    "url": "https://web.archive.org/web/20241121230202id_/https://www.icao.int/publications/Documents/9303_p2_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "routine-limits",
+  "group": "routine",
+  "title": "Looking is not enough on its own",
+  "text": "A visual check can be fooled and people make mistakes. Where there is a card reader, the reader and the system record are the stronger check; use your eyes as well as the reader, not instead of it.",
+  "sources": [
+   {
+    "title": "FIPS 201-3, Personal Identity Verification of Federal Employees and Contractors (NIST, 2022)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.201-3.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Section 6.2.6 deprecates visual inspection used on its own."
+   }
+  ]
+ },
+ {
+  "id": "face-method",
+  "group": "face",
+  "title": "How to compare a face",
+  "text": "Compare the overall shape of the face first, then each feature in turn (eyes, nose, lips, chin, ears), then where the features sit in relation to each other. Look for scars, moles and other marks. Hair, glasses and weight change; the photo may be several years old.",
+  "sources": [
+   {
+    "title": "Guidance on examining identity documents (UK Home Office)",
+    "url": "https://www.gov.uk/government/publications/recognising-fraudulent-identity-documents/guidance-on-examining-identity-documents-accessible",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Pre-employment screening: document verification, edition 4 (NPSA, archived copy)",
+    "url": "https://web.archive.org/web/20250427135711id_/https://www.npsa.gov.uk/system/files/documents/pre-employment-screening-guidance-doc-verification-edition-4_0.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "face-error",
+  "group": "face",
+  "title": "Everyone gets this wrong sometimes",
+  "text": "Matching a stranger’s face to a photo is harder than it feels. In one study trained passport officers accepted 14% of photos that were of somebody else, and years of experience made no difference. Treat the photo as one check among several.",
+  "sources": [
+   {
+    "title": "White et al. (2014), Passport officers’ errors in face matching, PLoS ONE 9(8)",
+    "url": "https://doi.org/10.1371/journal.pone.0103510",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "face-time",
+  "group": "face",
+  "title": "Take your time",
+  "text": "Accuracy drops when people are rushed, and after many checks in a row people drift towards saying “match”. A few unhurried seconds per card is part of the job, not a delay.",
+  "sources": [
+   {
+    "title": "Bindemann et al. (2016), Matching faces against the clock, i-Perception 7(5)",
+    "url": "https://doi.org/10.1177/2041669516672219",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "face-pairs",
+  "group": "face",
+  "title": "Ask a colleague",
+  "text": "Two people deciding together are more accurate than one. If you are unsure about a face, ask a colleague to look before you decide.",
+  "sources": [
+   {
+    "title": "Dowsett and Burton (2015), Unfamiliar face matching: pairs out-perform individuals, British Journal of Psychology 106(3)",
+    "url": "https://doi.org/10.1111/bjop.12103",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Pre-employment screening: document verification, edition 4 (NPSA, archived copy)",
+    "url": "https://web.archive.org/web/20250427135711id_/https://www.npsa.gov.uk/system/files/documents/pre-employment-screening-guidance-doc-verification-edition-4_0.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "face-light",
+  "group": "face",
+  "title": "Check in good light",
+  "text": "The place where passes are checked should be well lit, or you should have a torch. If you doubt a photo match, ask a question the real holder would answer at once, such as their department or their manager’s name, or ask for a second form of identification.",
+  "sources": [
+   {
+    "title": "False ID guidance (UK Home Office)",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7aeb7ee5274a319e77ba66/False_ID_guidance.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "tool-uv",
+  "group": "tools",
+  "title": "UV lamp",
+  "text": "Use a lamp that gives 365 nm ultraviolet light, the wavelength card and document standards specify. Shade the card from bright light. A genuine card stays dull except for the artwork that is meant to glow; ordinary paper and cheap plastic glow bright blue-white all over.",
+  "sources": [
+   {
+    "title": "AAMVA DL/ID Card Design Standard (2025)",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "ICAO Doc 9303 Part 2, security of design, manufacture and issuance (archived copy)",
+    "url": "https://web.archive.org/web/20241121230202id_/https://www.icao.int/publications/Documents/9303_p2_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Guidance on examining identity documents (UK Home Office)",
+    "url": "https://www.gov.uk/government/publications/recognising-fraudulent-identity-documents/guidance-on-examining-identity-documents-accessible",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "tool-loupe",
+  "group": "tools",
+  "title": "Magnifier",
+  "text": "A handheld magnifier of 8× or stronger is enough to read microtext and to look for signs that a photo has been replaced.",
+  "sources": [
+   {
+    "title": "Pre-employment screening: document verification, edition 4 (NPSA, archived copy)",
+    "url": "https://web.archive.org/web/20250427135711id_/https://www.npsa.gov.uk/system/files/documents/pre-employment-screening-guidance-doc-verification-edition-4_0.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "tool-levels",
+  "group": "tools",
+  "title": "Three levels of check",
+  "text": "Security features are designed for three levels: checks anyone can do at a glance with no tools, closer checks with a simple tool such as a UV lamp or magnifier, and specialist checks in a laboratory. Most of your checks should be the first kind.",
+  "sources": [
+   {
+    "title": "ICAO Doc 9303 Part 2, security of design, manufacture and issuance (archived copy)",
+    "url": "https://web.archive.org/web/20241121230202id_/https://www.icao.int/publications/Documents/9303_p2_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "AAMVA DL/ID Card Design Standard (2025)",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "FIPS 201-3, Personal Identity Verification of Federal Employees and Contractors (NIST, 2022)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.201-3.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "tamper-photo",
+  "group": "tamper",
+  "title": "A replaced photo",
+  "text": "Look for a raised edge, a ridge, cut marks or dirt around the photo, a photo that sits crooked, and bubbles, creases or a second layer of film over it. A photo that stands proud of the card may be a second photo stuck on top.",
+  "sources": [
+   {
+    "title": "Pre-employment screening: document verification, edition 4 (NPSA, archived copy)",
+    "url": "https://web.archive.org/web/20250427135711id_/https://www.npsa.gov.uk/system/files/documents/pre-employment-screening-guidance-doc-verification-edition-4_0.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Guidance on examining identity documents (UK Home Office)",
+    "url": "https://www.gov.uk/government/publications/recognising-fraudulent-identity-documents/guidance-on-examining-identity-documents-accessible",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "tamper-overlay",
+  "group": "tamper",
+  "title": "A printed film on top",
+  "text": "Forgers print a new face or new details on thin clear film and lay it over the original. Move the card under a light and look for a second film, and check that the hologram and UV artwork sit on top of the photo where they should, not underneath it.",
+  "sources": [
+   {
+    "title": "Guidance on examining identity documents (UK Home Office)",
+    "url": "https://www.gov.uk/government/publications/recognising-fraudulent-identity-documents/guidance-on-examining-identity-documents-accessible",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "tamper-feel",
+  "group": "tamper",
+  "title": "What it feels like",
+  "text": "A genuine card is completely smooth. Feel for glue lines, bumps near the photo or the date, pin holes, and a card that is thicker than usual because it has been laminated again.",
+  "sources": [
+   {
+    "title": "False ID guidance (UK Home Office)",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7aeb7ee5274a319e77ba66/False_ID_guidance.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Fake IDs (Pennsylvania Liquor Control Board, RAMP)",
+    "url": "https://www.pa.gov/agencies/lcb/alcohol-education-training/ramp/fake-ids",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "tamper-details",
+  "group": "tamper",
+  "title": "Changed details",
+  "text": "Look for scuffed or scraped areas where the date or name is printed, and for lettering in a different typeface, size or shade of black from the rest of the card.",
+  "sources": [
+   {
+    "title": "Guidance on examining identity documents (UK Home Office)",
+    "url": "https://www.gov.uk/government/publications/recognising-fraudulent-identity-documents/guidance-on-examining-identity-documents-accessible",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Pre-employment screening: document verification, edition 4 (NPSA, archived copy)",
+    "url": "https://web.archive.org/web/20250427135711id_/https://www.npsa.gov.uk/system/files/documents/pre-employment-screening-guidance-doc-verification-edition-4_0.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "tamper-holo",
+  "group": "tamper",
+  "title": "A hologram that is only a sticker",
+  "text": "A genuine hologram is flush with the card surface. A fake often has a generic rainbow sticker with an edge you can feel, instead of the specific image shown in this playbook.",
+  "sources": [
+   {
+    "title": "False ID guidance (UK Home Office)",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7aeb7ee5274a319e77ba66/False_ID_guidance.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Guidance on examining identity documents (UK Home Office)",
+    "url": "https://www.gov.uk/government/publications/recognising-fraudulent-identity-documents/guidance-on-examining-identity-documents-accessible",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Security holograms (EUIPO anti-counterfeiting technology guide)",
+    "url": "https://euipo.europa.eu/anti-counterfeiting-and-anti-piracy-technology-guide/marking-technologies/security-holograms",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "fail-calm",
+  "group": "failed",
+  "title": "Stay calm and do not accuse",
+  "text": "Do not argue and do not say the card is fake. Say you need to check something with your supervisor. Most failed checks turn out to be worn cards, old designs or honest mistakes.",
+  "sources": [
+   {
+    "title": "Quick guide to the security features of euro banknotes (ECB, 2007)",
+    "url": "https://www.ecb.europa.eu/euro/pdf/material/quick_guide_specimen_en.pdf",
+    "retrieved": "2026-12-14",
+    "note": "Advice to cashiers on a suspect banknote; no badge-specific authority procedure was found."
+   }
+  ]
+ },
+ {
+  "id": "fail-hold",
+  "group": "failed",
+  "title": "Keep the card in sight",
+  "text": "Ask to hold the card while you check. Keep it where the person can see it. You may ask for it to be handed over, but you normally have no power to take it by force.",
+  "sources": [
+   {
+    "title": "False ID guidance (UK Home Office)",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7aeb7ee5274a319e77ba66/False_ID_guidance.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Quick guide to the security features of euro banknotes (ECB, 2007)",
+    "url": "https://www.ecb.europa.eu/euro/pdf/material/quick_guide_specimen_en.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "fail-noentry",
+  "group": "failed",
+  "title": "No entry until it is settled",
+  "text": "Do not let the person through, and if it is safe to do so do not leave them alone. Call your supervisor or the control room.",
+  "sources": [
+   {
+    "title": "Tactic DB6: ensure all staff are challenged and their ID checked (ProtectUK)",
+    "url": "https://www.protectuk.police.uk/tactic-db6-ensure-all-staff-are-challenged-and-their-id-checked",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Tactic DB3: visitors and contractors give at least 24 hours’ notice (ProtectUK)",
+    "url": "https://www.protectuk.police.uk/tactic-db3-ensure-all-visitors-and-contractors-provide-least-24-hours-notice-prior-attendance",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "fail-safe",
+  "group": "failed",
+  "title": "Your safety comes first",
+  "text": "Do not block someone who wants to leave and do not put yourself at risk. If you feel threatened, step away and call for help. Note what the person looks like and which way they went.",
+  "sources": [
+   {
+    "title": "Quick guide to the security features of euro banknotes (ECB, 2007)",
+    "url": "https://www.ecb.europa.eu/euro/pdf/material/quick_guide_specimen_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Power of Hello (CISA, archived copy)",
+    "url": "https://web.archive.org/web/20251209165812id_/https://www.cisa.gov/topics/physical-security/conflict-prevention/power-hello",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "fail-record",
+  "group": "failed",
+  "title": "Write it down",
+  "text": "Record the time, the place, the card number and name on the card, what failed and what you did, while it is fresh. Hand the card, if you have it, to your supervisor straight away.",
+  "sources": [
+   {
+    "title": "False ID guidance (UK Home Office)",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7aeb7ee5274a319e77ba66/False_ID_guidance.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Quick guide to the security features of euro banknotes (ECB, 2007)",
+    "url": "https://www.ecb.europa.eu/euro/pdf/material/quick_guide_specimen_en.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "fail-nopass",
+  "group": "failed",
+  "title": "Someone with no pass at all",
+  "text": "Anyone not wearing a pass should be asked, politely, to show one. An offer of help works well: ask who they are here to see and offer to take them to reception. If they cannot show a pass, report it at once.",
+  "sources": [
+   {
+    "title": "Tactic DB6: ensure all staff are challenged and their ID checked (ProtectUK)",
+    "url": "https://www.protectuk.police.uk/tactic-db6-ensure-all-staff-are-challenged-and-their-id-checked",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Power of Hello (CISA, archived copy)",
+    "url": "https://web.archive.org/web/20251209165812id_/https://www.cisa.gov/topics/physical-security/conflict-prevention/power-hello",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "secret-why",
+  "group": "secrets",
+  "title": "Why the hidden checks stay hidden",
+  "text": "A deliberate error only works while few people know where it is. Checkers are normally taught that a spelling mistake is a sign of a fake, so the people who do this check must be told exactly which mistake is meant to be there.",
+  "sources": [
+   {
+    "title": "Spelling errors as a counterfeiting defense (Schneier on Security, 2005)",
+    "url": "https://www.schneier.com/blog/archives/2005/06/spelling_errors.html",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Pre-employment screening: document verification, edition 4 (NPSA, archived copy)",
+    "url": "https://web.archive.org/web/20250427135711id_/https://www.npsa.gov.uk/system/files/documents/pre-employment-screening-guidance-doc-verification-edition-4_0.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "secret-standard",
+  "group": "secrets",
+  "title": "A recognised technique",
+  "text": "Card and travel-document standards list a deliberate error in the design or the microtext as a security feature for closer inspection, and card makers offer it in hologram text.",
+  "sources": [
+   {
+    "title": "ICAO Doc 9303 Part 2, security of design, manufacture and issuance (archived copy)",
+    "url": "https://web.archive.org/web/20241121230202id_/https://www.icao.int/publications/Documents/9303_p2_cons_en.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "AAMVA DL/ID Card Design Standard (2025)",
+    "url": "https://aamva.org/getmedia/81af105d-8b1b-45e1-aa46-f1800a259ed1/AAMVADLIDCardDesignStandard2025.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "FARGO visual security brochure (HID Global, reseller-hosted copy)",
+    "url": "https://landing.jobrien.com/hubfs/Content%20-%20ID%20Card%20Printer%20and%20Supplies/Fargo%20HID%20Content/FARGO%20Technical%20Documents/FARGO%20Visual%20Security%20Brochure.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "visitor-distinct",
+  "group": "visitor",
+  "title": "Unmistakably not a staff badge",
+  "text": "A visitor pass should be visibly different from a staff badge at a glance. No authority prescribes a colour or a word; what they require is that the difference is obvious. This tool uses a different colour, a different layout and the category in large letters.",
+  "sources": [
+   {
+    "title": "PCI DSS v4.0.1 requirement 9.3.2 (WithPCI mirror)",
+    "url": "https://withpci.pages.dev/requirements/9/9.3/9.3.2",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "49 CFR 1542.211, Identification systems (eCFR)",
+    "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-01-01/title-49.xml?part=1542&section=1542.211",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Tactic DB6: ensure all staff are challenged and their ID checked (ProtectUK)",
+    "url": "https://www.protectuk.police.uk/tactic-db6-ensure-all-staff-are-challenged-and-their-id-checked",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "visitor-expires",
+  "group": "visitor",
+  "title": "It expires",
+  "text": "A visitor pass should show when it stops being valid and should stop working then. Print the date, or the date range, large enough to read from a step away.",
+  "sources": [
+   {
+    "title": "PCI DSS v4.0.1 requirement 9.3.2 (WithPCI mirror)",
+    "url": "https://withpci.pages.dev/requirements/9/9.3/9.3.2",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "49 CFR 1542.211, Identification systems (eCFR)",
+    "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-01-01/title-49.xml?part=1542&section=1542.211",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "visitor-host",
+  "group": "visitor",
+  "title": "Someone is responsible for the visitor",
+  "text": "Each visitor needs a host who has agreed to the visit, is responsible for them on site and escorts them. Printing the host’s name on the pass tells anyone who finds the visitor alone whom to call.",
+  "sources": [
+   {
+    "title": "Tactic DB6: ensure all staff are challenged and their ID checked (ProtectUK)",
+    "url": "https://www.protectuk.police.uk/tactic-db6-ensure-all-staff-are-challenged-and-their-id-checked",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Tactic DB4: visitors and contractors are accompanied at all times (ProtectUK)",
+    "url": "https://www.protectuk.police.uk/tactic-db4-ensure-visitors-and-contractors-are-accompanied-all-times",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "NIST SP 800-53 Rev. 5, physical and environmental protection controls",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "visitor-doors",
+  "group": "visitor",
+  "title": "It opens no doors on its own",
+  "text": "A visitor pass should not give unescorted access to protected areas. If visitors need to pass a door, the host opens it.",
+  "sources": [
+   {
+    "title": "PCI DSS v4.0.1 requirement 9.3.2 (WithPCI mirror)",
+    "url": "https://withpci.pages.dev/requirements/9/9.3/9.3.2",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Access control (ProtectUK)",
+    "url": "https://www.protectuk.police.uk/advice-and-guidance/risk/access-control",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "visitor-return",
+  "group": "visitor",
+  "title": "It comes back",
+  "text": "Collect or deactivate the pass when the visitor leaves, or at its expiry. Numbering the passes makes it easy to see which ones are still out at the end of the day. A paper pass can be destroyed instead.",
+  "sources": [
+   {
+    "title": "PCI DSS v4.0.1 requirement 9.3.3 (Cloudaware compliance catalogue)",
+    "url": "https://ce.prod.cloudaware.com/frameworks/pci-dss-v4.0.1/09/03/03/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Tactic DB6: ensure all staff are challenged and their ID checked (ProtectUK)",
+    "url": "https://www.protectuk.police.uk/tactic-db6-ensure-all-staff-are-challenged-and-their-id-checked",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Visitors to the office, privacy notice (UK Information Commissioner’s Office)",
+    "url": "https://ico.org.uk/global/privacy-notice/visitors-to-the-office",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "visitor-worn",
+  "group": "visitor",
+  "title": "Worn where it can be seen",
+  "text": "Passes should be worn above the waist, on the front of the body, in full view, at all times on site.",
+  "sources": [
+   {
+    "title": "NIH Policy Manual 0008, non-US person visitor access policy",
+    "url": "https://policymanual.nih.gov/0008",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Escort procedures for visitors (US Department of Energy, 2024)",
+    "url": "https://www.energy.gov/sites/default/files/2024-04/Escort%20Procedures%20for%20Visitors.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Tactic DB3: visitors and contractors give at least 24 hours’ notice (ProtectUK)",
+    "url": "https://www.protectuk.police.uk/tactic-db3-ensure-all-visitors-and-contractors-provide-least-24-hours-notice-prior-attendance",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "visitor-privacy",
+  "group": "visitor",
+  "title": "Collect only what you need",
+  "text": "Record and print the least personal information that does the job: usually the name, the visitor’s organisation, the host and the date. Check a visitor’s identity document if you need to, but there is rarely a reason to copy it. Later visitors should not be able to read earlier entries in a sign-in book.",
+  "sources": [
+   {
+    "title": "Principle (c): data minimisation (UK Information Commissioner’s Office)",
+    "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Visitors to the office, privacy notice (UK Information Commissioner’s Office)",
+    "url": "https://ico.org.uk/global/privacy-notice/visitors-to-the-office",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "NIST SP 800-53 Rev. 5, physical and environmental protection controls",
+    "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "visitor-selfexpiring",
+  "group": "visitor",
+  "title": "Self-expiring paper badges",
+  "text": "For casual visitors a self-expiring adhesive badge is an alternative to a plastic card. A dye moves through the label at a set rate, so after about half a day, a day or a week the badge shows a colour change or the word VOID and cannot be reused.",
+  "sources": [
+   {
+    "title": "US patent 7,263,037 B2, one piece self-expiring security badge or label",
+    "url": "https://patents.google.com/patent/US7263037B2/en",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "TEMPbadge brochure (Brady)",
+    "url": "https://cdn.shopify.com/s/files/1/0276/5945/files/TEMPbadge_Brochure.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "contractor-photo",
+  "group": "contractor",
+  "title": "A photo and a visible end date",
+  "text": "Contract and agency staff should wear photo passes at all times, with an expiry date that can be seen on the pass. Set the date to the end of the contract, not a round number of years.",
+  "sources": [
+   {
+    "title": "Tactic DB6: ensure all staff are challenged and their ID checked (ProtectUK)",
+    "url": "https://www.protectuk.police.uk/tactic-db6-ensure-all-staff-are-challenged-and-their-id-checked",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "49 CFR 1542.211, Identification systems (eCFR)",
+    "url": "https://www.ecfr.gov/api/versioner/v1/full/2025-01-01/title-49.xml?part=1542&section=1542.211",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "contractor-category",
+  "group": "contractor",
+  "title": "Their own category",
+  "text": "Give contractors their own colour and print the word as well, so the category does not depend on colour vision. US federal badges mark affiliation three ways: by colour, by a printed word and by a letter.",
+  "sources": [
+   {
+    "title": "FIPS 201-3, Personal Identity Verification of Federal Employees and Contractors (NIST, 2022)",
+    "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.201-3.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "contractor-sponsor",
+  "group": "contractor",
+  "title": "Your organisation owns the risk",
+  "text": "The organisation that lets a contractor in carries the risk, not the contractor’s employer. Record who sponsors each contractor, collect passes when the contract ends, and consider keeping passes on site between visits.",
+  "sources": [
+   {
+    "title": "Tactic DB4: visitors and contractors are accompanied at all times (ProtectUK)",
+    "url": "https://www.protectuk.police.uk/tactic-db4-ensure-visitors-and-contractors-are-accompanied-all-times",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Tactic DB6: ensure all staff are challenged and their ID checked (ProtectUK)",
+    "url": "https://www.protectuk.police.uk/tactic-db6-ensure-all-staff-are-challenged-and-their-id-checked",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "holo-know",
+  "group": "hologram",
+  "title": "Design it so it can be described in one sentence",
+  "text": "A hologram only protects a card if the person checking knows what the genuine one looks like. A single named change, such as one word that turns into another when the card is tilted, gives a guard one clear thing to see.",
+  "sources": [
+   {
+    "title": "Security holograms (EUIPO anti-counterfeiting technology guide)",
+    "url": "https://euipo.europa.eu/anti-counterfeiting-and-anti-piracy-technology-guide/marking-technologies/security-holograms",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "How to check your banknotes (Bank of England)",
+    "url": "https://www.bankofengland.co.uk/banknotes/counterfeit-banknotes/how-to-check-your-banknotes",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "False ID guidance (UK Home Office)",
+    "url": "https://assets.publishing.service.gov.uk/media/5a7aeb7ee5274a319e77ba66/False_ID_guidance.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "holo-few",
+  "group": "hologram",
+  "title": "A few effects, not many",
+  "text": "Hologram makers advise combining no more than three to five security features in one design.",
+  "sources": [
+   {
+    "title": "Zebra custom laminate quote request form",
+    "url": "https://devc-downloads.zebra.com/content/dam/zebra_dam/en/form/custom-laminate-request-form.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "holo-order",
+  "group": "hologram",
+  "title": "What ordering one involves",
+  "text": "A custom hologram is made from a one-off master (the origination). Expect a proof that shows sizes and positions only, a minimum order, and 8 to 12 weeks from approved artwork to delivery. Makers ask for vector artwork in pure black and white or separated colours, not photographs or greyscale.",
+  "sources": [
+   {
+    "title": "Custom hologram ribbon guide (Evolis, 2016, reseller-hosted copy)",
+    "url": "https://www.alcaidc.com/Public/product/pdf/LaminatePHolo.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "FARGO visual security brochure (HID Global, reseller-hosted copy)",
+    "url": "https://landing.jobrien.com/hubfs/Content%20-%20ID%20Card%20Printer%20and%20Supplies/Fargo%20HID%20Content/FARGO%20Technical%20Documents/FARGO%20Visual%20Security%20Brochure.pdf",
+    "retrieved": "2026-12-14"
+   },
+   {
+    "title": "Zebra custom laminate quote request form",
+    "url": "https://devc-downloads.zebra.com/content/dam/zebra_dam/en/form/custom-laminate-request-form.pdf",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "holo-printer",
+  "group": "hologram",
+  "title": "A card printer cannot print one",
+  "text": "Holograms are not printed by desktop card printers. They arrive as a holographic film that the printer applies over the card, or as foil already built into the blank cards.",
+  "sources": [
+   {
+    "title": "Holograms, HoloKote, help! (ID Wholesaler learning centre)",
+    "url": "https://www.idwholesaler.com/learning-center/holograms/",
+    "retrieved": "2026-12-14"
+   }
+  ]
+ }
+]

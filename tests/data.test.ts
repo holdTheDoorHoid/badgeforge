@@ -1,7 +1,7 @@
 // Dataset integrity. Every record must be complete, sourced and internally consistent, because
 // the interface shows these values to people making purchasing and security decisions.
 import { describe, expect, it } from 'vitest'
-import { features, glossary, layoutRules, manufacturers, presets, pricing, printers, techs } from '../src/lib/data'
+import { features, glossary, guidance, layoutRules, manufacturers, presets, pricing, printers, techs } from '../src/lib/data'
 import type { Money, Source } from '../src/lib/model/types'
 
 const ROUTE_CLASSES = ['desktop-dtc', 'desktop-retransfer', 'desktop-inkjet', 'desktop-laser', 'bureau', 'commercial', 'high-security']
@@ -54,6 +54,15 @@ describe('datasets', () => {
   it('are complete and consistent', () => {
     const techIds = techs.map((t) => t.id)
     const featureIds = features.map((f) => f.id)
+
+    unique('guidance', guidance.map((g) => g.id))
+    for (const g of guidance) {
+      const w = `guidance ${g.id}`
+      text(w, 'title', g.title, 3, 80)
+      text(w, 'text', g.text, 40, 520)
+      if (!['routine', 'face', 'tools', 'tamper', 'failed', 'secrets', 'visitor', 'contractor', 'hologram'].includes(g.group)) bad(w, `group "${g.group}"`)
+      sources(w, g.sources)
+    }
 
     unique('credential-techs', techIds)
     for (const t of techs) {

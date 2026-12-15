@@ -21,3 +21,34 @@ export function hexToCmyk(hex: string): [number, number, number, number] {
   const y = (1 - b - k) / (1 - k)
   return [c, m, y, k]
 }
+
+export function rgbToHex(r: number, g: number, b: number): string {
+  const c = (v: number) => Math.round(Math.min(1, Math.max(0, v)) * 255).toString(16).padStart(2, '0')
+  return `#${c(r)}${c(g)}${c(b)}`
+}
+
+/** Blend two colours; t = 0 gives `a`, t = 1 gives `b`. */
+export function mix(a: string, b: string, t: number): string {
+  const x = hexToRgb(a)
+  const y = hexToRgb(b)
+  return rgbToHex(x[0] + (y[0] - x[0]) * t, x[1] + (y[1] - x[1]) * t, x[2] + (y[2] - x[2]) * t)
+}
+
+/** Relative luminance as defined by WCAG 2. */
+export function luminance(hex: string): number {
+  const lin = (v: number) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)
+  const [r, g, b] = hexToRgb(hex).map(lin)
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+/** WCAG contrast ratio between two colours, 1 to 21. */
+export function contrast(a: string, b: string): number {
+  const la = luminance(a)
+  const lb = luminance(b)
+  return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05)
+}
+
+/** White or near-black, whichever reads better on the given background. */
+export function readableOn(bg: string): string {
+  return contrast(bg, '#ffffff') >= contrast(bg, '#1b1f24') ? '#ffffff' : '#1b1f24'
+}

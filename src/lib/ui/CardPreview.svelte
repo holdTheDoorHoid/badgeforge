@@ -51,6 +51,7 @@
     primsToSvg(prims, {
       id: uid + 'v',
       layers: (l) => !isUv(l) && l !== 'Technical',
+      tilt: app.tilt,
     }),
   )
   const invisible = $derived(

@@ -1,13 +1,14 @@
 // Reference datasets. The JSON files are the project's knowledge base (licensed CC BY 4.0);
 // each record lists its sources. See docs/data.md for how to correct or extend them.
 
-import type { CredentialTech, GlossaryTerm, LayoutRule, Manufacturer, Material, Money, Printer, RouteClass, SecurityFeature } from '../model/types'
+import type { CredentialTech, GlossaryTerm, LayoutRule, Manufacturer, Material, Money, Printer, RouteClass, SecurityFeature, Source } from '../model/types'
 import techsJson from './credential-techs.json'
 import featuresJson from './security-features.json'
 import glossaryJson from './glossary.json'
 import glossaryFeaturesJson from './glossary-features.json'
 import glossaryProductionJson from './glossary-production.json'
 import glossaryTechJson from './glossary-tech.json'
+import guidanceJson from './guidance.json'
 import rulesJson from './layout-rules.json'
 import manufacturersJson from './manufacturers.json'
 import presetsJson from './presets.json'
@@ -48,6 +49,17 @@ export const manufacturers = manufacturersJson as unknown as Manufacturer[]
 export const layoutRules = rulesJson as unknown as LayoutRule[]
 export const glossary = [...glossaryJson, ...glossaryFeaturesJson, ...glossaryTechJson, ...glossaryProductionJson] as unknown as GlossaryTerm[]
 export const pricing = pricingJson as unknown as PricingData
+
+/** Advice on checking passes and on visitor and contractor passes, each item with its sources. */
+export interface Guidance {
+  id: string
+  group: 'routine' | 'face' | 'tools' | 'tamper' | 'failed' | 'secrets' | 'visitor' | 'contractor' | 'hologram'
+  title: string
+  text: string
+  sources: Source[]
+}
+export const guidance = guidanceJson as unknown as Guidance[]
+export const guidanceFor = (group: Guidance['group']) => guidance.filter((g) => g.group === group)
 
 /** Ready-made sets of features for a quick start. */
 export interface FeaturePreset {

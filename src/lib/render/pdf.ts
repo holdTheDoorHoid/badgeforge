@@ -40,6 +40,13 @@ export interface PdfOpts {
   /** `cmyk` for manufacturers; `rgb` for desktop card printer drivers, which expect RGB. */
   colour?: 'cmyk' | 'rgb'
   layers?: (layer: ExportLayer) => boolean
+  /**
+   * Draw a special layer as ordinary colour instead of a spot plate: return the colour to use.
+   * For documents meant to be read (the checking playbook), not for print files.
+   */
+  spotAs?: (layer: ExportLayer) => string | undefined
+  /** Set to false to leave out the named layers (optional content), for pages embedded elsewhere. */
+  layered?: boolean
   /** Supplies image bytes as JPEG or PNG. Other formats must be converted by the caller. */
   image: (href: string, opts: { grey: boolean }) => Promise<ResolvedImage>
 }
@@ -76,7 +83,8 @@ export async function buildPdf(opts: PdfOpts): Promise<Uint8Array> {
 
   const used = new Set<ExportLayer>()
   for (const p of opts.pages) for (const prim of p.prims) if (!opts.layers || opts.layers(prim.layer)) used.add(prim.layer)
-  const layerList = LAYERS.filter((l) => used.has(l.id))
+  const layered = opts.layered !== false
+  const layerList = layered ? LAYERS.filter((l) => used.has(l.id)) : []
 
   // --- Shared objects: layers (optional content groups), spot colours, graphics states ------
   const ocg = new Map<ExportLayer, PDFRef>()
@@ -87,7 +95,7 @@ export async function buildPdf(opts: PdfOpts): Promise<Uint8Array> {
   }
   const ocgRefs = [...ocg.values()]
   const nonPrinting = layerList.filter((l) => !l.printing).map((l) => ocg.get(l.id)!)
-  doc.catalog.set(
+  if (layered) doc.catalog.set(
     PDFName.of('OCProperties'),
     ctx.obj({
       OCGs: ocgRefs,
@@ -159,7 +167,7 @@ export async function buildPdf(opts: PdfOpts): Promise<Uint8Array> {
     let s = `q\n${f(K)} 0 0 ${f(-K)} ${f(off * K)} ${f((pg.h + off) * K)} cm\n1 J 1 j\n`
     let open: ExportLayer | null = null
     const switchLayer = (layer: ExportLayer | null) => {
-      if (layer === open) return
+      if (!layered || layer === open) return
       if (open) s += 'EMC\n'
       if (layer) {
         const name = 'OC' + safeName(layer)
@@ -172,7 +180,8 @@ export async function buildPdf(opts: PdfOpts): Promise<Uint8Array> {
     for (const p of pg.prims) {
       if (opts.layers && !opts.layers(p.layer)) continue
       switchLayer(p.layer)
-      const info = layerInfo(p.layer)
+      const flat = opts.spotAs?.(p.layer)
+      const info = flat === undefined ? layerInfo(p.layer) : { ...layerInfo(p.layer), spot: null }
       const opacity = p.opacity ?? 1
       s += 'q\n'
 
@@ -185,7 +194,7 @@ export async function buildPdf(opts: PdfOpts): Promise<Uint8Array> {
           return `/${csName} ${stroking ? 'CS' : 'cs'} ${f(opacity)} ${stroking ? 'SCN' : 'scn'}\n`
         }
         if (!cmyk) {
-          const [r, g, b] = hexToRgb(hex)
+          const [r, g, b] = hexToRgb(flat ?? hex)
           return `${f(r)} ${f(g)} ${f(b)} ${stroking ? 'RG' : 'rg'}\n`
         }
         let c = hexToCmyk(hex)

@@ -1,9 +1,10 @@
 // Turns design elements into drawing primitives in card coordinates.
 
 import { cardSize, ptToMm, zones, techPhysical, CR80 } from '../model/card'
-import type { Design, Element, PersonRecord, SideId, TextEl } from '../model/types'
+import type { Design, Element, HologramEl, PersonRecord, SideId, TextEl } from '../model/types'
 import { barcode } from '../gen/barcode'
 import { guilloche } from '../gen/guilloche'
+import { hologramParts } from '../gen/hologram'
 import { microtext } from '../gen/microtext'
 import { pattern } from '../gen/pattern'
 import type { FontSet } from './fonts'
@@ -210,7 +211,7 @@ function localPrims(el: Element, ctx: RenderCtx, layer: ExportLayer): Prim[] {
       return out
     }
     case 'microtext': {
-      const m = microtext(ctx.fonts, { text: el.text, heightMm: el.heightMm, style: el.style, w: el.w, h: el.h, deliberateError: el.deliberateError })
+      const m = microtext(ctx.fonts, { text: el.text, heightMm: el.heightMm, style: el.style, w: el.w, h: el.h, deliberateError: el.deliberateError, errorAt: el.errorAt })
       return m.segs.length ? [{ t: 'path', layer, segs: m.segs, fill: el.color }] : []
     }
     case 'pattern': {
@@ -218,10 +219,49 @@ function localPrims(el: Element, ctx: RenderCtx, layer: ExportLayer): Prim[] {
       return segs.length ? [{ t: 'path', layer, segs, stroke: el.color, strokeW: el.strokeW }] : []
     }
     case 'hologram': {
-      const segs = el.shape === 'ellipse' ? ellipsePath(el.w / 2, el.h / 2, el.w / 2, el.h / 2) : rectPath(0, 0, el.w, el.h, el.shape === 'full-face' ? CR80.radius : 0.6)
-      return [{ t: 'path', layer: 'Hologram', segs, fill: '#b9c4d6' }]
+      if (!el.art) {
+        const segs = el.shape === 'ellipse' ? ellipsePath(el.w / 2, el.h / 2, el.w / 2, el.h / 2) : rectPath(0, 0, el.w, el.h, el.shape === 'full-face' ? CR80.radius : 0.6)
+        return [{ t: 'path', layer: 'Hologram', segs, fill: '#b9c4d6' }]
+      }
+      return holoPrims(el, ctx)
+    }
+    case 'mark': {
+      if (el.style === 'letter') {
+        const font = 'inter' as const
+        const em = el.h / ctx.fonts.capHeight(font, 600)
+        const segs = ctx.fonts.outline(font, 600, (el.char || 'X').slice(0, 1), 0, el.h, em)
+        return segs.length ? [{ t: 'path', layer, segs, fill: el.color }] : []
+      }
+      // A dot is a speck of ink; a gap is a speck of card colour that breaks whatever it sits on.
+      const segs = el.style === 'dot' ? ellipsePath(el.w / 2, el.h / 2, el.w / 2, el.h / 2) : rectPath(0, 0, el.w, el.h)
+      return [{ t: 'path', layer, segs, fill: el.color }]
     }
   }
+}
+
+/**
+ * A designed hologram: the foil outline on the Hologram layer (which marks the position, as for
+ * an undesigned one) and each part of the artwork on its own layer, so the supplier receives
+ * them as separate plates.
+ */
+export function holoPrims(el: HologramEl, ctx: Pick<RenderCtx, 'fonts' | 'design'>): Prim[] {
+  const art = el.art!
+  const parts = hologramParts(ctx.fonts, art, el.w, el.h, el.shape, ctx.design.brand?.font ?? 'inter')
+  const out: Prim[] = [{ t: 'path', layer: 'Hologram', segs: parts.outline, fill: '#b9c4d6', opacity: art.finish === 'transparent' ? 0.55 : 1 }]
+  const line = Math.max(0.03, Math.min(0.09, Math.min(el.w, el.h) / 220))
+  if (parts.background.length) out.push({ t: 'path', layer: 'Holo-Background', segs: parts.background, stroke: '#2f9bd6', strokeW: line })
+  if (parts.backgroundFill.length) out.push({ t: 'path', layer: 'Holo-Background', segs: parts.backgroundFill, fill: '#2f9bd6' })
+  if (art.motif === 'logo') {
+    const a = ctx.design.brand?.logo ? ctx.design.assets[ctx.design.brand.logo] : undefined
+    if (a) {
+      const b = parts.motifBox
+      const s = Math.min(b.w / a.w, b.h / a.h)
+      out.push({ t: 'image', layer: 'Holo-Image-A', href: a.dataUrl, m: [a.w * s, 0, 0, a.h * s, b.x + (b.w - a.w * s) / 2, b.y + (b.h - a.h * s) / 2], grey: true })
+    }
+  } else if (parts.motif.length) out.push({ t: 'path', layer: 'Holo-Image-A', segs: parts.motif, fill: '#d6308f', evenOdd: true })
+  if (parts.flip.length) out.push({ t: 'path', layer: 'Holo-Image-B', segs: parts.flip, fill: '#2fb36a' })
+  if (parts.ring.length) out.push({ t: 'path', layer: 'Holo-Microtext', segs: parts.ring, fill: '#6b4fd6' })
+  return out
 }
 
 /** Primitives for one element, positioned and rotated on the card. */
@@ -239,6 +279,7 @@ export function elementPrims(el: Element, ctx: RenderCtx): Prim[] {
     if (el.type === 'photo') key += '|' + (ctx.record ? (ctx.photo?.(ctx.record[el.field] ?? '')?.href.length ?? 0) : 'sample')
   }
   if (el.type === 'image') key += '|' + (ctx.design.assets[el.asset]?.dataUrl.length ?? 0)
+  if (el.type === 'hologram' && el.art) key += '|' + (ctx.design.brand?.font ?? '') + '|' + (el.art.motif === 'logo' ? (ctx.design.assets[ctx.design.brand?.logo ?? '']?.dataUrl.length ?? 0) : '')
   let local = cache.get(key)
   if (!local) {
     local = localPrims(el, ctx, layer)

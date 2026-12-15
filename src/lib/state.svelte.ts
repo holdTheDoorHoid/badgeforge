@@ -6,8 +6,9 @@ import { lint } from './engine/lint'
 import { estimate } from './engine/pricing'
 import { allFits, currentFit, routeSpec } from './engine/routes'
 import { rate } from './engine/security'
-import { defaultDesign, featureElements, newId, reorient } from './model/templates'
-import type { CardSpec, Design, Element, PersonRecord, Route, SideId } from './model/types'
+import { applyBrand, DEFAULT_BRAND, tintElement } from './model/brand'
+import { defaultDesign, defaultHoloArt, featureElements, fromTemplate, newId, reorient, template as templateById } from './model/templates'
+import type { Asset, BadgeKind, BrandKit, CardSpec, Design, Element, PersonRecord, Route, SideId } from './model/types'
 import type { PhotoSource } from './render/elements'
 import { FontSet, type FontKey } from './render/fonts'
 import { FONT_URLS } from './render/fonts.browser'
@@ -24,30 +25,78 @@ export const STEPS: { id: StepId; label: string; hint: string }[] = [
   { id: 'export', label: 'Export', hint: 'Files for print or manufacture' },
 ]
 
-const STORE_KEY = 'badgeforge.design.v1'
+// Storage layout: a small index of the designs kept in this browser, one entry per design, plus
+// the brand kit last used (so a second design starts in the same colours) and preferences.
+const LEGACY_KEY = 'badgeforge.design.v1'
+const LIBRARY_KEY = 'badgeforge.library.v1'
+const DESIGN_KEY = (id: string) => `badgeforge.design.${id}`
+const BRAND_KEY = 'badgeforge.brand.v1'
 const PREFS_KEY = 'badgeforge.prefs.v1'
 
-function loadDesign(): Design | null {
+export type Theme = 'auto' | 'light' | 'dark'
+
+export interface LibraryEntry {
+  id: string
+  name: string
+  kind: BadgeKind
+  /** ISO time of the last change. */
+  updated: string
+}
+
+interface Library {
+  current: string
+  items: LibraryEntry[]
+}
+
+const valid = (d: Design | null | undefined): d is Design => !!d && d.schema === 1 && !!d.sides?.front && !!d.card
+
+function read<T>(key: string): T | null {
   try {
-    const raw = localStorage.getItem(STORE_KEY)
-    if (!raw) return null
-    const d = JSON.parse(raw) as Design
-    return d && d.schema === 1 && d.sides?.front ? d : null
+    const raw = localStorage.getItem(key)
+    return raw ? (JSON.parse(raw) as T) : null
   } catch {
     return null
   }
 }
 
-function loadPrefs(): { explain: boolean; step: StepId; visited: StepId[] } {
+/** A stored design by id, or null if it is missing or unreadable. */
+export function storedDesign(id: string): Design | null {
+  const d = read<Design>(DESIGN_KEY(id))
+  return valid(d) ? d : null
+}
+
+function loadLibrary(): { library: Library; design: Design } {
+  const lib = read<Library>(LIBRARY_KEY)
+  if (lib?.items?.length) {
+    const items = lib.items.filter((i) => storedDesign(i.id))
+    const current = items.find((i) => i.id === lib.current) ?? items[0]
+    if (current) return { library: { current: current.id, items }, design: storedDesign(current.id)! }
+  }
+  // First visit, or a design saved by the first version of the tool.
+  const legacy = read<Design>(LEGACY_KEY)
+  const design = valid(legacy) ? legacy : defaultDesign()
+  const id = newId()
+  return { library: { current: id, items: [{ id, name: design.name, kind: design.kind ?? 'staff', updated: new Date().toISOString() }] }, design }
+}
+
+function loadPrefs(): { explain: boolean; step: StepId; visited: StepId[]; theme: Theme } {
   try {
-    return { explain: true, step: 'start', visited: ['start'], ...JSON.parse(localStorage.getItem(PREFS_KEY) ?? '{}') }
+    return { explain: true, step: 'start', visited: ['start'], theme: 'auto', ...JSON.parse(localStorage.getItem(PREFS_KEY) ?? '{}') }
   } catch {
-    return { explain: true, step: 'start', visited: ['start'] }
+    return { explain: true, step: 'start', visited: ['start'], theme: 'auto' }
   }
 }
 
+const initial = loadLibrary()
+
 class App {
-  design = $state<Design>(loadDesign() ?? defaultDesign())
+  design = $state<Design>(initial.design)
+  /** Designs kept in this browser. The one being edited is `designId`. */
+  library = $state<LibraryEntry[]>(initial.library.items)
+  designId = $state(initial.library.current)
+  theme = $state<Theme>('auto')
+  /** Viewing angle for hologram previews, 0 to 1. */
+  tilt = $state(0.25)
   step = $state<StepId>('start')
   visited = $state<StepId[]>(['start'])
   /** Explanations shown inline for newcomers; experts can switch them off. */
@@ -82,7 +131,22 @@ class App {
     this.explain = prefs.explain
     this.step = prefs.step
     this.visited = prefs.visited
+    this.theme = prefs.theme
+    this.applyTheme()
     this.lastSnapshot = JSON.stringify(this.design)
+    this.persist(this.lastSnapshot)
+  }
+
+  setTheme(t: Theme) {
+    this.theme = t
+    this.applyTheme()
+    this.savePrefs()
+  }
+
+  private applyTheme() {
+    if (typeof document === 'undefined') return
+    if (this.theme === 'auto') delete document.documentElement.dataset.theme
+    else document.documentElement.dataset.theme = this.theme
   }
 
   async loadFonts() {
@@ -116,7 +180,7 @@ class App {
 
   savePrefs() {
     try {
-      localStorage.setItem(PREFS_KEY, JSON.stringify({ explain: this.explain, step: this.step, visited: this.visited }))
+      localStorage.setItem(PREFS_KEY, JSON.stringify({ explain: this.explain, step: this.step, visited: this.visited, theme: this.theme }))
     } catch {
       /* storage unavailable: preferences simply do not persist */
     }
@@ -139,8 +203,15 @@ class App {
   }
 
   private persist(snap: string) {
+    const entry = this.library.find((e) => e.id === this.designId)
+    if (entry) {
+      entry.name = this.design.name
+      entry.kind = this.design.kind ?? 'staff'
+      entry.updated = new Date().toISOString()
+    }
     try {
-      localStorage.setItem(STORE_KEY, snap)
+      localStorage.setItem(DESIGN_KEY(this.designId), snap)
+      localStorage.setItem(LIBRARY_KEY, JSON.stringify({ current: this.designId, items: this.library }))
       this.saveError = null
     } catch {
       this.saveError = 'This design is too large to keep in browser storage (usually because of big images). Use Save to file so you do not lose it.'
@@ -176,12 +247,190 @@ class App {
     this.commit()
   }
 
+  // --- Designs kept in this browser ------------------------------------------------------------
+
+  /** Make `d` the design being edited, as a new entry in the library. */
+  private open(d: Design, id: string, startAt: StepId | null = 'start') {
+    this.design = d
+    this.designId = id
+    this.selected = null
+    this.side = 'front'
+    this.view = 'normal'
+    this.people = []
+    this.photos = {}
+    this.undoStack = []
+    this.redoStack = []
+    this.canUndo = false
+    this.canRedo = false
+    this.lastSnapshot = JSON.stringify(d)
+    this.persist(this.lastSnapshot)
+    if (startAt) {
+      this.visited = [startAt]
+      this.go(startAt)
+    }
+  }
+
+  /** A unique name: "Visitor pass", then "Visitor pass 2", and so on. */
+  private freeName(name: string): string {
+    const taken = new Set(this.library.map((e) => e.name))
+    if (!taken.has(name)) return name
+    const stem = name.replace(/ \d+$/, '')
+    for (let n = 2; ; n++) if (!taken.has(`${stem} ${n}`)) return `${stem} ${n}`
+  }
+
+  private add(d: Design, startAt: StepId | null = 'start') {
+    const id = newId()
+    d.name = this.freeName(d.name)
+    this.library.push({ id, name: d.name, kind: d.kind ?? 'staff', updated: new Date().toISOString() })
+    this.open(d, id, startAt)
+  }
+
+  /** The brand kit to start a new design with: this design's, else the last one used. */
+  get brandForNew(): { brand: BrandKit; logo?: Asset } {
+    const b = this.design.brand
+    if (b) return { brand: $state.snapshot(b) as BrandKit, logo: b.logo ? ($state.snapshot(this.design.assets[b.logo]) as Asset | undefined) : undefined }
+    return read<{ brand: BrandKit; logo?: Asset }>(BRAND_KEY) ?? { brand: DEFAULT_BRAND }
+  }
+
+  /** Start another design from a template, keeping the brand kit. The current design stays in the library. */
+  newDesign(templateId = 'classic', orientation?: CardSpec['orientation']) {
+    const { brand, logo } = this.brandForNew
+    const d = fromTemplate(templateId, { ...brand, logo: logo ? logo.id : undefined }, orientation)
+    if (logo) d.assets[logo.id] = logo
+    // Carry the practical choices across: a visitor pass is usually printed on the same printer.
+    d.route = $state.snapshot(this.design.route) as Route
+    d.ownsPrinter = this.design.ownsPrinter
+    this.add(d)
+  }
+
+  /** Open a design that came from a file, as a new entry. */
+  importDesign(d: Design) {
+    this.add(d, null)
+  }
+
+  duplicateDesign() {
+    const d = $state.snapshot(this.design) as Design
+    d.name = `${d.name} copy`
+    this.add(d, null)
+  }
+
+  switchTo(id: string) {
+    if (id === this.designId) return
+    const d = storedDesign(id)
+    if (!d) {
+      this.library = this.library.filter((e) => e.id !== id)
+      return
+    }
+    this.open(d, id, null)
+    this.visited = [...new Set<StepId>(['start', this.step])]
+  }
+
+  /** Remove a design from this browser. The last one is replaced by a fresh staff badge. */
+  deleteDesign(id: string) {
+    try {
+      localStorage.removeItem(DESIGN_KEY(id))
+    } catch {
+      /* nothing to remove */
+    }
+    this.library = this.library.filter((e) => e.id !== id)
+    if (id !== this.designId) {
+      this.persist(this.lastSnapshot)
+      return
+    }
+    const next = this.library.map((e) => ({ e, d: storedDesign(e.id) })).find((x) => x.d)
+    if (next) this.open(next.d!, next.e.id, null)
+    else {
+      const { brand, logo } = read<{ brand: BrandKit; logo?: Asset }>(BRAND_KEY) ?? { brand: DEFAULT_BRAND }
+      const d = fromTemplate('classic', { ...brand, logo: logo?.id })
+      if (logo) d.assets[logo.id] = logo
+      this.add(d)
+    }
+  }
+
+  /** Clear the current design back to an untouched template, keeping its place in the library. */
   reset() {
-    this.replaceDesign(defaultDesign())
+    const { brand, logo } = this.brandForNew
+    const d = fromTemplate(this.design.template ?? 'classic', { ...brand, logo: logo?.id }, this.design.card.orientation)
+    if (logo) d.assets[logo.id] = logo
+    d.name = this.design.name
+    this.replaceDesign(d)
     this.people = []
     this.photos = {}
     this.visited = ['start']
     this.go('start')
+  }
+
+  /** Swap the layout for another template, keeping route, technology, features and brand. */
+  applyTemplate(templateId: string) {
+    const t = templateById(templateId)
+    if (!t) return
+    const brand = this.ensureBrand()
+    const kept = this.design.features
+    const card: CardSpec = { ...this.design.card, orientation: t.orientations.includes(this.design.card.orientation) ? this.design.card.orientation : t.orientations[0], sides: t.sides }
+    const b = $state.snapshot(brand) as BrandKit
+    const sameKind = (this.design.kind ?? 'staff') === t.kind
+    this.design.template = t.id
+    this.design.kind = t.kind
+    this.design.card = card
+    this.design.fields = structuredClone(t.fields)
+    this.design.sides = { front: t.front(card, b), back: t.back(card, b) }
+    if (!sameKind || /^(Staff badge|Contractor badge|Visitor pass|Temporary pass)/.test(this.design.name)) this.design.name = this.freeName(t.name)
+    this.design.features = []
+    for (const id of kept) this.addFeature(id, false)
+    this.selected = null
+    this.people = []
+    this.commit()
+  }
+
+  // --- Brand kit -------------------------------------------------------------------------------
+
+  /** Designs from before brand kits get one made from their colours, and their blocks linked to it. */
+  ensureBrand(): BrandKit {
+    if (!this.design.brand) {
+      const primary = this.design.swatches[0]?.hex ?? DEFAULT_BRAND.primary
+      this.design.brand = { ...DEFAULT_BRAND, primary, pantone: { primary: this.design.swatches[0]?.pantone } }
+      for (const side of ['front', 'back'] as const) {
+        for (const el of this.design.sides[side]) {
+          if (el.type === 'shape' && el.fill === primary && !el.fill2) el.tint = 'primary'
+          if (el.type === 'text' && el.name === 'Organisation') {
+            el.role = 'org'
+            this.design.brand.org = el.text
+          }
+        }
+      }
+    }
+    return this.design.brand
+  }
+
+  setBrand(patch: Partial<BrandKit>) {
+    const brand = this.ensureBrand()
+    Object.assign(brand, patch)
+    applyBrand(this.design)
+    this.rememberBrand()
+    this.commit()
+  }
+
+  setLogo(asset: Asset | null) {
+    const brand = this.ensureBrand()
+    const had = !!brand.logo
+    if (brand.logo) delete this.design.assets[brand.logo]
+    if (asset) {
+      this.design.assets[asset.id] = asset
+      brand.logo = asset.id
+    } else delete brand.logo
+    applyBrand(this.design, { logoChanged: had !== !!asset })
+    this.rememberBrand()
+    this.commit()
+  }
+
+  private rememberBrand() {
+    const b = this.design.brand
+    if (!b) return
+    try {
+      localStorage.setItem(BRAND_KEY, JSON.stringify({ brand: b, logo: b.logo ? this.design.assets[b.logo] : undefined }))
+    } catch {
+      /* a very large logo may not fit; the design itself still holds it */
+    }
   }
 
   // --- Choices -------------------------------------------------------------------------------
@@ -197,6 +446,7 @@ class App {
   setOrientation(o: CardSpec['orientation']) {
     if (o === this.design.card.orientation) return
     const kept = this.design.features
+    this.ensureBrand()
     this.design = reorient($state.snapshot(this.design) as Design, o)
     // Re-place the drawn features on the new layout.
     this.design.features = []
@@ -224,6 +474,7 @@ class App {
     if (f.generator) {
       for (const { side, el, toBack } of featureElements(f.generator, f.name, this.design.card, id)) {
         el.feature = id
+        if (this.design.brand) tintElement(el, this.design.brand)
         if (el.type === 'hologram' && f.placement === 'full-face') {
           el.shape = 'full-face'
           el.x = 0
@@ -231,6 +482,19 @@ class App {
           el.w = this.design.card.orientation === 'portrait' ? 53.98 : 85.6
           el.h = this.design.card.orientation === 'portrait' ? 85.6 : 53.98
           el.opacity = 0.35
+        }
+        // A custom hologram (made from a brief) starts with a design to edit; a stock one is
+        // only a position, because its image is whatever the supplier's catalogue offers.
+        if (el.type === 'hologram' && f.origin === 'brief') {
+          const logo = !!this.design.brand?.logo
+          if (el.shape === 'full-face') el.art = defaultHoloArt({ finish: 'transparent', background: 'wallpaper', backgroundEffect: 'rainbow', motif: 'none', flipText: '', ringText: '', wallpaperText: 'GENUINE' })
+          else {
+            el.art = defaultHoloArt({ motif: logo ? 'logo' : 'shield' })
+            el.x -= 2
+            el.y -= 2
+            el.w = 16
+            el.h = 16
+          }
         }
         if (f.generator === 'uv' && el.layer === 'uv' && id !== 'uv-multicolour') {
           // A second UV feature gets a different ink so the two are distinguishable.

@@ -1,10 +1,11 @@
 <script lang="ts">
   import type { PackageInput } from '../export/package'
+  import { checkpoints } from '../export/checks'
   import { pixelSize, today } from '../export/template'
   import { download } from '../export/raster'
   import { specHtml, specMarkdown } from '../export/spec'
   import type { Design } from '../model/types'
-  import { app } from '../state.svelte'
+  import { app, storedDesign } from '../state.svelte'
   import Explain from '../ui/Explain.svelte'
   import Help from '../ui/Help.svelte'
 
@@ -18,6 +19,11 @@
   const blockers = $derived(app.fit?.blockers.length ?? 0)
   const desktop = $derived(app.spec.desktop)
   const px = $derived(pixelSize(app.design, app.spec.dpi ?? 300, app.spec.printer?.canvasPx))
+  const checkCount = $derived.by(() => {
+    if (!app.fontsReady) return { open: 0, secret: 0 }
+    const all = checkpoints(app.design, app.fonts)
+    return { open: all.filter((c) => !c.restricted).length, secret: all.filter((c) => c.restricted).length }
+  })
   const hasUv = $derived([...app.design.sides.front, ...app.design.sides.back].some((e) => e.layer === 'uv' && !e.hidden))
 
   function input(): PackageInput {
@@ -49,6 +55,36 @@
       done = `${pkg.name} (${(pkg.bytes.length / 1024 / 1024).toFixed(1)} MB) has been saved to your downloads.`
     } catch (e) {
       error = `The package could not be built: ${e instanceof Error ? e.message : String(e)}`
+    } finally {
+      busy = null
+    }
+  }
+
+  // --- Checking playbook -------------------------------------------------------------------
+  let paper = $state<'a4' | 'letter'>('a4')
+  let withOthers = $state(true)
+  const otherDesigns = $derived(app.library.filter((e) => e.id !== app.designId))
+  const hologramDesigned = $derived([...app.design.sides.front, ...app.design.sides.back].some((e) => e.type === 'hologram' && !e.hidden && e.art))
+
+  async function playbook(edition: 'guard' | 'supervisor') {
+    busy = edition
+    error = null
+    done = null
+    progress = 'Working out the checks'
+    try {
+      await new Promise((r) => setTimeout(r, 30))
+      const [{ playbookPdf }, { resolveImage }] = await Promise.all([import('../export/playbook'), import('../export/raster')])
+      const design = $state.snapshot(app.design) as Design
+      const others = withOthers ? otherDesigns.map((e) => storedDesign(e.id)).filter((d): d is Design => !!d) : []
+      const bytes = await playbookPdf({ design, others, fonts: app.fonts, image: resolveImage, edition, paper, date: today() })
+      const name = `${design.name.replace(/[^\w-]+/g, '-').toLowerCase()}-playbook-${edition}.pdf`
+      download(name, bytes, 'application/pdf')
+      done =
+        edition === 'guard'
+          ? `${name} has been saved to your downloads. It contains none of the hidden checks.`
+          : `${name} has been saved to your downloads. It shows where the hidden checks are: store it as you would a key.`
+    } catch (e) {
+      error = `The playbook could not be built: ${e instanceof Error ? e.message : String(e)}`
     } finally {
       busy = null
     }
@@ -110,6 +146,7 @@
         <li><strong>Black (K) panel image</strong> for text and barcodes{hasUv ? ', and a <strong>UV panel image</strong>' : ''}</li>
         <li><strong>Print-at-size PDF</strong> of a sample card to test colours and alignment</li>
         <li><strong>Specification sheet</strong> with field positions for your card software</li>
+        {#if hologramDesigned}<li class="muted">Your custom hologram is not printed by a card printer. Its artwork and brief are in the manufacturer package, for the hologram maker.</li>{/if}
       </ul>
       {#if app.people.length}
         <label class="check">
@@ -128,6 +165,42 @@
 
   {#if error}<p class="msg bad" role="alert">{error}</p>{/if}
   {#if done}<p class="msg good" role="status">{done}</p>{/if}
+
+  <section class="card stack">
+    <div class="row">
+      <h2>Checking playbook</h2>
+      <span class="chip">PDF</span>
+    </div>
+    <p class="small">
+      A document for the people who check passes: a one-page cheat sheet, then every security feature on this card with a picture of where it is, how to
+      check it, what a genuine card shows and what gives a copy away. It is written from your design, so it always matches the card.
+    </p>
+    <ul class="plain small">
+      <li><strong>{checkCount.open} checks</strong> for everyone, in the order look, feel, tilt, then the closer checks with a UV lamp or magnifier</li>
+      <li>
+        <strong>{checkCount.secret} hidden {checkCount.secret === 1 ? 'check' : 'checks'}</strong> for supervisors only
+        {#if !checkCount.secret}<span class="muted">(add a <Help term="Deliberate error">deliberate error</Help> to the microtext or a secret mark in the Layout step)</span>{/if}
+      </li>
+      <li>Signs of tampering, what to do when a check fails, and the sources the advice rests on</li>
+    </ul>
+    <div class="row opts">
+      <label class="field inline">
+        <span>Paper</span>
+        <select bind:value={paper}><option value="a4">A4</option><option value="letter">US Letter</option></select>
+      </label>
+      {#if otherDesigns.length}
+        <label class="check"><input type="checkbox" bind:checked={withOthers} /> Include a page showing your other {otherDesigns.length === 1 ? 'design' : `${otherDesigns.length} designs`} ({otherDesigns.map((e) => e.name).join(', ')})</label>
+      {/if}
+    </div>
+    <div class="row">
+      <button class="btn primary" onclick={() => playbook('guard')} disabled={!!busy || !app.fontsReady}>{busy === 'guard' ? `Working: ${progress}…` : 'Download guard copy'}</button>
+      <button class="btn" onclick={() => playbook('supervisor')} disabled={!!busy || !app.fontsReady}>{busy === 'supervisor' ? `Working: ${progress}…` : 'Download supervisor copy'}</button>
+    </div>
+    <p class="small muted">
+      The guard copy is safe to keep at a desk: its pictures are drawn without the hidden checks, so nothing can be found by enlarging them. The supervisor
+      copy gives their exact positions. Print few, number them, and keep them locked away.
+    </p>
+  </section>
 
   <section class="card stack">
     <h2>Other downloads</h2>
@@ -203,5 +276,15 @@
   .msg.bad {
     background: var(--bad-soft);
     color: var(--bad);
+  }
+  .opts {
+    gap: 1rem;
+    align-items: center;
+  }
+  .field.inline {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
   }
 </style>

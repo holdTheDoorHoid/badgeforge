@@ -38,6 +38,7 @@ files, bad ranges and unknown values. Run it before opening a pull request.
 | `pricing.json` | Base card prices by route and quantity | `PricingData` in `src/lib/data/index.ts` |
 | `presets.json` | Ready-made sets of features | `FeaturePreset` |
 | `glossary*.json` | Short definitions behind the underlined terms | `GlossaryTerm` |
+| `guidance.json` | Advice on checking passes and on visitor and contractor passes, used by the playbook and the Start step | `Guidance` in `src/lib/data/index.ts` |
 
 The type definitions are the reference for every field and carry comments
 explaining what each one means.

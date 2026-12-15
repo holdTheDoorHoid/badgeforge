@@ -1,9 +1,12 @@
 <script lang="ts">
-  import { manufacturers, printers, ROUTE_CLASS_HELP, ROUTE_CLASS_LABEL } from '../data'
+  import { guidanceFor, manufacturers, printers, ROUTE_CLASS_HELP, ROUTE_CLASS_LABEL } from '../data'
   import { formatMoney } from '../engine/pricing'
   import type { Route, RouteClass } from '../model/types'
+  import { KIND_LABEL, template as templateById } from '../model/templates'
   import { app } from '../state.svelte'
+  import BrandPanel from '../ui/BrandPanel.svelte'
   import Explain from '../ui/Explain.svelte'
+  import Gallery from '../ui/Gallery.svelte'
   import Help from '../ui/Help.svelte'
   import OptionCard from '../ui/OptionCard.svelte'
   import Sources from '../ui/Sources.svelte'
@@ -34,12 +37,53 @@
     return 'At this volume, having a manufacturer pre-print the secure background (special inks, hologram, microtext) and then adding each person’s name and photo on a desktop printer gives the best security for the money.'
   })
 
+  const kind = $derived(app.design.kind ?? 'staff')
+  const tpl = $derived(templateById(app.design.template))
+  // Open the gallery for a design nobody has touched yet; afterwards it stays out of the way.
+  let galleryOpen = $state(!app.canUndo && app.design.features.length === 0)
+
   const selectedPrinter = $derived(route.kind === 'printer' ? app.spec.printer : undefined)
   const selectedMaker = $derived(route.kind === 'manufacturer' ? app.spec.manufacturer : undefined)
 </script>
 
 <div class="stack">
-  <h1>How will the cards be made?</h1>
+  <h1>Set up your badge</h1>
+  <Explain>
+    <p>
+      Three things to settle first: what your organisation looks like, which layout to start from, and how the cards will be made. Everything here can be
+      changed later, and nothing leaves this browser.
+    </p>
+  </Explain>
+
+  <section class="card stack">
+    <h2>Your brand</h2>
+    <BrandPanel />
+  </section>
+
+  <section class="card stack">
+    <div class="row">
+      <h2>Starting layout</h2>
+      <span class="chip">{KIND_LABEL[kind]}</span>
+      {#if tpl}<span class="small muted">{tpl.label}</span>{/if}
+    </div>
+    {#if kind !== 'staff'}
+      <details class="practice" open={app.explain}>
+        <summary>Good practice for a {KIND_LABEL[kind].toLowerCase()} pass</summary>
+        <ul class="plain small">
+          {#each guidanceFor(kind === 'contractor' ? 'contractor' : 'visitor').filter((g) => kind !== 'temporary' || ['visitor-distinct', 'visitor-expires', 'visitor-return', 'visitor-worn'].includes(g.id)) as g (g.id)}
+            <li><strong>{g.title}.</strong> {kind === 'temporary' ? g.text.replaceAll('visitor pass', 'temporary pass').replaceAll('visitor', 'holder') : g.text} <Sources sources={g.sources} /></li>
+          {/each}
+        </ul>
+        <p class="tiny muted">The security rating in the side panel uses this list for {KIND_LABEL[kind].toLowerCase()} passes, not the staff-badge checklist.</p>
+      </details>
+    {/if}
+    <details bind:open={galleryOpen}>
+      <summary>{galleryOpen ? 'Sample cards in your brand' : 'Choose a different layout, or add a visitor or contractor pass'}</summary>
+      <div class="gal"><Gallery /></div>
+    </details>
+  </section>
+
+  <h2>How will the cards be made?</h2>
   <Explain>
     <p>
       This decides what is possible. A desktop card printer and a card factory can do very different things, so choosing here means later steps only offer
@@ -79,7 +123,7 @@
   </section>
 
   <div class="stack" role="radiogroup" aria-label="Production route">
-    <h2>Production route</h2>
+    <h3>Production route</h3>
     <p class="small suggestion"><strong>For {app.design.quantity.toLocaleString()} cards:</strong> {suggestion}</p>
 
     <OptionCard selected={mode === 'desktop'} onselect={() => mode !== 'desktop' && pick({ kind: 'generic', cls: 'desktop-dtc' })} title="Print them myself on a desktop card printer">
@@ -254,5 +298,18 @@
   .facts dd {
     margin: 0;
     font-size: 0.9rem;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .gal {
+    padding-top: 0.8rem;
+  }
+  .practice ul {
+    display: grid;
+    gap: 0.5rem;
+    padding-top: 0.6rem;
   }
 </style>

@@ -1,7 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte'
+  import { saveDesignFile } from './lib/files'
   import type { Design } from './lib/model/types'
-  import { app, STEPS } from './lib/state.svelte'
+  import { app, STEPS, type Theme } from './lib/state.svelte'
   import Export from './lib/steps/Export.svelte'
   import Features from './lib/steps/Features.svelte'
   import Layout from './lib/steps/Layout.svelte'
@@ -9,6 +10,7 @@
   import Review from './lib/steps/Review.svelte'
   import Start from './lib/steps/Start.svelte'
   import Technology from './lib/steps/Technology.svelte'
+  import DesignMenu from './lib/ui/DesignMenu.svelte'
   import Summary from './lib/ui/Summary.svelte'
 
   onMount(() => {
@@ -18,39 +20,11 @@
   const index = $derived(STEPS.findIndex((s) => s.id === app.step))
   const wide = $derived(app.step === 'layout')
   const errors = $derived(app.issues.filter((i) => i.severity === 'error').length)
-  let fileInput: HTMLInputElement | undefined = $state()
-  let menuOpen = $state(false)
   let notice = $state<string | null>(null)
+  const saveFile = () => saveDesignFile($state.snapshot(app.design) as Design)
 
-  function saveFile() {
-    const blob = new Blob([JSON.stringify($state.snapshot(app.design), null, 1)], { type: 'application/json' })
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(blob)
-    a.download = `${app.design.name.replace(/[^\w-]+/g, '-').toLowerCase() || 'badge'}.badgeforge.json`
-    a.click()
-    URL.revokeObjectURL(a.href)
-    menuOpen = false
-  }
-
-  async function openFile(e: Event) {
-    const file = (e.currentTarget as HTMLInputElement).files?.[0]
-    if (!file) return
-    try {
-      const d = JSON.parse(await file.text()) as Design
-      if (d.schema !== 1 || !d.sides?.front || !d.card) throw new Error('not a badgeforge design')
-      app.replaceDesign(d)
-      notice = `Opened "${d.name}".`
-    } catch {
-      notice = 'That file is not a badgeforge design.'
-    }
-    menuOpen = false
-    ;(e.currentTarget as HTMLInputElement).value = ''
-  }
-
-  function startOver() {
-    if (confirm('Start a new design? The current one will be cleared from this browser. Save it to a file first if you want to keep it.')) app.reset()
-    menuOpen = false
-  }
+  const THEME_NEXT: Record<Theme, Theme> = { auto: 'light', light: 'dark', dark: 'auto' }
+  const THEME_LABEL: Record<Theme, string> = { auto: 'Auto', light: 'Light', dark: 'Dark' }
 
   function onKey(e: KeyboardEvent) {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement).tagName)
@@ -82,10 +56,7 @@
     </svg>
     <span>badgeforge</span>
   </div>
-  <label class="name">
-    <span class="sr-only">Design name</span>
-    <input type="text" bind:value={app.design.name} onchange={() => app.commit()} />
-  </label>
+  <DesignMenu onnotice={(m) => (notice = m)} />
   <div class="grow"></div>
   <div class="row actions">
     <button class="btn quiet icon" onclick={() => app.undo()} disabled={!app.canUndo} aria-label="Undo" title="Undo (Ctrl+Z)">
@@ -102,17 +73,20 @@
       />
       <span>Explanations</span>
     </label>
-    <div class="menu">
-      <button class="btn" aria-expanded={menuOpen} aria-haspopup="true" onclick={() => (menuOpen = !menuOpen)}>File</button>
-      {#if menuOpen}
-        <div class="drop" role="menu">
-          <button role="menuitem" onclick={saveFile}>Save design to a file <kbd>Ctrl S</kbd></button>
-          <button role="menuitem" onclick={() => fileInput?.click()}>Open a design file…</button>
-          <button role="menuitem" onclick={startOver}>Start a new design</button>
-        </div>
-      {/if}
-      <input bind:this={fileInput} type="file" accept=".json,application/json" hidden onchange={openFile} />
-    </div>
+    <button class="btn quiet theme" onclick={() => app.setTheme(THEME_NEXT[app.theme])} aria-label={`Colour theme: ${THEME_LABEL[app.theme]}${app.theme === 'auto' ? ' (follows your device)' : ''}. Change to ${THEME_LABEL[THEME_NEXT[app.theme]]}.`} title="Light or dark colours. Auto follows your device.">
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+        {#if app.theme === 'dark'}
+          <path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z" fill="currentColor" />
+        {:else if app.theme === 'light'}
+          <circle cx="10" cy="10" r="3.6" fill="currentColor" />
+          <path d="M10 1.8v2.4M10 15.8v2.4M1.8 10h2.4M15.8 10h2.4M4.2 4.2l1.7 1.7M14.1 14.1l1.7 1.7M4.2 15.8l1.7-1.7M14.1 5.9l1.7-1.7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+        {:else}
+          <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.7" />
+          <path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor" />
+        {/if}
+      </svg>
+      <span>{THEME_LABEL[app.theme]}</span>
+    </button>
   </div>
 </header>
 
@@ -204,17 +178,10 @@
     font-size: 1.1rem;
     letter-spacing: -0.02em;
   }
-  .name input {
-    width: 15rem;
-    max-width: 40vw;
-    border-color: transparent;
-    background: transparent;
-    font-weight: 600;
-  }
-  .name input:hover,
-  .name input:focus {
-    border-color: var(--line);
-    background: var(--surface);
+  .theme {
+    gap: 0.35rem;
+    padding: 0.3rem 0.6rem;
+    font-size: 0.85rem;
   }
   .toggle {
     display: inline-flex;
@@ -225,43 +192,6 @@
     font-size: 0.88rem;
     font-weight: 600;
     cursor: pointer;
-  }
-  .menu {
-    position: relative;
-  }
-  .drop {
-    position: absolute;
-    right: 0;
-    top: calc(100% + 6px);
-    z-index: 50;
-    display: grid;
-    min-width: 16rem;
-    padding: 0.3rem;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    box-shadow: var(--shadow);
-  }
-  .drop button {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    min-height: 38px;
-    padding: 0.4rem 0.7rem;
-    border: 0;
-    border-radius: 7px;
-    background: transparent;
-    text-align: left;
-    cursor: pointer;
-    font-size: 0.9rem;
-  }
-  .drop button:hover {
-    background: var(--line-2);
-  }
-  kbd {
-    font: inherit;
-    font-size: 0.75rem;
-    color: var(--muted);
   }
   .notice {
     display: flex;
