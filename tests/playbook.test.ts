@@ -1,9 +1,8 @@
 // The checking playbook: the checks come out of the design, the guard copy holds no secrets,
 // and the PDF is a readable document.
-import { execFileSync } from 'node:child_process'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { PDFDocument } from 'pdf-lib'
+import { decodePDFRawStream, PDFArray, PDFDocument, PDFRawStream } from 'pdf-lib'
 import { describe, expect, it } from 'vitest'
 import { checkpoints } from '../src/lib/export/checks'
 import { playbookPdf, withoutSecrets } from '../src/lib/export/playbook'
@@ -43,7 +42,21 @@ export function richDesign(): Design {
   return d
 }
 
-const text = (file: string) => execFileSync('pdftotext', ['-layout', file, '-'], { encoding: 'utf8' })
+/** The words written on the pages (not the outlined lettering inside the card pictures). */
+async function text(bytes: Uint8Array): Promise<string> {
+  const doc = await PDFDocument.load(bytes)
+  const out: string[] = []
+  for (const page of doc.getPages()) {
+    const c = page.node.Contents()
+    const streams = c instanceof PDFArray ? c.asArray().map((r) => doc.context.lookup(r)) : [c]
+    for (const s of streams) {
+      if (!(s instanceof PDFRawStream)) continue
+      const ops = new TextDecoder('latin1').decode(decodePDFRawStream(s).decode())
+      for (const m of ops.matchAll(/<([0-9A-Fa-f]+)>\s*Tj/g)) out.push(m[1].replace(/../g, (h) => String.fromCharCode(parseInt(h, 16))))
+    }
+  }
+  return out.join(' ')
+}
 
 describe('microtext with a deliberate error', () => {
   const fonts = loadFonts()
@@ -100,8 +113,8 @@ describe('checking playbook', () => {
     expect(g.getPage(0).getWidth()).toBeCloseTo(595.28, 1)
     expect(s.getPage(0).getWidth()).toBe(612)
 
-    const gt = text(gf)
-    const st = text(sf)
+    const gt = await text(guard)
+    const st = await text(sup)
     for (const t of [gt, st]) {
       expect(t).toContain('Cheat sheet')
       expect(t).toContain('Northwind staff badge')
