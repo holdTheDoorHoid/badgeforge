@@ -166,11 +166,20 @@ export interface Printer {
   id: string
   brand: string
   model: string
+  /**
+   * Follows the maker's own listing: `discontinued` when the maker says so, files the model as
+   * legacy, has dropped it from its catalogue or has retired the brand. A reseller may still
+   * have stock; the notes say when one did.
+   */
   status: 'current' | 'discontinued'
   cls: 'desktop-dtc' | 'desktop-retransfer' | 'desktop-inkjet' | 'desktop-laser'
   dpi: number
-  /** Unprintable border on each edge. 0 for over-the-edge. */
-  marginMm: number
+  /**
+   * Unprintable border on each edge. 0 for over-the-edge. Left out when the maker does not
+   * publish it; the tool then assumes 1 mm for a direct-to-card printer, or over the edge for
+   * other kinds, and says so.
+   */
+  marginMm?: number
   /**
    * Bitmap the maker's driver or SDK documents for a full card, in pixels, long edge first
    * (for example [1016, 648]). Left out when the maker does not publish one.
@@ -193,7 +202,8 @@ export interface ArtworkSpec {
   /** True when the supplier publishes artwork requirements; false means we use safe defaults. */
   published: boolean
   formats: string[]
-  colourMode: 'CMYK' | 'RGB' | 'either'
+  /** Left out when the supplier does not say. `either` only when both are stated as accepted. */
+  colourMode?: 'CMYK' | 'RGB' | 'either'
   dpi?: number
   bleedMm?: number
   safeMm?: number
@@ -209,8 +219,10 @@ export interface Manufacturer {
   id: string
   name: string
   country: string
-  region: 'north-america' | 'europe' | 'uk' | 'asia-pacific' | 'latin-america' | 'middle-east-africa' | 'global'
+  /** `unknown` when no page read says where the supplier is. */
+  region: 'north-america' | 'europe' | 'uk' | 'asia-pacific' | 'latin-america' | 'middle-east-africa' | 'global' | 'unknown'
   cls: 'bureau' | 'commercial' | 'high-security'
+  /** Where the supplier's card service starts. This may be a section of a larger site. */
   url: string
   summary: string
   /** Credential technology ids offered. Empty means not stated; treat as "ask". */
@@ -220,8 +232,16 @@ export interface Manufacturer {
   features: string[]
   /** True when `features` is known to be the full list rather than a partial one. */
   featuresComplete: boolean
+  /**
+   * Security options the supplier names without saying what they are (for example "hologram"
+   * with no word on how it is made). Shown as things to ask about; never matched to a feature.
+   */
+  mentions?: string[]
+  /** Smallest order of printed cards. Left out when not stated. */
   moq?: number
   leadTimeDays?: [number, number]
+  /** Whether `leadTimeDays` counts working or calendar days. Left out when the source does not say. */
+  leadTimeUnit?: 'working' | 'calendar'
   artwork: ArtworkSpec
   sources: Source[]
 }

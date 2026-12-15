@@ -91,8 +91,8 @@ Roughly in order of value to users:
 4. Supplier-specific export presets: guides inside or outside the press file,
    crop marks on or off, uneven bleeds.
 5. A PDF/X-4 output intent, or an optional preflight step.
-6. Work through the supplier outreach plan in `docs/outreach/`, record the
-   replies in the datasets, and fix the inconsistent records the plan lists.
+6. Work through the supplier outreach plan in `docs/outreach/` and record the
+   replies in the datasets.
 7. Have a hologram maker review the layered hologram artwork and brief.
 8. Self-expiring paper visitor badges and adhesive label sizes as card types.
 9. Other card sizes and a second language.

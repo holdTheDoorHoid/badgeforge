@@ -358,7 +358,6 @@
   "status": "current",
   "cls": "desktop-dtc",
   "dpi": 300,
-  "marginMm": 1,
   "flags": [
    "k-resin"
   ],
@@ -386,7 +385,7 @@
    "basis": "derived",
    "note": "Sigma YMCKT 500 ribbon kit $188.89 / 500 = $0.378."
   },
-  "notes": "Margin not published; 1 mm is a working assumption. Single-sided only; Entrust ribbons end in T (topcoat) where other brands use O (overlay).",
+  "notes": "Edge margin not published. Single-sided only; Entrust ribbons end in T (topcoat) where other brands use O (overlay).",
   "sources": [
    {
     "title": "IDSecurityOnline: Entrust Sigma DS1 single-sided printers (Entrust specification table and price)",
@@ -409,7 +408,6 @@
   "status": "current",
   "cls": "desktop-dtc",
   "dpi": 300,
-  "marginMm": 1,
   "flags": [
    "k-resin",
    "uv-panel",
@@ -442,7 +440,7 @@
    "basis": "derived",
    "note": "Sigma YMCKT 500 ribbon kit $188.89 / 500 = $0.378."
   },
-  "notes": "Margin not published; 1 mm is a working assumption. The UV fluorescent (F) and Luster (L) panels come only in duplex ribbon sets (YMCKF-KT and YMCKL-KT, 300 images), so a UV or Luster design uses a dual-sided ribbon set.",
+  "notes": "Edge margin not published. The UV fluorescent (F) and Luster (L) panels come only in duplex ribbon sets (YMCKF-KT and YMCKL-KT, 300 images), so a UV or Luster design uses a dual-sided ribbon set.",
   "sources": [
    {
     "title": "Entrust Sigma DS2 Direct-to-Card Printer data sheet (DS21Q3)",
@@ -477,7 +475,6 @@
   "status": "current",
   "cls": "desktop-dtc",
   "dpi": 300,
-  "marginMm": 1,
   "flags": [
    "k-resin",
    "uv-panel",
@@ -507,7 +504,7 @@
    "basis": "derived",
    "note": "Sigma YMCKT 500 ribbon kit $188.89 / 500 = $0.378."
   },
-  "notes": "Margin not published; 1 mm is a working assumption. Lamination and tactile impression need add-on modules, the UV (F) and Luster (L) panels come only in duplex ribbon sets, and a reseller also lists 600 dpi configurations whose datasheet was not read.",
+  "notes": "Edge margin not published. Lamination and tactile impression need add-on modules, the UV (F) and Luster (L) panels come only in duplex ribbon sets, and a reseller also lists 600 dpi configurations whose datasheet was not read.",
   "sources": [
    {
     "title": "Entrust Sigma DS3 Direct-to-Card Printer data sheet (DS21Q1)",
@@ -785,7 +782,7 @@
    "basis": "derived",
    "note": "YMCKO 200 ribbon $70.40 / 200 = $0.352."
   },
-  "notes": "Superseded by the Zenius 2 but still stocked by a reseller in December 2026; the end-of-sale date is not published. Single-sided only, encoders need the Expert version, and the margin is derived as 0 from the Evolis direct-to-card canvas.",
+  "notes": "Superseded by the Zenius 2 but still listed in the printer range on the Evolis SDK site and stocked by a reseller in December 2026, so it is marked current; the end-of-sale date is not published. Single-sided only, encoders need the Expert version, and the margin is derived as 0 from the Evolis direct-to-card canvas.",
   "sources": [
    {
     "title": "Evolis Zenius brochure (KB-ZEN1-064-ENG-A4 Rev D1, 10/2016)",
@@ -948,7 +945,7 @@
    "CR80"
   ],
   "materials": [],
-  "notes": "Only the Evolis SDK pages were read: resolution and canvas are the general figures the SDK gives for its direct-to-card range, and the margin is derived as 0 from that canvas. No datasheet, price or reseller listing was found, so its sale status is not verified.",
+  "notes": "Only the Evolis SDK pages were read. It is marked current because the SDK site lists it in the printer range and not under Legacy, but no datasheet, price or reseller listing was found, so check that it can still be bought. Resolution and canvas are the general figures the SDK gives for its direct-to-card range, and the margin is derived as 0 from that canvas.",
   "sources": [
    {
     "title": "Evolis SDK: Elypso printer page",
@@ -2527,7 +2524,6 @@
   "status": "current",
   "cls": "desktop-laser",
   "dpi": 1200,
-  "marginMm": 0,
   "flags": [
    "laser-engraving",
    "dpi-600",
@@ -2552,7 +2548,7 @@
    "polycarbonate",
    "petg"
   ],
-  "notes": "Formerly the Matica LCP9660: a 20 W fibre laser engraver (1200 dpi) combined with an MC660 retransfer colour module (600 dpi). Government-ID class equipment with no published price; edge behaviour is not published for this model, so the 0 mm margin assumes the retransfer colour module.",
+  "notes": "Formerly the Matica LCP9660: a 20 W fibre laser engraver (1200 dpi) combined with an MC660 retransfer colour module (600 dpi). Government-ID class equipment with no published price; edge margin not published for this model; its retransfer colour module suggests it prints over the edge.",
   "sources": [
    {
     "title": "Identis LCP9660 product page",
@@ -2934,7 +2930,6 @@
   "status": "current",
   "cls": "desktop-dtc",
   "dpi": 300,
-  "marginMm": 1,
   "flags": [
    "k-resin",
    "uv-panel"
@@ -2967,7 +2962,7 @@
    "basis": "derived",
    "note": "YMCKO 100 ribbon $69.99 / 100 = $0.70."
   },
-  "notes": "Margin not published; 1 mm is a working assumption. Hand-fed and single-sided; UV is a separate ribbon rather than a panel in the colour ribbon, so a UV layer means a second pass with a ribbon change.",
+  "notes": "Edge margin not published. Hand-fed and single-sided; UV is a separate ribbon rather than a panel in the colour ribbon, so a UV layer means a second pass with a ribbon change.",
   "sources": [
    {
     "title": "Seaory S25 product page",
@@ -3001,7 +2996,6 @@
   "status": "current",
   "cls": "desktop-dtc",
   "dpi": 300,
-  "marginMm": 1,
   "flags": [
    "k-resin",
    "uv-panel"
@@ -3034,7 +3028,7 @@
    "basis": "derived",
    "note": "YMCKO 300 ribbon $99.95 / 300 = $0.33."
   },
-  "notes": "Margin not published; 1 mm is a working assumption. Single-sided with a 100-card hopper; UV is a separate ribbon rather than a panel in the colour ribbon, so a UV layer means a second pass with a ribbon change.",
+  "notes": "Edge margin not published. Single-sided with a 100-card hopper; UV is a separate ribbon rather than a panel in the colour ribbon, so a UV layer means a second pass with a ribbon change.",
   "sources": [
    {
     "title": "Seaory S26 product page",
@@ -3068,7 +3062,6 @@
   "status": "current",
   "cls": "desktop-dtc",
   "dpi": 300,
-  "marginMm": 1,
   "flags": [
    "dual-sided",
    "k-resin",
@@ -3102,7 +3095,7 @@
    "basis": "derived",
    "note": "YMCKO 300 ribbon $99.95 / 300 = $0.33 for a single-sided card."
   },
-  "notes": "Margin not published; 1 mm is a working assumption. Dual-sided as standard; UV is a separate ribbon rather than a panel in the colour ribbon, so a UV layer means a second pass with a ribbon change.",
+  "notes": "Edge margin not published. Dual-sided as standard; UV is a separate ribbon rather than a panel in the colour ribbon, so a UV layer means a second pass with a ribbon change.",
   "sources": [
    {
     "title": "Seaory S28 product page",
@@ -3413,7 +3406,6 @@
   "status": "current",
   "cls": "desktop-dtc",
   "dpi": 300,
-  "marginMm": 1,
   "flags": [
    "k-resin"
   ],
@@ -3437,7 +3429,7 @@
    "basis": "derived",
    "note": "YMCKT 250 ribbon $95.99 / 250 = $0.384."
   },
-  "notes": "Margin not published; 1 mm is a working assumption. AlphaCard house brand: the maker is not named, though the part numbers and YMCKT ribbon naming match Entrust conventions (unconfirmed), and card sizes are not published.",
+  "notes": "Edge margin not published. AlphaCard house brand: the maker is not named, though the part numbers and YMCKT ribbon naming match Entrust conventions (unconfirmed), and card sizes are not published.",
   "sources": [
    {
     "title": "AlphaCard: Authentys Pro 150 single or dual-sided ID card printer",
@@ -3466,7 +3458,6 @@
   "status": "current",
   "cls": "desktop-dtc",
   "dpi": 300,
-  "marginMm": 1,
   "flags": [
    "k-resin"
   ],
@@ -3488,7 +3479,7 @@
    "basis": "derived",
    "note": "YMCKO 300 ribbon $115.66 / 300 = $0.386; YMCKO 200 ribbon $89.96 / 200 = $0.450."
   },
-  "notes": "Margin not published; 1 mm is a working assumption. AlphaCard house brand whose part numbers match the Magicard 300 (inferred, not stated by either company), so the print method and fuller specifications should be checked against that record.",
+  "notes": "Edge margin not published. AlphaCard house brand whose part numbers match the Magicard 300 (inferred, not stated by either company), so the print method and fuller specifications should be checked against that record.",
   "sources": [
    {
     "title": "AlphaCard: Authentys Pro printer listings (prices)",
@@ -3511,7 +3502,6 @@
   "status": "current",
   "cls": "desktop-dtc",
   "dpi": 300,
-  "marginMm": 1,
   "flags": [
    "k-resin"
   ],
@@ -3533,7 +3523,7 @@
    "basis": "derived",
    "note": "YMCKO 300 ribbon $115.66 / 300 = $0.386; YMCKO 200 ribbon $89.96 / 200 = $0.450."
   },
-  "notes": "Margin not published; 1 mm is a working assumption. AlphaCard house brand whose part numbers match the Magicard 600 (inferred, not stated by either company); the listing gives 300 dpi, and the print method should be checked against that record.",
+  "notes": "Edge margin not published. AlphaCard house brand whose part numbers match the Magicard 600 (inferred, not stated by either company); the listing gives 300 dpi, and the print method should be checked against that record.",
   "sources": [
    {
     "title": "AlphaCard: Authentys Pro printer listings (prices)",
@@ -3556,7 +3546,6 @@
   "status": "current",
   "cls": "desktop-dtc",
   "dpi": 300,
-  "marginMm": 1,
   "flags": [
    "k-resin",
    "holo-overlay",
@@ -3587,7 +3576,7 @@
    "basis": "derived",
    "note": "YMCKO 300 ribbon $130.00 / 300 = $0.433; YMCKO 200 ribbon $115.00 / 200 = $0.575."
   },
-  "notes": "Margin not published; 1 mm is a working assumption. IDville states it is comparable to the Magicard 600 and it ships with Magicard drivers, so use that record for fuller specifications; IDville lists 600 x 300 dpi, which on the Magicard 600 applies to resin black only, and a smart card encoder is optional (type not stated).",
+  "notes": "Edge margin not published. IDville states it is comparable to the Magicard 600 and it ships with Magicard drivers, so use that record for fuller specifications; IDville lists 600 x 300 dpi, which on the Magicard 600 applies to resin black only, and a smart card encoder is optional (type not stated).",
   "sources": [
    {
     "title": "IDville: ID Maker Apex ID card printer system",
@@ -3613,7 +3602,6 @@
   "status": "current",
   "cls": "desktop-dtc",
   "dpi": 300,
-  "marginMm": 1,
   "flags": [
    "k-resin"
   ],
@@ -3648,7 +3636,7 @@
    "basis": "derived",
    "note": "YMCKT 500 ribbon $190.00 / 500 = $0.38; YMCKT 250 ribbon $100.00 / 250 = $0.40."
   },
-  "notes": "Margin not published; 1 mm is a working assumption. IDville states it is comparable to the Entrust Sigma DS3, so use that record for authoritative specifications; IDville's own pages conflict on resolution (300 x 1200 dpi in the table, 600 x 600 dpi in the description) and describe UV, holographic, luster and tactile features as options.",
+  "notes": "Edge margin not published. IDville states it is comparable to the Entrust Sigma DS3, so use that record for authoritative specifications; IDville's own pages conflict on resolution (300 x 1200 dpi in the table, 600 x 600 dpi in the description) and describe UV, holographic, luster and tactile features as options.",
   "sources": [
    {
     "title": "IDville: ID Maker Eclipse ID card printer system",
@@ -3674,7 +3662,6 @@
   "status": "current",
   "cls": "desktop-dtc",
   "dpi": 300,
-  "marginMm": 1,
   "flags": [
    "k-resin",
    "uv-panel"
@@ -3704,7 +3691,7 @@
    "basis": "derived",
    "note": "YMCKO 300 ribbon $126.00 / 300 = $0.42; YMCKO 200 ribbon $95.00 / 200 = $0.475."
   },
-  "notes": "Margin not published; 1 mm is a working assumption. It uses an Evolis driver and firmware and its figures are consistent with the Evolis Primacy 2, but IDville does not name the model; listed at 300 x 600 dpi, with UV from a YMCKOO ribbon and an optional smart card encoder (type not stated).",
+  "notes": "Edge margin not published. It uses an Evolis driver and firmware and its figures are consistent with the Evolis Primacy 2, but IDville does not name the model; listed at 300 x 600 dpi, with UV from a YMCKOO ribbon and an optional smart card encoder (type not stated).",
   "sources": [
    {
     "title": "IDville: ID Maker Infinity ID card printer system",
@@ -3730,7 +3717,6 @@
   "status": "current",
   "cls": "desktop-dtc",
   "dpi": 300,
-  "marginMm": 1,
   "flags": [
    "k-resin"
   ],
@@ -3755,7 +3741,7 @@
    "basis": "derived",
    "note": "YMCKO 200 ribbon $115.00 / 200 = $0.575."
   },
-  "notes": "Margin not published; 1 mm is a working assumption. IDville states it is comparable to the Evolis Zenius; single-sided with no encoder listed, and cards up to 30 mil.",
+  "notes": "Edge margin not published. IDville states it is comparable to the Evolis Zenius; single-sided with no encoder listed, and cards up to 30 mil.",
   "sources": [
    {
     "title": "IDville: ID Maker Zenius Touch ID card printer system",
@@ -3855,7 +3841,6 @@
   "status": "current",
   "cls": "desktop-dtc",
   "dpi": 300,
-  "marginMm": 1,
   "flags": [
    "k-resin"
   ],
@@ -3876,7 +3861,7 @@
    "pvc",
    "composite"
   ],
-  "notes": "Margin not published; 1 mm is a working assumption. The datasheet is dated 2022 and the maker's product page was not reached, so its sale status is not verified; dual-sided printing needs the flipper module and no price could be read.",
+  "notes": "Edge margin not published. The datasheet is dated 2022 and the maker's product page was not reached, so its sale status is not verified; dual-sided printing needs the flipper module and no price could be read.",
   "sources": [
    {
     "title": "HiTi CS-200e datasheet",
@@ -3899,7 +3884,6 @@
   "status": "current",
   "cls": "desktop-dtc",
   "dpi": 300,
-  "marginMm": 1,
   "flags": [
    "k-resin"
   ],
@@ -3919,7 +3903,7 @@
    "pvc",
    "composite"
   ],
-  "notes": "Margin not published; 1 mm is a working assumption. Hand-fed and single-sided; the maker's site could not be reached, so its sale status is not verified and no price could be read.",
+  "notes": "Edge margin not published. Hand-fed and single-sided; the maker's site could not be reached, so its sale status is not verified and no price could be read.",
   "sources": [
    {
     "title": "Pointman Nuvia N10 datasheet",
@@ -3942,7 +3926,6 @@
   "status": "current",
   "cls": "desktop-dtc",
   "dpi": 300,
-  "marginMm": 1,
   "flags": [
    "k-resin",
    "uv-panel"
@@ -3964,7 +3947,7 @@
    "pvc",
    "composite"
   ],
-  "notes": "Margin not published; 1 mm is a working assumption. UV needs the UCYMCK ribbon; the maker's site could not be reached, so sale status is not verified, and the two documents read disagree on print speeds and ribbon yields.",
+  "notes": "Edge margin not published. UV needs the UCYMCK ribbon; the maker's site could not be reached, so sale status is not verified, and the two documents read disagree on print speeds and ribbon yields.",
   "sources": [
    {
     "title": "Pointman Nuvia ID card printer user manual",
@@ -4212,7 +4195,7 @@
    "low": 8592,
    "high": 8592,
    "basis": "published",
-   "note": "IDSecurityOnline web price, dual-sided with magnetic encoding (the only configuration read)."
+   "note": "IDSecurityOnline web price, dual-sided with magnetic encoding (the only configuration read). No longer in the maker's range: this was a reseller's remaining-stock price in December 2026."
   },
   "costPerCard": {
    "low": 0.29,
@@ -4486,7 +4469,6 @@
   "status": "discontinued",
   "cls": "desktop-dtc",
   "dpi": 300,
-  "marginMm": 1,
   "flags": [
    "k-resin",
    "uv-panel"
@@ -4519,7 +4501,7 @@
    "basis": "derived",
    "note": "YMCKO 750 ribbon $252.00 / 750 = $0.34; YMCKO 250 ribbon $95.00 / 250 = $0.38."
   },
-  "notes": "Margin not published; 1 mm is a working assumption. Last sale date at Zebra was 30 November 2025 (support ends 30 December 2030) and the ZC300 Series is the named replacement; UV needs the YMCUvK ribbon, lamination needs 30 mil cards, and only bundle prices were found.",
+  "notes": "Edge margin not published. Last sale date at Zebra was 30 November 2025 (support ends 30 December 2030) and the ZC300 Series is the named replacement; UV needs the YMCUvK ribbon, lamination needs 30 mil cards, and only bundle prices were found.",
   "sources": [
    {
     "title": "Zebra ZXP Series 7 specification sheet",
@@ -4617,7 +4599,6 @@
   "status": "discontinued",
   "cls": "desktop-dtc",
   "dpi": 300,
-  "marginMm": 1,
   "flags": [
    "k-resin"
   ],
@@ -4644,7 +4625,7 @@
    "basis": "derived",
    "note": "YMCKO 280 ribbon $100.00 / 280 = $0.36; YMCKO 200 ribbon $74.00 / 200 = $0.37."
   },
-  "notes": "Margin not published; 1 mm is a working assumption. Discontinued on 30 December 2018 (support ended 30 March 2024) and replaced by the ZC300 and ZC350; no UV or specialty panels are listed, and only bundle prices were found.",
+  "notes": "Edge margin not published. Discontinued on 30 December 2018 (support ended 30 March 2024) and replaced by the ZC300 and ZC350; no UV or specialty panels are listed, and only bundle prices were found.",
   "sources": [
    {
     "title": "Zebra ZXP Series 3 specification sheet",
@@ -4712,7 +4693,7 @@
    "low": 5386.99,
    "high": 6412,
    "basis": "published",
-   "note": "AlphaCard web price to IDSecurityOnline web price, dual-sided; MSRP about $7,695."
+   "note": "AlphaCard web price to IDSecurityOnline web price, dual-sided; MSRP about $7,695. No longer in the maker's range: this was a reseller's remaining-stock price in December 2026."
   },
   "notes": "Formerly the Matica MC660: absent from the Identis catalogue in December 2026 (apparently superseded by the XID-M600) but still sold by US resellers, so its end of sale is not confirmed. Retransfer film with a stock or custom embedded hologram is available, and a laser engraving module is optional.",
   "sources": [
@@ -4803,7 +4784,6 @@
   "status": "discontinued",
   "cls": "desktop-dtc",
   "dpi": 300,
-  "marginMm": 1,
   "flags": [
    "dual-sided",
    "k-resin"
@@ -4828,7 +4808,7 @@
    "low": 3079,
    "high": 3695,
    "basis": "published",
-   "note": "IDSecurityOnline web price to retail price."
+   "note": "IDSecurityOnline web price to retail price. No longer in the maker's range: this was a reseller's remaining-stock price in December 2026."
   },
   "costPerCard": {
    "low": 0.42,
@@ -4836,7 +4816,7 @@
    "basis": "derived",
    "note": "YMCKO3 250 ribbon $104.00 / 250 = $0.416."
   },
-  "notes": "Margin not published; 1 mm is a working assumption. The Team NiSCA brand was retired on 31 July 2026 and the Swiftpro K30D is the recommended replacement, though a reseller still listed this model; the thickness is taken from the 20 to 50 mil figure, which the page pairs with inconsistent millimetre values.",
+  "notes": "Edge margin not published. The Team NiSCA brand was retired on 31 July 2026 and the Swiftpro K30D is the recommended replacement, though a reseller still listed this model; the thickness is taken from the 20 to 50 mil figure, which the page pairs with inconsistent millimetre values.",
   "sources": [
    {
     "title": "IDSecurityOnline: NiSCA PR-C151 dual-sided printer (specifications and price)",

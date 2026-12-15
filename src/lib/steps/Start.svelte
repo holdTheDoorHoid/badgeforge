@@ -1,7 +1,7 @@
 <script lang="ts">
   import { guidanceFor, manufacturers, printers, ROUTE_CLASS_HELP, ROUTE_CLASS_LABEL } from '../data'
   import { formatMoney } from '../engine/pricing'
-  import type { Route, RouteClass } from '../model/types'
+  import type { Manufacturer, Route, RouteClass } from '../model/types'
   import { KIND_LABEL, template as templateById } from '../model/templates'
   import { app } from '../state.svelte'
   import BrandPanel from '../ui/BrandPanel.svelte'
@@ -20,6 +20,15 @@
 
   const printerBrands = $derived([...new Set(printers.map((p) => p.brand))].sort())
   let region = $state('any')
+
+  function leadTime(m: Manufacturer): string {
+    if (!m.leadTimeDays) return 'Not published'
+    const [a, b] = m.leadTimeDays
+    const span = a === b ? `${a}` : `${a}–${b}`
+    if (m.leadTimeUnit === 'working') return `${span} working days`
+    if (m.leadTimeUnit === 'calendar') return `${span} days (about ${Math.round(a / 7) === Math.round(b / 7) ? Math.round(a / 7) : `${Math.round(a / 7)} to ${Math.round(b / 7)}`} weeks)`
+    return `${span} days (working or calendar days not stated)`
+  }
   const regions = $derived([...new Set(manufacturers.map((m) => m.region))].sort())
   const makers = $derived(manufacturers.filter((m) => region === 'any' || m.region === region || m.region === 'global'))
 
@@ -164,7 +173,7 @@
         {#if selectedPrinter}
           <dl class="facts">
             <div><dt>Resolution</dt><dd>{selectedPrinter.dpi} dpi</dd></div>
-            <div><dt>Edge</dt><dd>{selectedPrinter.marginMm > 0 ? `${selectedPrinter.marginMm} mm unprinted border` : selectedPrinter.cls === 'desktop-retransfer' ? 'Prints over the edge' : 'Prints to the edge; a hairline border can show'}</dd></div>
+            <div><dt>Edge</dt><dd>{selectedPrinter.marginMm === undefined ? (app.spec.marginMm > 0 ? `Not published; ${app.spec.marginMm} mm unprinted border assumed` : 'Not published; assumed to print over the edge') : selectedPrinter.marginMm > 0 ? `${selectedPrinter.marginMm} mm unprinted border` : selectedPrinter.cls === 'desktop-retransfer' ? 'Prints over the edge' : 'Prints to the edge; a hairline border can show'}</dd></div>
             <div><dt>Printer price</dt><dd>{formatMoney(selectedPrinter.price)}</dd></div>
             <div><dt>Supplies per card</dt><dd>{formatMoney(selectedPrinter.costPerCard, { perCard: true })}</dd></div>
           </dl>
@@ -211,7 +220,7 @@
             <select bind:value={region}>
               <option value="any">Anywhere</option>
               {#each regions as r (r)}
-                <option value={r}>{r.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase())}</option>
+                <option value={r}>{r === 'unknown' ? 'Location not stated' : r.replace(/-/g, ' ').replace(/^\w/, (c) => c.toUpperCase())}</option>
               {/each}
             </select>
           </label>
@@ -222,9 +231,12 @@
         {#if selectedMaker}
           <p class="small">{selectedMaker.summary} <a href={selectedMaker.url} target="_blank" rel="noopener noreferrer">Website</a></p>
           <dl class="facts">
-            <div><dt>Minimum order</dt><dd>{selectedMaker.moq ? selectedMaker.moq.toLocaleString() + ' cards' : 'Not published'}</dd></div>
-            <div><dt>Lead time</dt><dd>{selectedMaker.leadTimeDays ? `${selectedMaker.leadTimeDays[0]}–${selectedMaker.leadTimeDays[1]} days` : 'Not published'}</dd></div>
+            <div><dt>Minimum order</dt><dd>{selectedMaker.moq ? selectedMaker.moq.toLocaleString() + (selectedMaker.moq === 1 ? ' card' : ' cards') : 'Not published'}</dd></div>
+            <div><dt>Lead time</dt><dd>{leadTime(selectedMaker)}</dd></div>
             <div><dt>Artwork files</dt><dd>{selectedMaker.artwork.formats.join(', ') || 'Not published'}</dd></div>
+            {#if selectedMaker.mentions?.length}
+              <div><dt>Also mentions</dt><dd>{selectedMaker.mentions.join(', ')}. Not described on the pages read: ask for details.</dd></div>
+            {/if}
             <div><dt>Bleed / safe margin</dt><dd>{app.spec.bleedMm} mm / {app.spec.safeMm} mm{selectedMaker.artwork.published ? '' : ' (our defaults)'}</dd></div>
           </dl>
           {#if !selectedMaker.artwork.published}

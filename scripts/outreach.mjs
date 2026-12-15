@@ -104,8 +104,7 @@ const TECH_BAND = [
 const SUPPLIER_FIELDS = [
   { key: 'artwork.published', label: 'published artwork specification', artwork: true, has: (m) => m.artwork.published === true },
   { key: 'artwork.formats', label: 'file formats', artwork: true, has: (m) => m.artwork.formats.length > 0 },
-  // In the data "either" is what a record holds when no colour mode was stated.
-  { key: 'artwork.colourMode', label: 'colour mode', artwork: true, has: (m) => m.artwork.colourMode !== 'either' },
+  { key: 'artwork.colourMode', label: 'colour mode', artwork: true, has: (m) => m.artwork.colourMode !== undefined },
   { key: 'artwork.dpi', label: 'resolution', artwork: true, has: (m) => m.artwork.dpi !== undefined },
   { key: 'artwork.bleedMm', label: 'bleed', artwork: true, has: (m) => m.artwork.bleedMm !== undefined },
   { key: 'artwork.safeMm', label: 'safe margin', artwork: true, has: (m) => m.artwork.safeMm !== undefined },
@@ -170,12 +169,13 @@ function supplierListing(m, cap, asOf) {
   if (m.techs.length) rows.push(`Technologies: ${capped(techNames(m), cap)}`)
   if (m.features.length) rows.push(`Security features: ${capped(featureNames(m), cap)}`)
   if (m.moq !== undefined) rows.push(`Minimum order: ${num(m.moq)} ${m.moq === 1 ? 'card' : 'cards'}`)
-  if (m.leadTimeDays) rows.push(`Lead time: ${range(m.leadTimeDays, 'days')}`)
+  if (m.leadTimeDays) rows.push(`Lead time: ${range(m.leadTimeDays, m.leadTimeUnit === 'working' ? 'working days' : 'days')}`)
+  if (m.mentions?.length) rows.push(`Named on your site without detail: ${m.mentions.join(', ')}`)
   if (m.artwork.published) {
     const a = m.artwork
     const spec = []
     if (a.formats.length) spec.push(a.formats.join(', '))
-    if (a.colourMode !== 'either') spec.push(a.colourMode)
+    if (a.colourMode) spec.push(a.colourMode === 'either' ? 'CMYK or RGB' : a.colourMode)
     if (a.dpi !== undefined) spec.push(`${a.dpi} dpi`)
     if (a.bleedMm !== undefined) spec.push(`${a.bleedMm} mm bleed`)
     if (a.safeMm !== undefined) spec.push(`${a.safeMm} mm safe margin`)
@@ -346,7 +346,7 @@ function analyseBrand(brand, models) {
     noPrice: current.filter((p) => !p.price),
     noCost: models.filter((p) => !p.costPerCard),
     noCanvas: models.filter((p) => !p.canvasPx),
-    marginAssumed: models.filter((p) => /margin not published/i.test(p.notes ?? '')),
+    marginAssumed: models.filter((p) => p.marginMm === undefined),
     asOf: latest(models.flatMap((p) => p.sources.map((s) => s.retrieved))),
   }
 }
@@ -361,7 +361,7 @@ function brandAsks(b, cap) {
   if (b.noCanvas.length) asks.push(`Driver canvas: the bitmap size in pixels for a full card. Missing for ${some(b.noCanvas)}.`)
   if (b.noPrice.length) asks.push(`List price (MSRP): missing for ${b.noPrice.length === b.current.length && b.current.length > 1 ? 'every current model we list' : names(b.noPrice)}.`)
   if (b.noCost.length) asks.push(`Ribbon yields and list prices, to work out cost per card: missing for ${some(b.noCost)}.`)
-  if (b.marginAssumed.length) asks.push(`Edge margin: unpublished, so we assume 1 mm for ${some(b.marginAssumed)}.`)
+  if (b.marginAssumed.length) asks.push(`Edge margin: not published for ${some(b.marginAssumed)}, so the tool has to assume one.`)
   asks.push('Options: UV or fluorescent panels, lamination and custom holographic overlaminates, with any minimum order.')
   if (asks.length < 5) asks.push('Model list: whether it is current, and any models we have missed.')
   return asks.slice(0, 5)
@@ -417,7 +417,7 @@ function brandDraft(b) {
   out.push('## Models and gaps', '')
   out.push('| Model | Record id | Status | Price | Cost per card | Canvas (px) | Edge margin |', '| --- | --- | --- | --- | --- | --- | --- |')
   for (const p of b.models) {
-    const margin = /margin not published/i.test(p.notes ?? '') ? `${p.marginMm} mm (assumed)` : `${p.marginMm} mm`
+    const margin = p.marginMm === undefined ? 'not published' : `${p.marginMm} mm`
     out.push(`| ${cell(p.model)} | \`${p.id}\` | ${p.status} | ${p.price ? 'on file' : p.status === 'current' ? 'missing' : 'not needed'} | ${p.costPerCard ? 'on file' : 'missing'} | ${p.canvasPx ? p.canvasPx.join(' x ') : 'missing'} | ${margin} |`)
   }
   out.push('')
@@ -473,7 +473,7 @@ function vendorsPage(suppliers, brands) {
 
   out.push('## Printer brands', '')
   out.push('Wave 3. "Price" is counted over current models only, because a discontinued model has no list price to ask for. "Cost per card" and "canvas size" are counted over every model, since people still own the older ones. "Margin assumed" counts models whose edge margin is a 1 mm working assumption in the record.', '')
-  out.push('| Brand | Models (current + discontinued) | Price missing | Cost per card missing | Canvas size missing | Margin assumed | Maker page among sources | Draft |', '| --- | --- | --- | --- | --- | --- | --- | --- |')
+  out.push('| Brand | Models (current + discontinued) | Price missing | Cost per card missing | Canvas size missing | Margin not published | Maker page among sources | Draft |', '| --- | --- | --- | --- | --- | --- | --- | --- |')
   const gapCell = (list, of) => (of === 0 ? 'none to ask for' : list.length ? `${list.length} of ${of}: ${cell(modelNames(list).join(', '))}` : `0 of ${of}`)
   for (const b of brands) {
     out.push(`| ${cell(b.brand)} | ${b.models.length} (${b.current.length} + ${b.discontinued.length}) | ${gapCell(b.noPrice, b.current.length)} | ${gapCell(b.noCost, b.models.length)} | ${gapCell(b.noCanvas, b.models.length)} | ${gapCell(b.marginAssumed, b.models.length)} | ${b.makerHosts.length ? b.makerHosts.join(', ') : 'no'} | [draft](drafts/printer-${b.slug}.md) |`)

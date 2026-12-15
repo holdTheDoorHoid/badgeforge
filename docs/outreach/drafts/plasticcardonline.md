@@ -62,7 +62,7 @@ If you would rather not hear from us, say so and we will not write again.
 
 For your reference. Do not paste this into the message.
 
-> Online plastic card printer that takes orders from 100 litho printed cards. Its pages date from about 2008 and the company's location could not be established, so check carefully before ordering.
+> Online plastic card printer that takes orders from 100 litho printed cards. Its pages carry copyright dates of 2008 and 2010 and the company's location could not be established, so check carefully before ordering.
 
 Artwork notes on file: Old content: treat these figures as an example, not a current guarantee. Finished card 85.5 x 54 mm, artwork with bleed 89 x 57 mm, which is 1.75 mm of bleed on each short edge and 1.5 mm on each long edge. CorelDRAW is the preferred format, with text, symbols and patterns as vectors. Black text should be 100% K. Keep tints between 18% and 85%, and background patterns no lighter than 8%. Lines no thinner than 0.076 mm. Embossing must be 5 mm from the card edge, and a magnetic stripe sits 4 mm from the edge. Mark quantity and any embossing number range on the artwork.
 
@@ -78,6 +78,6 @@ Security features on file (1): Holographic sticker.
 
 ## Sources behind the record
 
-- Plasticcardonline: plastic card artwork setup: <https://www.plasticcardonline.com/articles/plastic%20card%20artwork%20setup.html> (read 2026-12-14). Note: Footer copyright 2008; pages undated.
+- Plasticcardonline: plastic card artwork setup: <https://www.plasticcardonline.com/articles/plastic%20card%20artwork%20setup.html> (read 2026-12-14). Note: Footer copyright 2008 on this page and 2010 on the home page; pages undated.
 - Plasticcardonline: FAQs: <https://www.plasticcardonline.com/faqs.htm> (read 2026-12-14). Note: The FAQ gives conflicting turnaround figures between 8 and 17 working days, and a sidebar says 5 to 7 days.
-- Plasticcardonline: artwork template: <https://www.plasticcardonline.com/artworktemplate.htm> (read 2026-12-14). Note: Country is not stated. The region is inferred from a phone number that looks like a Hong Kong number and is not confirmed.
+- Plasticcardonline: artwork template: <https://www.plasticcardonline.com/artworktemplate.htm> (read 2026-12-14). Note: Country is not stated. A phone number looks like a Hong Kong number, which is not enough to record a region, so the region is left as unknown.

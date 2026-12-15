@@ -59,7 +59,7 @@ If you would rather not hear from us, say so and we will not write again.
 
 For your reference. Do not paste this into the message.
 
-> German online shop for PVC cards with MIFARE Classic, MIFARE DESFire and NTAG chips, sold from a single card, with printing on one or both sides as an option. No artwork specification was read.
+> German online shop for PVC cards with MIFARE Classic, MIFARE DESFire and NTAG chips. Blank cards are sold singly; printing on one or both sides is an option whose minimum quantity was not captured, so no minimum order is recorded. No artwork specification was read.
 
 ## Every gap in the record
 

@@ -26,8 +26,9 @@ badgeforge is only for an organisation's own staff badges, not government identi
 
 We currently list you as offering (from public pages read on 14 December 2026):
 - Card bodies: PVC, PETG, recycled or eco material
-- Technologies: MIFARE Classic 1K / 4K / Mini and 5 more
-- Security features: Optically variable ink and 2 more
+- Technologies: 6 on file
+- Security features: 3 on file
+- Named on your site without detail: customised hologram
 
 Gaps we would like to fill:
 - Staff badges: whether you take such orders, and from what quantity.
@@ -62,7 +63,7 @@ If you would rather not hear from us, say so and we will not write again.
 
 For your reference. Do not paste this into the message.
 
-> Smart card factory and personalisation bureau that sells access control ID cards with MIFARE and DESFire options, custom holograms and colour-shifting ink. It suits larger orders that need a factory made card.
+> Smart card factory and personalisation bureau that sells access control ID cards with MIFARE and DESFire options, hot stamping, colour-shifting ink and a customised hologram of a kind it does not describe. It suits larger orders that need a factory made card.
 
 ## Every gap in the record
 
@@ -78,6 +79,6 @@ Security features on file (3): Optically variable ink (OVI), Custom hot-stamped 
 
 ## Sources behind the record
 
-- dz card: enterprise security: <https://www.dzcard.com/for-business/enterprise-security> (read 2026-12-14). Note: MIFARE and DESFire are offered as emulations on dual interface chips. 125 kHz, iCLASS, Seos, LEGIC and DESFire EV3 are not mentioned.
+- dz card: enterprise security: <https://www.dzcard.com/for-business/enterprise-security> (read 2026-12-14). Note: MIFARE and DESFire are offered as emulations on dual interface chips. 125 kHz, iCLASS, Seos, LEGIC and DESFire EV3 are not mentioned. A customised hologram is listed without saying how it is made or applied, so no hologram feature is recorded.
 - dz card: DZign studio: <https://www.dzcard.com/services/dzign-studio> (read 2026-12-14). Note: Design service only, no file format, bleed or resolution rules.
 - dz card: TOPPAN Security to acquire dzcard Group: <https://www.dzcard.com/blog/toppan-security-strengthens-market-leadership-in-asia-with-acquisition-of-dzcard-group> (read 2026-12-14). Note: Country is as given in the research brief. Completion of the acquisition was not checked.

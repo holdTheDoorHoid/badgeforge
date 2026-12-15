@@ -27,8 +27,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -66,15 +65,12 @@
   "url": "https://www.idemia.com/",
   "summary": "Large secure printer of driving licences, state ID cards and payment cards for governments and banks. It works on government and bank programmes and is not a supplier you can order staff badges from.",
   "techs": [],
-  "materials": [
-   "eco"
-  ],
+  "materials": [],
   "features": [],
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -93,7 +89,7 @@
     "title": "IDEMIA press release: metal and recycled PVC cards",
     "url": "https://www.idemia.com/press-release/idemia-secure-transactions-brings-premium-metal-and-recycled-pvc-cards-hsbc-mexicos-new-travel-one-offering-2026-12-09",
     "retrieved": "2026-12-14",
-    "note": "Recycled PVC is evidenced for payment cards only, from the press release title."
+    "note": "Recycled PVC is evidenced for payment cards only, from the press release title. The card bodies offered for ID cards are not stated, so none is recorded."
    }
   ]
  },
@@ -111,8 +107,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -132,22 +127,19 @@
   "url": "https://www.gi-de.com/en/",
   "summary": "Maker of payment and transit smart cards with card personalisation services, including recycled PVC card bodies. It serves banks and transit operators at volume, and government ID work is handled by its joint venture Veridos.",
   "techs": [],
-  "materials": [
-   "eco"
-  ],
+  "materials": [],
   "features": [],
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
     "title": "G+D: smart cards",
     "url": "https://www.gi-de.com/en/financial-platforms/payment-technology/smart-cards",
     "retrieved": "2026-12-14",
-    "note": "Country is general knowledge in the research notes, not read on a fetched page. Access control technologies are not listed on the pages read."
+    "note": "Country is general knowledge in the research notes, not read on a fetched page. Access control technologies are not listed on the pages read. Recycled PVC card bodies are described for payment cards. The card bodies offered for ID or access cards are not stated, so none is recorded."
    },
    {
     "title": "G+D: card issuance services",
@@ -175,8 +167,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -207,8 +198,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -238,8 +228,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -269,15 +258,12 @@
   "url": "https://www.paragon-id.com/en",
   "summary": "Makes contactless cards and inlays for transport, payment and identity, and runs a bureau that prints and encodes student ID cards for UK universities. It suits large organisations that want cards issued for them.",
   "techs": [],
-  "materials": [
-   "eco"
-  ],
+  "materials": [],
   "features": [],
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -295,7 +281,8 @@
    {
     "title": "Paragon ID: secure identity",
     "url": "https://www.paragon-id.com/en/sectors/secure-identity",
-    "retrieved": "2026-12-14"
+    "retrieved": "2026-12-14",
+    "note": "Card bodies for finished staff or student cards are not stated, so none is recorded."
    }
   ]
  },
@@ -306,7 +293,7 @@
   "region": "asia-pacific",
   "cls": "high-security",
   "url": "https://www.dzcard.com/",
-  "summary": "Smart card factory and personalisation bureau that sells access control ID cards with MIFARE and DESFire options, custom holograms and colour-shifting ink. It suits larger orders that need a factory made card.",
+  "summary": "Smart card factory and personalisation bureau that sells access control ID cards with MIFARE and DESFire options, hot stamping, colour-shifting ink and a customised hologram of a kind it does not describe. It suits larger orders that need a factory made card.",
   "techs": [
    "mifare-classic",
    "mifare-plus",
@@ -326,17 +313,19 @@
    "core-inclusions"
   ],
   "featuresComplete": false,
+  "mentions": [
+   "customised hologram"
+  ],
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
     "title": "dz card: enterprise security",
     "url": "https://www.dzcard.com/for-business/enterprise-security",
     "retrieved": "2026-12-14",
-    "note": "MIFARE and DESFire are offered as emulations on dual interface chips. 125 kHz, iCLASS, Seos, LEGIC and DESFire EV3 are not mentioned."
+    "note": "MIFARE and DESFire are offered as emulations on dual interface chips. 125 kHz, iCLASS, Seos, LEGIC and DESFire EV3 are not mentioned. A customised hologram is listed without saying how it is made or applied, so no hologram feature is recorded."
    },
    {
     "title": "dz card: DZign studio",
@@ -377,8 +366,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -417,8 +405,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -443,22 +430,19 @@
   "url": "https://valid.com/",
   "summary": "Brazilian producer of payment cards and government ID, with chip embedding, inkjet printing and recycled PVC cards. Its public pages are aimed at banks and public bodies.",
   "techs": [],
-  "materials": [
-   "eco"
-  ],
+  "materials": [],
   "features": [],
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
     "title": "Valid: cartoes (payment cards)",
     "url": "https://valid.com/banking-meios-de-pagamento/cartoes",
     "retrieved": "2026-12-14",
-    "note": "Page is in Portuguese. Access control technologies and security features are not stated."
+    "note": "Page is in Portuguese. Access control technologies and security features are not stated. Recycled PVC is described for payment cards. The card bodies offered for ID or access cards are not stated, so none is recorded."
    },
    {
     "title": "Valid home page",
@@ -496,8 +480,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -542,8 +525,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -576,7 +558,7 @@
   "region": "europe",
   "cls": "high-security",
   "url": "https://ingroupe.com/",
-  "summary": "French secure identity group that supplies ID card components such as LASINK colour laser portraits, holograms and chips, and workplace access cards for organisations. It serves governments and large organisations.",
+  "summary": "French secure identity group that supplies ID card components such as LASINK colour laser portraits, diffractive devices (DOVIDs) and chips, and workplace access cards for organisations. It serves governments and large organisations.",
   "techs": [
    "contact-chip"
   ],
@@ -587,17 +569,19 @@
    "colour-laser"
   ],
   "featuresComplete": false,
+  "mentions": [
+   "DOVIDs (diffractive devices such as holograms)"
+  ],
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
     "title": "IN Groupe: secure components",
     "url": "https://ingroupe.com/solutions/secure-components/",
     "retrieved": "2026-12-14",
-    "note": "Country is general knowledge in the research notes, not read on a fetched page."
+    "note": "Country is general knowledge in the research notes, not read on a fetched page. DOVIDs are named without listing the kinds, so no hologram feature is recorded."
    },
    {
     "title": "IN Groupe: workplace access",
@@ -625,8 +609,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -649,8 +632,9 @@
   "region": "north-america",
   "cls": "commercial",
   "url": "https://hirschsecure.com/",
-  "summary": "Access control vendor that sells 125 kHz proximity cards printed with your artwork at the factory by offset. It suits organisations that already use these cards and can order 1,000 or more.",
+  "summary": "Access control vendor that sells its own 125 kHz proximity cards, printed with your artwork at the factory by offset. It suits organisations that already use these cards and can order 1,000 or more.",
   "techs": [
+   "minor-125khz-prox",
    "magnetic-stripe"
   ],
   "materials": [
@@ -664,6 +648,7 @@
    35,
    42
   ],
+  "leadTimeUnit": "calendar",
   "artwork": {
    "published": true,
    "formats": [
@@ -693,7 +678,8 @@
    {
     "title": "Hirsch proximity credentials datasheet",
     "url": "https://go.hirschsecure.com/hubfs/44142801/PACs/datasheet/Proximity_Credentials_DS.pdf",
-    "retrieved": "2026-12-14"
+    "retrieved": "2026-12-14",
+    "note": "The cards are Hirsch's own uTrust Proximity brand, described as compatible with Hirsch, HID Prox, Casi-Rusco, Indala, AWID and Kantech systems, so they are recorded under other 125 kHz brands. A high-coercivity magnetic stripe is an option, and the card body is PVC or a PVC and PET composite."
    }
   ]
  },
@@ -869,6 +855,10 @@
    "hot-stamp-foil-2d"
   ],
   "featuresComplete": false,
+  "mentions": [
+   "true hologram",
+   "foil imitation of a hologram"
+  ],
   "moq": 25,
   "artwork": {
    "published": true,
@@ -974,6 +964,7 @@
    3,
    7
   ],
+  "leadTimeUnit": "working",
   "artwork": {
    "published": true,
    "formats": [],
@@ -1029,6 +1020,7 @@
    7,
    10
   ],
+  "leadTimeUnit": "working",
   "artwork": {
    "published": true,
    "formats": [],
@@ -1080,8 +1072,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -1174,7 +1165,6 @@
   "artwork": {
    "published": true,
    "formats": [],
-   "colourMode": "either",
    "bleedMm": 3.18,
    "safeMm": 4.76,
    "specUrl": "https://www.alta-graphics.com/pub/media/product-info/AG-Plastic-Cards-Artwork-Instructions.pdf",
@@ -1211,6 +1201,7 @@
    3,
    7
   ],
+  "leadTimeUnit": "working",
   "artwork": {
    "published": true,
    "formats": [
@@ -1278,6 +1269,7 @@
    10,
    10
   ],
+  "leadTimeUnit": "working",
   "artwork": {
    "published": true,
    "formats": [
@@ -1382,13 +1374,18 @@
   "region": "uk",
   "cls": "bureau",
   "url": "https://www.idcardcentre.co.uk/",
-  "summary": "UK ID card bureau that prints PVC cards by dye sublimation or retransfer from a JPG or PDF. Foiling, holograms, UV overlays and encoding are available by quotation.",
+  "summary": "UK ID card bureau that prints PVC cards by dye sublimation or retransfer from a JPG or PDF. Foiling, holograms, UV overlays and encoding are offered by quotation without further detail.",
   "techs": [],
   "materials": [
    "pvc"
   ],
   "features": [],
   "featuresComplete": false,
+  "mentions": [
+   "foiling",
+   "holograms",
+   "UV overlays"
+  ],
   "artwork": {
    "published": true,
    "formats": [
@@ -1497,10 +1494,10 @@
    21,
    28
   ],
+  "leadTimeUnit": "calendar",
   "artwork": {
    "published": true,
    "formats": [],
-   "colourMode": "either",
    "bleedMm": 3,
    "safeMm": 3,
    "templateUrl": "https://oomphmade.com/templates/",
@@ -1548,10 +1545,10 @@
    3,
    6
   ],
+  "leadTimeUnit": "working",
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -1593,8 +1590,7 @@
   "moq": 1,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -1633,8 +1629,7 @@
   "moq": 1,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -1669,10 +1664,10 @@
    7,
    10
   ],
+  "leadTimeUnit": "working",
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -1719,6 +1714,7 @@
    15,
    20
   ],
+  "leadTimeUnit": "working",
   "artwork": {
    "published": true,
    "formats": [],
@@ -1760,8 +1756,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -1786,8 +1781,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -1818,8 +1812,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -1844,8 +1837,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -1893,6 +1885,7 @@
    3,
    10
   ],
+  "leadTimeUnit": "working",
   "artwork": {
    "published": true,
    "formats": [
@@ -1900,7 +1893,6 @@
     "AI",
     "PDF"
    ],
-   "colourMode": "either",
    "specUrl": "https://www.zfcards.com/custom-logo-luxury-full-color-printing-plastic-card-or-pvc-card.html",
    "notes": "Only the accepted file formats are published: CorelDRAW, Illustrator and PDF. Bleed, safe margin, resolution, colour mode and font rules are not stated, so the export uses common defaults. The supplier also offers to design the card for free."
   },
@@ -1956,7 +1948,6 @@
     "EPS",
     "PDF"
    ],
-   "colourMode": "either",
    "specUrl": "https://www.wallisplastic.com/high-quality-smart-card-custom-pvc-nfc-rfid-card-wallisplastic.html",
    "notes": "Editable vector files are preferred. Supply front and back at card size with bleed and safe areas clearly marked; no measurements are given, so the export uses common defaults. Include colour references and the positions of variable data and special finishes. Supply variable data as a spreadsheet with one row per card and a labelled column for every field. Mark spot UV coating on a separate mask or layer."
   },
@@ -1983,10 +1974,10 @@
   "id": "plasticcardonline",
   "name": "Plasticcardonline",
   "country": "Not stated",
-  "region": "asia-pacific",
+  "region": "unknown",
   "cls": "bureau",
   "url": "https://www.plasticcardonline.com/",
-  "summary": "Online plastic card printer that takes orders from 100 litho printed cards. Its pages date from about 2008 and the company's location could not be established, so check carefully before ordering.",
+  "summary": "Online plastic card printer that takes orders from 100 litho printed cards. Its pages carry copyright dates of 2008 and 2010 and the company's location could not be established, so check carefully before ordering.",
   "techs": [
    "magnetic-stripe"
   ],
@@ -2027,7 +2018,7 @@
     "title": "Plasticcardonline: plastic card artwork setup",
     "url": "https://www.plasticcardonline.com/articles/plastic%20card%20artwork%20setup.html",
     "retrieved": "2026-12-14",
-    "note": "Footer copyright 2008; pages undated."
+    "note": "Footer copyright 2008 on this page and 2010 on the home page; pages undated."
    },
    {
     "title": "Plasticcardonline: FAQs",
@@ -2039,7 +2030,7 @@
     "title": "Plasticcardonline: artwork template",
     "url": "https://www.plasticcardonline.com/artworktemplate.htm",
     "retrieved": "2026-12-14",
-    "note": "Country is not stated. The region is inferred from a phone number that looks like a Hong Kong number and is not confirmed."
+    "note": "Country is not stated. A phone number looks like a Hong Kong number, which is not enough to record a region, so the region is left as unknown."
    }
   ]
  },
@@ -2065,10 +2056,10 @@
    7,
    10
   ],
+  "leadTimeUnit": "working",
   "artwork": {
    "published": true,
    "formats": [],
-   "colourMode": "either",
    "templateUrl": "https://nexqo.com/downloads/",
    "specUrl": "https://nexqo.com/faq/",
    "notes": "Artwork templates are offered for download, but their contents were not read, so file formats, bleed, safe margin and resolution are not recorded and the export uses common defaults. Offset colour tolerance is stated as 10 to 20 percent, 10 percent or less if you give a Pantone (PMS) code, and about 5 percent if you send a sample card to match."
@@ -2117,10 +2108,10 @@
    10,
    30
   ],
+  "leadTimeUnit": "working",
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -2163,8 +2154,7 @@
   ],
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -2208,8 +2198,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -2239,7 +2228,7 @@
   "region": "asia-pacific",
   "cls": "commercial",
   "url": "https://www.sunlanrfid.com/",
-  "summary": "Shenzhen RFID card factory printing on Heidelberg offset presses, with magnetic stripe, hot stamping and hologram options. Minimum order is 500 cards and normal production is 5 to 7 days after payment.",
+  "summary": "Shenzhen RFID card factory printing on Heidelberg offset presses, with magnetic stripe, hot stamping and a hologram option of a kind it does not describe. Minimum order is 500 cards and normal production is 5 to 7 days after payment.",
   "techs": [
    "magnetic-stripe"
   ],
@@ -2250,6 +2239,9 @@
    "hot-stamp-foil-2d"
   ],
   "featuresComplete": false,
+  "mentions": [
+   "hologram"
+  ],
   "moq": 500,
   "leadTimeDays": [
    5,
@@ -2257,8 +2249,7 @@
   ],
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -2301,21 +2292,23 @@
    "spot-colours"
   ],
   "featuresComplete": false,
+  "mentions": [
+   "hologram"
+  ],
   "leadTimeDays": [
    7,
    30
   ],
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
     "title": "MIND: hotel key card product page",
     "url": "https://www.mindrfid.com/2020-china-new-design-hotel-key-card-mifare-card-mind-product/",
     "retrieved": "2026-12-14",
-    "note": "The product table quotes 14 days for 10,000 cards."
+    "note": "The product table quotes 14 days for 10,000 cards. A hologram is listed without saying what kind, so no hologram feature is recorded."
    },
    {
     "title": "MIND: FAQs",
@@ -2372,8 +2365,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -2418,8 +2410,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -2452,8 +2443,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -2483,8 +2473,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -2511,8 +2500,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -2550,8 +2538,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -2600,8 +2587,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -2628,8 +2614,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -2680,8 +2665,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -2717,8 +2701,7 @@
   "moq": 100,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -2759,8 +2742,7 @@
   "moq": 1,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {
@@ -2778,7 +2760,7 @@
   "region": "europe",
   "cls": "bureau",
   "url": "https://www.nfc-tag-shop.de/en/nfc-cards/",
-  "summary": "German online shop for PVC cards with MIFARE Classic, MIFARE DESFire and NTAG chips, sold from a single card, with printing on one or both sides as an option. No artwork specification was read.",
+  "summary": "German online shop for PVC cards with MIFARE Classic, MIFARE DESFire and NTAG chips. Blank cards are sold singly; printing on one or both sides is an option whose minimum quantity was not captured, so no minimum order is recorded. No artwork specification was read.",
   "techs": [
    "mifare-classic",
    "mifare-desfire-ev1",
@@ -2793,8 +2775,7 @@
   "featuresComplete": false,
   "artwork": {
    "published": false,
-   "formats": [],
-   "colourMode": "either"
+   "formats": []
   },
   "sources": [
    {

@@ -43,6 +43,41 @@ files, bad ranges and unknown values. Run it before opening a pull request.
 The type definitions are the reference for every field and carry comments
 explaining what each one means.
 
+## Not stated means left out
+
+A field holds only what a source says. When a source is silent the field is
+left out or left empty, and the tool says "not published" or applies a
+default that it names on screen.
+
+- `materials: []` means the card bodies are not stated. A list is never
+  narrowed to what happened to be mentioned: a maker whose only material on
+  record is recycled PVC for bank cards has an empty list.
+- `artwork.colourMode` is left out when the supplier does not say. `either`
+  is used only when the supplier accepts both.
+- A printer's `marginMm` is left out when the maker does not publish it. The
+  tool then assumes 1 mm for a direct-to-card printer, or printing over the
+  edge for other kinds, and says so.
+- `leadTimeDays` is paired with `leadTimeUnit` (`working` or `calendar`) when
+  the source says which kind of day it means. Weeks are converted to calendar
+  days.
+- `region` is `unknown`, with country "Not stated", when no page read says
+  where a supplier is. A phone number or a domain is not enough.
+- `mentions` lists security options a supplier names without describing them,
+  such as "hologram" with no word on how it is made. They are shown as things
+  to ask about and are never matched to a feature id.
+- `moq` is the smallest order of printed cards. A shop that sells single
+  blank cards has no `moq` unless it states one for printing.
+- A supplier's `url` is where its card service starts, which may be a section
+  of a larger site.
+- A printer's `status` follows the maker's own listing. It is `discontinued`
+  when the maker says so, files the model as legacy, has dropped it from its
+  catalogue or has retired the brand. A price on a discontinued model is a
+  reseller's remaining-stock price and its note says so.
+- The base price for a class may come from suppliers listed in another class
+  when nobody in the class publishes prices. The note on the price says so.
+
+`npm test` checks most of these.
+
 ## How the pieces connect
 
 - A **security feature** lists the production classes that can make it

@@ -56,7 +56,7 @@ safe margin, colour mode and checks in the files the tool exports for you.
 | --- | --- | --- |
 | Do you publish an artwork specification? Its address, please | | `artwork.published`, `artwork.specUrl` |
 | File formats you accept (for example PDF, AI, EPS, TIFF, PSD) | | `artwork.formats` |
-| Colour mode: CMYK, RGB or either | | `artwork.colourMode` |
+| Colour mode: CMYK, RGB or either (left out of the record until stated) | | `artwork.colourMode` |
 | Do you accept Pantone or other spot colours? | yes / no | `artwork.notes`, and the feature `spot-colours` in `features` |
 | Resolution you need for images, in dpi | | `artwork.dpi` |
 | Bleed beyond the cut edge, in mm | | `artwork.bleedMm` |
