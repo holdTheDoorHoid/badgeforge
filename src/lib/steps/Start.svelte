@@ -120,7 +120,7 @@
         {#if selectedPrinter}
           <dl class="facts">
             <div><dt>Resolution</dt><dd>{selectedPrinter.dpi} dpi</dd></div>
-            <div><dt>Edge</dt><dd>{selectedPrinter.marginMm > 0 ? `${selectedPrinter.marginMm} mm unprinted border` : 'Prints over the edge'}</dd></div>
+            <div><dt>Edge</dt><dd>{selectedPrinter.marginMm > 0 ? `${selectedPrinter.marginMm} mm unprinted border` : selectedPrinter.cls === 'desktop-retransfer' ? 'Prints over the edge' : 'Prints to the edge; a hairline border can show'}</dd></div>
             <div><dt>Printer price</dt><dd>{formatMoney(selectedPrinter.price)}</dd></div>
             <div><dt>Supplies per card</dt><dd>{formatMoney(selectedPrinter.costPerCard, { perCard: true })}</dd></div>
           </dl>

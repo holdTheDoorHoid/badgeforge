@@ -231,7 +231,8 @@ function fit(route: Route, design: Design): RouteFit {
   }
   const mats = spec.printer?.materials ?? spec.manufacturer?.materials ?? []
   if (mats.length && !mats.includes(design.card.material)) {
-    blockers.push(`Card body: ${MATERIAL_LABEL[design.card.material]} is not listed for ${spec.label}.`)
+    // Published material lists are rarely complete, so this is a question to ask, not a refusal.
+    cautions.push(`Card body: ${MATERIAL_LABEL[design.card.material]} is not in the published list for ${spec.label}. Check before buying cards.`)
   }
   if (spec.manufacturer?.moq && design.quantity < spec.manufacturer.moq) {
     blockers.push(`Minimum order is ${spec.manufacturer.moq.toLocaleString()} cards; you want ${design.quantity.toLocaleString()}.`)

@@ -6,18 +6,18 @@
    "points": [
     {
      "q": 1,
-     "low": 0.28,
+     "low": 0.21,
      "high": 0.5
     }
    ],
    "basis": "derived",
-   "note": "Full-colour ribbon for one side, worked out as ribbon price divided by prints per roll at US resellers: from USD 71 for 250 prints to USD 99.99 for 200 prints. Small 100-print starter ribbons cost more per card (about USD 0.60 to 0.70); half-panel ribbons cost less. A black-only back adds one or two cents.",
+   "note": "Full-colour ribbon for one side, worked out as ribbon price divided by prints per roll at US resellers: from USD 105 for 500 prints to USD 99.99 for 200 prints. Choosing a specific printer replaces this with the figure for that model. Small 100-print starter ribbons cost more per card (about USD 0.60 to 0.70); half-panel ribbons cost less. A black-only back adds one or two cents.",
    "sources": [
     {
-     "title": "IDSecurityOnline: IDP SMART-31/51 YMCKO ribbon, 250 cards",
-     "url": "https://www.idsecurityonline.com/idp-smart-31-51-ymcko-full-color-ribbon-cleaning-roller-250-cards.htm",
+     "title": "IDSecurityOnline: DASCOM DC-2300 YMCKO ribbon, 500 prints",
+     "url": "https://www.idsecurityonline.com/dascom-dc-2300-ymcko-color-ribbon-500-prints.htm",
      "retrieved": "2026-12-14",
-     "note": "USD 71.00 for 250 prints, USD 0.28 per card."
+     "note": "USD 105.00 for 500 prints, USD 0.21 per card."
     },
     {
      "title": "IDSecurityOnline: Fargo DTC1500 printer and supplies",
@@ -167,7 +167,26 @@
   "basis": "published",
   "note": "Plain white PVC card, standard size, 0.76 mm (30 mil): USD 9.99 per 100 (list USD 11.60) or USD 50 per 500. Composite PVC-PET cards, better for laminating and retransfer printers, cost about USD 0.29."
  },
- "printerHardware": {},
+ "printerHardware": {
+  "desktop-dtc": {
+   "low": 771,
+   "high": 4560,
+   "basis": "published",
+   "note": "Printer only, single-sided base models at US resellers: from USD 771 (Magicard Pronto100) to USD 4,560 list (HID Fargo DTC4500e). Dual-sided printing, encoders and batch models cost more; a lamination module usually adds USD 1,200 to 3,000."
+  },
+  "desktop-retransfer": {
+   "low": 3701,
+   "high": 7544,
+   "basis": "published",
+   "note": "Printer only at US resellers: from USD 3,701 (Magicard Prima 8, single-sided) to USD 7,544 (HID Fargo HDP6600, dual-sided), without lamination or encoders."
+  },
+  "desktop-inkjet": {
+   "low": 8249,
+   "high": 9995,
+   "basis": "published",
+   "note": "One model priced: Canon CX-G6400 (sale price to list price at one US reseller). Smaller inkjet card printers exist but no printer-only price was found."
+  }
+ },
  "sources": [
   {
    "title": "AlphaCard: standard blank PVC cards, CR80 30 mil, pack of 100",
@@ -183,6 +202,37 @@
    "title": "IDSecurityOnline: composite PVC-PET cards",
    "url": "https://www.idsecurityonline.com/cr80-030-composite-pvc-pet-cards.htm",
    "retrieved": "2026-12-14"
+  },
+  {
+   "title": "IDSecurityOnline: Magicard Pronto100 single-sided printer (price)",
+   "url": "https://www.idsecurityonline.com/magicard/pronto100-single-sided-id-card-printer.htm",
+   "retrieved": "2026-12-14"
+  },
+  {
+   "title": "AlphaCard: Fargo DTC4500e ID card printer",
+   "url": "https://www.alphacard.com/fargo-dtc4500e-id-card-printer",
+   "retrieved": "2026-12-14"
+  },
+  {
+   "title": "IDSecurityOnline: Magicard Prima 8 single-sided printer (price)",
+   "url": "https://www.idsecurityonline.com/magicard/prima-8-single-sided-id-card-printer.htm",
+   "retrieved": "2026-12-14"
+  },
+  {
+   "title": "IDSecurityOnline: Fargo HDP6600 printers (prices)",
+   "url": "https://www.idsecurityonline.com/fargo/hdp6600-card-printer/",
+   "retrieved": "2026-12-14"
+  },
+  {
+   "title": "IDSecurityOnline: Canon CX-G6400 digital inkjet colour printer",
+   "url": "https://www.idsecurityonline.com/canon-swiftcolor/swiftcolor-canon-cx-g6400-4-digital-inkjet-color-printer.htm",
+   "retrieved": "2026-12-14"
+  },
+  {
+   "title": "AlphaCard Learning Center: lamination, visual security and encoding",
+   "url": "https://www.alphacard.com/learning-center/how-to-choose-the-right-id-printer/lamination-visual-security-encoding",
+   "retrieved": "2026-12-14",
+   "note": "Lamination usually adds USD 1,200 to 3,000 to a printer and about USD 0.22 to 0.65 per card."
   }
  ]
 }

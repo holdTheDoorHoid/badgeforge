@@ -183,7 +183,7 @@ export interface Printer {
   thicknessMm?: [number, number]
   materials: Material[]
   price?: Money
-  /** Consumables for one full-colour front with black back, where it could be worked out. */
+  /** Ribbon (and film) for one full-colour side, without the blank card, where it could be worked out. */
   costPerCard?: Money
   notes?: string
   sources: Source[]

@@ -112,8 +112,9 @@ TypeScript, Svelte 5 and Vite. No server.
 - `src/lib/export/` builds the packages
 - `src/lib/steps/`, `src/lib/editor/` and `src/lib/ui/` are the interface
 
-See `docs/architecture.md` for more, and `docs/research/` for the survey the
-datasets were built from.
+See `docs/architecture.md` for more, `docs/roadmap.md` for the plan and known
+gaps, and `docs/research/survey.md` for the survey the datasets were built
+from.
 
 ## Contributing
 

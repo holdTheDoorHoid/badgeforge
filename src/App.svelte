@@ -409,6 +409,14 @@
     .hint {
       display: none;
     }
+    /* No room for one line each: let long step names take two lines instead of being cut. */
+    .lab {
+      white-space: normal;
+      overflow: visible;
+    }
+    .steps li {
+      flex: 1 1 auto;
+    }
   }
   @media (max-width: 760px) {
     .steps li {

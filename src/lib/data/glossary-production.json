@@ -1,1 +1,151 @@
-[]
+[
+ {
+  "term": "Direct-to-card",
+  "aka": ["DTC", "direct-to-card printing"],
+  "definition": "The most common desktop printing method: a heated printhead presses a colour ribbon straight onto the card surface. It is cheaper than retransfer, but it usually leaves a hairline unprinted border and prints poorly over raised chips or uneven cards."
+ },
+ {
+  "term": "Dye-sublimation",
+  "aka": ["dye-sub", "D2T2"],
+  "definition": "The way desktop card printers lay down colour: heat turns dye on the ribbon into vapour that soaks into the card or film. It gives smooth photo-quality colour, but dye fades in sunlight faster than resin."
+ },
+ {
+  "term": "Ribbon",
+  "aka": ["print ribbon", "colour ribbon", "dye film"],
+  "definition": "The roll of coloured film a card printer uses instead of ink. It is the main running cost, and each printer model takes only the ribbons made for it."
+ },
+ {
+  "term": "Ribbon panel",
+  "aka": ["panel"],
+  "definition": "One coloured section of a ribbon, the size of one card. A colour ribbon repeats the same set of panels along its length, and the printer uses one full set for each card side even if the design uses little colour."
+ },
+ {
+  "term": "YMCKO",
+  "aka": ["YMCKT", "full-colour ribbon"],
+  "definition": "The standard full-colour ribbon for direct-to-card printers. The letters name its panels in order: yellow, magenta and cyan for colour, K for resin black, and O for the clear overlay that protects the print. Entrust calls the last panel T, for topcoat."
+ },
+ {
+  "term": "YMCKOK",
+  "aka": ["YMCKO-K", "YMCKT-KT", "dual-sided ribbon"],
+  "definition": "A ribbon for two-sided cards: full colour and overlay for the front, then one extra black panel for the back. It costs less per card than using two full sets of colour panels when the back is black only."
+ },
+ {
+  "term": "YMCK",
+  "aka": ["retransfer ribbon"],
+  "definition": "The colour ribbon used by retransfer printers: yellow, magenta, cyan and resin black, with no overlay panel. The image is printed on a separate clear film, so the cost of that film must be added to the ribbon cost for each card."
+ },
+ {
+  "term": "Resin black",
+  "aka": ["K panel", "K resin", "true black"],
+  "definition": "The solid black panel of a ribbon, made of resin rather than dye. It gives crisp text and barcodes that scanners can read and it resists fading, so names, numbers and barcodes should be printed with it."
+ },
+ {
+  "term": "Composite black",
+  "aka": ["process black", "YMC black"],
+  "definition": "Black made by printing yellow, magenta and cyan on top of each other instead of using the resin black panel. It suits photos, but it is softer and slightly brown, and printer makers advise against it for barcodes."
+ },
+ {
+  "term": "Black extraction",
+  "aka": ["K extraction", "resin threshold", "black panel extraction"],
+  "definition": "The printer driver's rule for deciding which parts of your design go to the resin black panel. Many drivers send only pure black to it, so near-black text can end up as soft composite black unless the artwork uses exact black."
+ },
+ {
+  "term": "Fluorescent panel",
+  "aka": ["F panel", "UV panel", "YMCFK", "YMCFKO"],
+  "definition": "An extra ribbon panel that prints an image which is nearly invisible in normal light and glows under an ultraviolet lamp. It needs a special ribbon, and the invisible artwork is supplied to the printer as a separate image."
+ },
+ {
+  "term": "Pearlescent panel",
+  "aka": ["luster panel", "P panel", "L panel", "colour-shifting panel"],
+  "definition": "An extra ribbon panel that prints a shimmering image whose colour changes as the card is tilted. Some brands offer it as a low-cost visual check that a photocopy cannot reproduce."
+ },
+ {
+  "term": "Retransfer film",
+  "aka": ["transfer film", "HDP film", "InTM film"],
+  "definition": "The clear film a retransfer printer prints on before fusing it to the card with heat. It is used up one frame per card side, like a ribbon, and some versions carry a holographic pattern."
+ },
+ {
+  "term": "Inhibitor panel",
+  "aka": ["peel-off panel", "I panel", "inhibit panel"],
+  "definition": "A ribbon panel that stops overlay or retransfer film from sticking to chosen areas of the card. It keeps chip contacts, magnetic stripes and signature panels uncovered so that they still work."
+ },
+ {
+  "term": "Lamination module",
+  "aka": ["laminator", "inline laminator"],
+  "definition": "An add-on unit that bonds a protective clear or holographic film to the card straight after printing. It adds to the hardware and running cost, and a few card materials are not suitable for its heat."
+ },
+ {
+  "term": "Encoder",
+  "aka": ["encoding module", "encoding option"],
+  "definition": "A device inside the printer that writes data to a card's magnetic stripe or chip during the same pass as printing. Encoders are usually ordered as options, with a different one for each technology."
+ },
+ {
+  "term": "Coercivity",
+  "aka": ["HiCo", "LoCo", "high coercivity", "low coercivity"],
+  "definition": "How strongly a magnetic stripe holds its data. High-coercivity (HiCo) stripes resist accidental erasure by magnets and are the usual choice for staff cards; low-coercivity (LoCo) stripes are cheaper and easier to wipe."
+ },
+ {
+  "term": "Hopper",
+  "aka": ["input hopper", "output hopper", "card feeder"],
+  "definition": "The tray that holds blank cards waiting to be printed, or finished cards coming out. Its capacity tells you how many cards the printer can run unattended; the smallest printers are fed one card at a time by hand."
+ },
+ {
+  "term": "Yield",
+  "aka": ["prints per roll", "images per ribbon"],
+  "definition": "The number of card sides one ribbon or film roll can print. Dividing the roll price by its yield gives the supplies cost per card, which is how the running costs in this tool are worked out."
+ },
+ {
+  "term": "Mil",
+  "aka": ["thou"],
+  "definition": "A unit of card thickness used by US suppliers: one thousandth of an inch, or 0.0254 mm. A standard card is 30 mil, which is 0.76 mm."
+ },
+ {
+  "term": "CR79",
+  "aka": ["CR-79"],
+  "definition": "A card size slightly smaller than the standard CR80, about 84.1 x 52.4 mm. It is mostly sold as thin adhesive-backed cards that are printed and then stuck onto thicker access cards that cannot go through a printer."
+ },
+ {
+  "term": "Duplex",
+  "aka": ["dual-sided", "double-sided", "simplex"],
+  "definition": "A duplex printer prints both sides of a card in one run by flipping it inside the machine. A simplex, or single-sided, printer prints one side only; many models can be upgraded to duplex later."
+ },
+ {
+  "term": "Printer driver",
+  "aka": ["driver"],
+  "definition": "The software on your computer that turns a design into instructions for one printer model. Its settings decide how black, overlay, ultraviolet and watermark layers are printed, so the same artwork can come out differently on different printers."
+ },
+ {
+  "term": "Firmware",
+  "definition": "The software that runs inside the printer itself. Makers release updates that fix faults or add support for new ribbons, so a printer may need an update before a new feature works."
+ },
+ {
+  "term": "Rewritable card",
+  "aka": ["rewrite card", "thermo-rewrite card"],
+  "definition": "A card with a heat-sensitive surface that some printers can erase and print again in one colour without using a ribbon. It suits visitor and temporary passes, not secure staff cards, because the print is designed to be removed."
+ },
+ {
+  "term": "Edge-to-edge",
+  "aka": ["full-bleed printing"],
+  "definition": "Printing that reaches the card's edges. Direct-to-card printers described this way can still leave a hairline border, because the ribbon cannot wrap over the edge; only retransfer printing truly covers the whole card."
+ },
+ {
+  "term": "Canvas size",
+  "aka": ["bitmap size", "image size", "template size"],
+  "definition": "The exact width and height, in pixels, of the full-card image a printer expects. It differs slightly between brands, and an image of the wrong size is stretched or shifted, which blurs fine text."
+ },
+ {
+  "term": "Printer watermark",
+  "aka": ["HoloKote", "overlay watermark", "secure overlay"],
+  "definition": "A faint pattern or logo that some printers print in the clear overlay across the card, visible when the card is tilted against the light. It costs nothing extra per card and some models accept a custom design, but it is easier to imitate than a real hologram."
+ },
+ {
+  "term": "Printhead",
+  "aka": ["thermal printhead", "print head"],
+  "definition": "The row of tiny heating elements that transfers ribbon to the card or film. Its spacing sets the printer's resolution, usually 300 or 600 dots per inch, and dirt or a damaged element shows as a line along every card."
+ },
+ {
+  "term": "Rebadged printer",
+  "aka": ["house brand", "OEM engine", "private label"],
+  "definition": "A printer sold under a reseller's own name but built by one of the main makers. It normally takes ribbons sold under the reseller's label, so check which maker's model it matches before relying on a feature."
+ }
+]
