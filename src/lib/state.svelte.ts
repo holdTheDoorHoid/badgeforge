@@ -8,7 +8,7 @@ import { allFits, currentFit, DEFAULT_ONSITE, featureAvailabilityIn, onsiteRoute
 import { rate } from './engine/security'
 import { applyBrand, DEFAULT_BRAND, tintElement } from './model/brand'
 import { repairAssets } from './model/assets'
-import { defaultDesign, defaultHoloArt, featureElements, fromTemplate, newId, reorient, template as templateById } from './model/templates'
+import { defaultDesign, fromTemplate, newId, reorient, template as templateById } from './model/templates'
 import type { Asset, BadgeKind, BrandKit, CardSpec, Design, Element, PersonRecord, Route, SideId } from './model/types'
 import type { PhotoSource } from './render/elements'
 import { CUSTOM, FALLBACK, FontSet, FONTS, isCustomFont, type FontKey } from './render/fonts'
@@ -16,6 +16,8 @@ import { FONT_URLS } from './render/fonts.browser'
 import { FontFileError, pickWeights, readFontFile, type FontFileInfo } from './render/fontfile'
 import { forgetFont, storedFonts, storeFont, type StoredFont } from './fontstore'
 import { fontsUsed } from './render/elements'
+import { placeFeature, unplaceFeature } from './model/features'
+import { applyLevel, fitLines, type LevelReport } from './engine/levels'
 
 export type StepId = 'start' | 'technology' | 'features' | 'layout' | 'people' | 'review' | 'export'
 
@@ -474,6 +476,7 @@ class App {
     // A visitor or temporary pass is printed where it is handed out, whoever makes the staff card.
     if ((d.kind === 'visitor' || d.kind === 'temporary') && !routeSpec(d.route).desktop && d.route.kind !== 'undecided') d.route = this.lastRoute.desktop ?? (this.design.onsite ? ($state.snapshot(this.design.onsite) as Route) : { kind: 'generic', cls: 'desktop-dtc' })
     d.features = d.features.filter((fid) => this.canMake(d, fid))
+    fitLines(d)
     this.add(d)
   }
 
@@ -553,6 +556,7 @@ class App {
     // What the layout supplies itself comes first, so it is not added a second time.
     this.design.features = (templateById(this.design.template)?.features ?? []).filter((fid) => this.canMake(this.design, fid))
     for (const id of kept) this.addFeature(id, false)
+    fitLines(this.design)
     this.selected = null
     this.people = []
     this.commit()
@@ -628,6 +632,7 @@ class App {
     if (route.kind !== 'undecided') this.lastRoute[spec.desktop ? 'desktop' : 'supplier'] = $state.snapshot(route) as Route
     // A single-sided printer still prints two sides by hand; leave `sides` to the user.
     if (spec.desktop && !this.design.ownsPrinter && route.kind === 'printer') this.design.ownsPrinter = false
+    fitLines(this.design)
     this.commit()
   }
 
@@ -667,70 +672,29 @@ class App {
     return this.design.features.includes(id)
   }
 
+  /** What applying a security level last changed, for the note under the chooser. In memory only. */
+  levelReport = $state<(LevelReport & { level: string }) | null>(null)
+
+  /** Set the design up at a security level: route, chip and features in one go. */
+  applyLevel(id: string) {
+    this.levelReport = { ...applyLevel(this.design, id), level: id }
+    this.selected = null
+    if (!twoStage(this.design)) this.part = 'all'
+    this.commit()
+  }
+
+  /** Record a feature whose artwork the caller is about to add itself. */
+  noteFeature(id: string) {
+    if (featureById(id) && !this.design.features.includes(id)) this.design.features.push(id)
+  }
+
   addFeature(id: string, commit = true) {
-    if (this.design.features.includes(id)) return
-    const f = featureById(id)
-    if (!f) return
-    this.design.features.push(id)
-    if (f.generator) {
-      for (const { side, el, toBack } of featureElements(f.generator, f.name, this.design.card, id)) {
-        el.feature = id
-        if (this.design.brand) tintElement(el, this.design.brand)
-        if (el.type === 'hologram' && f.placement === 'full-face') {
-          el.shape = 'full-face'
-          el.x = 0
-          el.y = 0
-          el.w = this.design.card.orientation === 'portrait' ? 53.98 : 85.6
-          el.h = this.design.card.orientation === 'portrait' ? 85.6 : 53.98
-          el.opacity = 0.35
-        }
-        // A custom hologram (made from a brief) starts with a design to edit; a stock one is
-        // only a position, because its image is whatever the supplier's catalogue offers.
-        if (el.type === 'hologram' && f.origin === 'brief') {
-          const logo = !!this.design.brand?.logo
-          if (el.shape === 'full-face') el.art = defaultHoloArt({ finish: 'transparent', background: 'wallpaper', backgroundEffect: 'rainbow', motif: 'none', flipText: '', ringText: '', wallpaperText: 'GENUINE' })
-          else {
-            el.art = defaultHoloArt({ motif: logo ? 'logo' : 'shield' })
-            el.x -= 2
-            el.y -= 2
-            el.w = 16
-            el.h = 16
-          }
-        }
-        if (el.type === 'hologram' && el.shape !== 'full-face') {
-          // A second patch must not land on top of the first.
-          const taken = this.design.sides[side].filter((e) => e.type === 'hologram' && e.shape !== 'full-face')
-          const hits = () => taken.some((e) => Math.abs(e.x - el.x) < Math.min(e.w, el.w) * 0.8 && Math.abs(e.y - el.y) < Math.min(e.h, el.h) * 0.8)
-          for (let n = 0; n < 6 && hits(); n++) {
-            if (el.x - el.w - 2 >= 3) el.x -= el.w + 2
-            else el.y = Math.max(3, el.y - el.h - 2)
-          }
-        }
-        if (f.generator === 'uv' && el.layer === 'uv' && id !== 'uv-multicolour') {
-          // A second UV feature gets a different ink so the two are distinguishable.
-          const used = new Set(this.design.sides[side].filter((e) => e.layer === 'uv').map((e) => e.uvInk))
-          el.uvInk = (['UV-Blue', 'UV-Yellow', 'UV-Red', 'UV-Green'] as const).find((c) => !used.has(c)) ?? 'UV-Blue'
-          if (used.size) el.y += 14
-        }
-        const list = this.design.sides[side]
-        // Backgrounds are locked so they are not dragged by accident; select them in the list.
-        if (toBack || (el.type === 'hologram' && el.shape === 'full-face')) el.locked = true
-        if (toBack) {
-          // Above full-bleed colour blends, below everything else.
-          let i = 0
-          while (i < list.length && list[i].type === 'shape' && (list[i] as Element & { fill2?: string | null }).fill2) i++
-          list.splice(f.generator === 'rainbow' ? 0 : i, 0, el)
-        } else list.push(el)
-      }
-    }
+    placeFeature(this.design, id)
     if (commit) this.commit()
   }
 
   removeFeature(id: string) {
-    this.design.features = this.design.features.filter((x) => x !== id)
-    for (const side of ['front', 'back'] as const) {
-      this.design.sides[side] = this.design.sides[side].filter((el) => el.feature !== id)
-    }
+    unplaceFeature(this.design, id)
     if (this.selected && !this.find(this.selected)) this.selected = null
     this.commit()
   }

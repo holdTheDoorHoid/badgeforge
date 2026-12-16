@@ -88,7 +88,7 @@
     if (el.type === 'mark') {
       // A secret mark is one form of the "deliberate error" feature; record it so the rating,
       // the specification and the playbook all know about it.
-      if (!app.hasFeature('deliberate-error')) app.addFeature('deliberate-error', false)
+      app.noteFeature('deliberate-error')
       el.feature = 'deliberate-error'
     }
     app.addElement(el)

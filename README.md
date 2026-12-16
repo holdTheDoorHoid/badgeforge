@@ -15,7 +15,12 @@ badgeforge walks you through seven steps. You can jump between them freely.
 
 1. **Start.** Enter your brand (name, colours, typeface, logo) and pick a starting
    layout from sample cards drawn in that brand: staff, contractor, visitor
-   or temporary pass. Then say how many cards you need and how they will be
+   or temporary pass. Every layout comes ready to use: the tool's own checks
+   find nothing to fix on it. For a staff or contractor card, pick a security
+   level (Basic, Medium, High or Maximum) and the way the card is made, the
+   chip and the security features are all set up for you, each feature in the
+   place the layout keeps for it. You can stop there or change any single
+   choice later. Then say how many cards you need and how they will be
    made: on your own desktop printer, by a manufacturer, or undecided. Choosing a specific
    printer or supplier limits later steps to what it can produce. Leaving it
    open shows everything, and the list of who can make the design narrows as

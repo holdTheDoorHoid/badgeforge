@@ -37,6 +37,7 @@ files, bad ranges and unknown values. Run it before opening a pull request.
 | `layout-rules.json` | The layout checks and the reason for each | `LayoutRule` |
 | `pricing.json` | Base card prices by route and quantity | `PricingData` in `src/lib/data/index.ts` |
 | `presets.json` | Ready-made sets of features, each for named kinds of production route | `FeaturePreset` |
+| `levels.json` | The four security levels: which feature preset, card technology and production routes each one sets up. Tool configuration built from the other files, so it carries no sources of its own | `SecurityLevel` in `src/lib/data/index.ts` |
 | `typefaces.json` | The bundled typefaces: licence, font package, style group, and any sourced tie to a well-known typeface | `FontInfo` in `src/lib/render/fonts.ts` |
 | `glossary*.json` | Short definitions behind the underlined terms | `GlossaryTerm` |
 | `guidance.json` | Advice on checking passes, on visitor and contractor passes, and on cards finished on site (group `shell`), used by the playbook and the Start step | `Guidance` in `src/lib/data/index.ts` |

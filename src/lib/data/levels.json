@@ -1,0 +1,63 @@
+[
+ {
+  "id": "basic",
+  "label": "Basic",
+  "summary": "A photo badge that people check by eye.",
+  "description": "A second, faded photo and the holder’s details repeated on the back make a swapped photo harder to hide. No chip, so it does not open doors, and anyone with a card printer could copy it.",
+  "preset": "small-order",
+  "extra": [],
+  "tech": null,
+  "routes": [
+   "desktop-dtc",
+   "desktop-retransfer",
+   "desktop-inkjet",
+   "desktop-laser",
+   "bureau",
+   "commercial"
+  ],
+  "route": "desktop-dtc"
+ },
+ {
+  "id": "medium",
+  "label": "Medium",
+  "summary": "A chip card you print yourself.",
+  "description": "Adds a chip with no known hobbyist copying attack, a mark that shows under ultraviolet light, a holographic film over the whole face and a secret mark known only to you. Stops casual copies.",
+  "preset": "in-house",
+  "extra": [],
+  "tech": "mifare-desfire-ev3",
+  "routes": [
+   "desktop-dtc",
+   "desktop-retransfer"
+  ],
+  "route": "desktop-dtc"
+ },
+ {
+  "id": "high",
+  "label": "High",
+  "summary": "A factory-made chip card with security printing built in.",
+  "description": "Fine-line patterns, microtext, two-colour ultraviolet artwork, a shape that lines up front to back against the light and a custom holographic foil: things a card printer cannot reproduce.",
+  "preset": "manufactured",
+  "extra": [
+   "see-through-register"
+  ],
+  "tech": "mifare-desfire-ev3",
+  "routes": [
+   "commercial",
+   "high-security"
+  ],
+  "route": "commercial"
+ },
+ {
+  "id": "maximum",
+  "label": "Maximum",
+  "summary": "A laser-engraved polycarbonate card, as used for government credentials.",
+  "description": "Photo and data engraved inside solid plastic, raised lettering you can feel, a tilting laser image, an optical device over the portrait and colour-shifting ink.",
+  "preset": "high-security",
+  "extra": [],
+  "tech": "mifare-desfire-ev3",
+  "routes": [
+   "high-security"
+  ],
+  "route": "high-security"
+ }
+]

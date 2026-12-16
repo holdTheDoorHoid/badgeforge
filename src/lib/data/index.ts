@@ -11,6 +11,7 @@ import glossaryTechJson from './glossary-tech.json'
 import guidanceJson from './guidance.json'
 import rulesJson from './layout-rules.json'
 import manufacturersJson from './manufacturers.json'
+import levelsJson from './levels.json'
 import presetsJson from './presets.json'
 import pricingJson from './pricing.json'
 import printersJson from './printers.json'
@@ -73,6 +74,26 @@ export interface FeaturePreset {
   routes: RouteClass[]
 }
 export const presets = presetsJson as unknown as FeaturePreset[]
+
+/**
+ * A security level: one choice that sets how the card is made, the chip and the features, so a
+ * staff badge can be set up without visiting every step. Each builds on a feature set above.
+ */
+export interface SecurityLevel {
+  id: string
+  label: string
+  summary: string
+  description: string
+  /** The feature set it starts from, and any features added to it. */
+  preset: string
+  extra: string[]
+  /** The card technology it adds when the design has none, or null for a card with no chip. */
+  tech: string | null
+  /** Kinds of production route that can make it, and the one chosen when the design has none of them. */
+  routes: RouteClass[]
+  route: RouteClass
+}
+export const levels = levelsJson as unknown as SecurityLevel[]
 
 const byId = <T extends { id: string }>(list: T[]) => {
   const m = new Map(list.map((x) => [x.id, x]))

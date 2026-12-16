@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { guidanceFor, manufacturers, printers, ROUTE_CLASS_HELP, ROUTE_CLASS_LABEL } from '../data'
+  import { feature as featureById, guidanceFor, levels, manufacturers, printers, ROUTE_CLASS_HELP, ROUTE_CLASS_LABEL, tech as techById, type SecurityLevel } from '../data'
+  import { levelById, levelInUse, levelMinQuantity } from '../engine/levels'
   import { formatMoney } from '../engine/pricing'
   import { onsiteRoute, routeSpec } from '../engine/routes'
   import type { Manufacturer, Route, RouteClass } from '../model/types'
@@ -57,6 +58,12 @@
   const siteRoute = $derived(onsiteRoute(app.design))
   const siteSpec = $derived(routeSpec(siteRoute))
 
+  // --- Security level: one choice that sets up route, chip and features ---
+  const levelNow = $derived(levels.find((l) => levelInUse(app.design, l)))
+  const names = (ids: string[]) => ids.map((id) => featureById(id)?.name ?? id)
+  const madeBy = (l: SecurityLevel) => (l.routes.every((r) => r.startsWith('desktop')) ? 'your own desktop card printer' : l.routes.includes('desktop-dtc') ? 'your own card printer, a print bureau or a manufacturer' : l.routes.length === 1 ? 'a high-security manufacturer' : 'a card manufacturer')
+  const report = $derived(app.levelReport && levelNow?.id === app.levelReport.level ? app.levelReport : null)
+
   const selectedPrinter = $derived(route.kind === 'printer' ? app.spec.printer : undefined)
   const selectedMaker = $derived(route.kind === 'manufacturer' ? app.spec.manufacturer : undefined)
 </script>
@@ -97,6 +104,46 @@
       <div class="gal"><Gallery /></div>
     </details>
   </section>
+
+  {#if kind === 'staff' || kind === 'contractor'}
+    <section class="card stack">
+      <div class="row">
+        <h2>How secure should it be?</h2>
+        {#if levelNow}<span class="chip">{levelNow.label}</span>{/if}
+      </div>
+      <p class="small">
+        Pick a level and the rest is set up for you: how the card is made, the chip inside it, and the security features, each put in the place this layout keeps
+        for it. You can stop there, or change any single choice on the later steps.
+      </p>
+      <div class="levels" role="radiogroup" aria-label="Security level">
+        {#each levels as l (l.id)}
+          {@const min = levelMinQuantity(l)}
+          <OptionCard selected={levelNow?.id === l.id} onselect={() => app.applyLevel(l.id)} title={l.label}>
+            <span class="lead">{l.summary}</span>
+            <span class="more">{l.description}</span>
+            <span class="facts2">
+              <span>Made by {madeBy(l)}</span>
+              <span>{l.tech ? `Chip: ${techById(l.tech)?.name ?? l.tech}` : 'No chip'}</span>
+              {#if min > 1}<span class:short={app.design.quantity < min}>From about {min.toLocaleString('en-GB')} cards</span>{/if}
+            </span>
+            {#if min > 1 && app.design.quantity < min}
+              <span class="more short">You have asked for {app.design.quantity.toLocaleString('en-GB')} cards. Suppliers may turn a smaller order down or charge more for it.</span>
+            {/if}
+          </OptionCard>
+        {/each}
+      </div>
+      {#if report}
+        <p class="small done" role="status">
+          Set up at {levelNow?.label}: {app.design.features.length} security features are on the design{report.tech ? `, with a ${techById(report.tech)?.name ?? report.tech} chip` : ''}.
+          {#if report.route}How the cards are made is now “{ROUTE_CLASS_LABEL[report.route]}”; name your own printer or supplier below if you have one.{/if}
+          {#if report.dropped.length}Taken off, because this way of making the card cannot produce {report.dropped.length === 1 ? 'it' : 'them'}: {names(report.dropped).join(', ')}.{/if}
+          {#if report.tech}If your door readers use a different card technology, change the chip on the Technology step.{/if}
+        </p>
+      {:else if !levelNow && levelById(app.design.level)}
+        <p class="small muted">This design started from {levelById(app.design.level)?.label} and has been changed since. Pick a level again to reset it.</p>
+      {/if}
+    </section>
+  {/if}
 
   <h2>How will the cards be made?</h2>
   <Explain>
@@ -329,6 +376,39 @@
 </div>
 
 <style>
+  .levels {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .lead {
+    display: block;
+    font-weight: 600;
+  }
+  .more {
+    display: block;
+    margin-top: 0.2rem;
+  }
+  .facts2 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.4rem;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+  }
+  .facts2 span {
+    border: 1px solid var(--line, currentColor);
+    border-radius: 999px;
+    padding: 0.05rem 0.55rem;
+    opacity: 0.9;
+  }
+  .short {
+    color: var(--warn);
+  }
+  .done {
+    border-left: 3px solid var(--accent);
+    padding-left: 0.6rem;
+    margin: 0;
+  }
   .who {
     display: grid;
     gap: 0.4rem;

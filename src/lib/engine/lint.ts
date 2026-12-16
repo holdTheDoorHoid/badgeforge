@@ -497,7 +497,9 @@ export function lint(design: Design, fonts: FontSet | null): Issue[] {
   }
   const all = [...front, ...(design.card.sides === 2 ? design.sides.back : [])]
   const used = new Set(all.flatMap(fieldsUsed))
-  if (!['expires', 'valid_date', 'valid_to'].some((k) => used.has(k))) push('expiry-missing', {})
+  // A numbered visitor pass that is handed out and collected each day carries no dates by design.
+  const reusable = passKind === 'visitor' && !design.fields.some((f) => f.kind === 'date')
+  if (!reusable && !['expires', 'valid_date', 'valid_to'].some((k) => used.has(k))) push('expiry-missing', {})
   if (!used.has('card_id') && !used.has('badge_no')) push('serial-missing', {})
   if (fontsUsed.size > 2) push('typefaces', { message: `The design uses ${fontsUsed.size} typefaces. Two is the most a card can carry before it looks cluttered.` })
 

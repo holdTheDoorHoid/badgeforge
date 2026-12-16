@@ -23,6 +23,19 @@ That one list feeds every output:
 
 Because they share a source, what you see is what is exported.
 
+## Layouts, feature places and security levels
+
+Each layout in `model/templates.ts` also names its feature places (`SLOTS`):
+where a hologram, ghost photo, microtext line, ultraviolet artwork, fine-line
+pattern, colour blend and secret mark go on that layout. `model/features.ts`
+places and removes a feature's artwork using those places, whether the user
+ticks one feature or picks a whole level. `engine/levels.ts` applies a
+security level from `data/levels.json`: it keeps the chosen route if that
+route can make the level, otherwise switches to the level's own, sets the
+card body and chip, removes the previous level's features and places the new
+ones. `tests/levels.test.ts` holds every layout to zero checks, bare and at
+each level.
+
 ## Typefaces and letters
 
 The bundled typefaces are listed in `src/lib/data/typefaces.json`, each with

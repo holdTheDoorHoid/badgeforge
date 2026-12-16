@@ -120,7 +120,8 @@
     "url": "https://pages.nist.gov/FIPS201/frontend/",
     "retrieved": "2026-12-14"
    }
-  ]
+  ],
+  "generator": "repeat"
  },
  {
   "id": "uv-ink",
@@ -436,7 +437,8 @@
     "url": "https://www.securityinfowatch.com/home/article/10523780/welldesigned-badges-help-prevent-loss",
     "retrieved": "2026-12-14"
    }
-  ]
+  ],
+  "generator": "mark"
  },
  {
   "id": "serial-numbered-blanks",

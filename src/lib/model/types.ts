@@ -156,7 +156,7 @@ export interface SecurityFeature {
   /** Spot-colour layer this feature's artwork goes on in the export, if any. */
   exportLayer?: string
   /** Set when the editor has a generator that draws this feature. */
-  generator?: 'guilloche' | 'microtext' | 'uv' | 'ghost' | 'rainbow' | 'pattern' | 'hologram' | 'barcode'
+  generator?: 'guilloche' | 'microtext' | 'uv' | 'ghost' | 'rainbow' | 'pattern' | 'hologram' | 'barcode' | 'repeat' | 'mark'
   /** For hologram-type features: a patch, or a film over the whole face. */
   placement?: 'patch' | 'full-face'
   sources: Source[]
@@ -568,6 +568,8 @@ export interface Design {
   /** The owner has said this is a photo badge checked by eye, with no chip, and accepts what that means. */
   visualOnly?: boolean
   personalise?: 'supplier' | 'onsite'
+  /** The security level last applied on the Start step (see data/levels.json), if any. */
+  level?: string
   /** The desktop printer used on site, for two-stage production. */
   onsite?: Route
   /** Number of cards to order or print; drives pricing. */

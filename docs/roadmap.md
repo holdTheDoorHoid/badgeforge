@@ -89,6 +89,23 @@ Added in version 0.3:
     cannot make
   - Keyboard access to every item's settings in the layout editor
 
+Added in version 0.5:
+
+- Security levels on the Start step for staff and contractor cards: Basic,
+  Medium, High and Maximum. One choice sets how the card is made, the chip
+  and the security features, and places each feature where the layout keeps
+  room for it (ghost photo, hologram, microtext, ultraviolet artwork, fine
+  lines, colour blend, repeated details on the back, a secret mark). The
+  levels are listed in `src/lib/data/levels.json` and built from the existing
+  feature presets
+- Every layout checked against the tool's own rules and corrected: portraits
+  are at least 26 by 32 mm in the usual proportions (round portraits became
+  ovals), nothing sits inside the safe margin, and no text overflows its box.
+  A test now fails if any layout, bare or at any level, raises a check
+- Still to do: a two-stage card (factory print plus details added on site)
+  still shows its on-site checks, each with a one-click fix, after a level is
+  applied
+
 Added in version 0.4:
 
 - Twenty-nine typefaces instead of five, grouped by look: plain, warm and

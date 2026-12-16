@@ -115,7 +115,7 @@ describe('datasets', () => {
       if (!f.cost) bad(w, 'cost object missing')
       else if (!f.cost.setup && !f.cost.perCard && !f.cost.note) bad(w, 'cost needs a note when no price is given')
       if (typeof f.minQuantity !== 'number' || f.minQuantity < 1) bad(w, 'minQuantity')
-      if (f.generator && !['guilloche', 'microtext', 'uv', 'ghost', 'rainbow', 'pattern', 'hologram', 'barcode'].includes(f.generator)) bad(w, `generator "${f.generator}"`)
+      if (f.generator && !['guilloche', 'microtext', 'uv', 'ghost', 'rainbow', 'pattern', 'hologram', 'barcode', 'repeat', 'mark'].includes(f.generator)) bad(w, `generator "${f.generator}"`)
       if (f.generator && f.generator !== 'hologram' && f.origin !== 'drawn') bad(w, 'has a generator, so origin should be "drawn"')
       sources(w, f.sources)
     }
