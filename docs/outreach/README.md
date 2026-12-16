@@ -1,6 +1,7 @@
 # Supplier outreach plan
 
-Status: draft. Nothing in this folder has been sent to anyone.
+Status: the first round, to the 23 wave 1 card suppliers, started on 15 December 2026.
+Nothing else has been sent.
 
 ## Why
 
@@ -23,7 +24,7 @@ and it is bound by `affiliate-policy.md`.
 | File | What it is |
 | --- | --- |
 | `README.md` | This plan |
-| `email-templates.md` | Messages (a) to (h), with merge fields in [square brackets] |
+| `email-templates.md` | The messages, with merge fields in [square brackets] |
 | `questionnaire.md` | Structured questions mapped onto the dataset fields |
 | `affiliate-policy.md` | Editorial independence and disclosure policy, to adopt before any referral arrangement |
 | `vendors.md` | Generated: every supplier and printer brand, how complete its record is, and what is missing |
@@ -32,9 +33,11 @@ and it is bound by `affiliate-policy.md`.
 `vendors.md`, `drafts/` and the two long checklists in `questionnaire.md` are
 written by `scripts/outreach.mjs`. Run `npm run outreach` after any change to
 the datasets. The script reads the JSON files, writes those files, sends
-nothing and uses no network. A draft states only what is in the record, asks
-at most five things, and keeps the message body under 250 words: the script
-shortens long lists to fit, and stops with an error if it cannot.
+nothing and uses no network. A supplier draft states only what is in the
+record, and states all of it, one line per fact, so the supplier can check
+it. It then asks for what is missing, and always for rough prices and what
+each security feature adds to them. Printer drafts are still the shorter,
+older form, capped at 250 words.
 
 ### Who the messages come from
 
@@ -44,7 +47,9 @@ get copies with the sender filled in, copy `outreach.local.example.json` to
 `outreach.local.json`, put the sender's details in it and run
 `npm run outreach`. The filled-in copies are written to
 `outreach-local/drafts/`. Neither that folder nor `outreach.local.json` is
-committed. Any field left empty stays as its merge field.
+committed. The same folder holds two more private files: `contacts.json`,
+the contacts for each supplier in the order to try them, which the script
+adds to the local drafts, and `tracker.json`, the log of what was sent. Any field left empty stays as its merge field.
 
 The issue form `.github/ISSUE_TEMPLATE/supplier-data.yml` gives a supplier a
 public way to add or correct their own entry.
@@ -96,7 +101,7 @@ several do not take staff badge orders at all. Going by the record summaries:
   reference for feature names and not as a supplier. Many will not answer,
   which is fine.
 
-Use template (c). Never ask how a feature is made.
+The draft follows template (c). Never ask how a feature is made.
 
 **Wave 3: desktop card printer makers (18 brands, 81 models).** One message
 per brand, to the channel, alliances or developer relations team, using
@@ -115,8 +120,8 @@ from the records:
   Space those two messages apart and say in each that the other exists.
 
 **Wave 4: the remaining bureaus and card manufacturers (26).** Their records
-are thin, mostly a name, a website and a list of card types. Use template (a)
-or (b). Expect a lower reply rate, and use the contact-form version (e) where
+are thin, mostly a name, a website and a list of card types. Use template
+(a). Expect a lower reply rate, and use the contact-form version (e) where
 a form is the only route.
 
 Pace: five to eight messages a week, each sent individually. That keeps
@@ -125,32 +130,30 @@ a tracker update. Finish a wave's follow-ups before starting the next.
 
 ## What to ask each kind of vendor
 
-At most five asks in a first message. The generated draft picks them from the
-gaps in that vendor's record.
+The generated draft picks the asks from the gaps in that vendor's record.
 
 | Vendor | Ask for | Template |
 | --- | --- | --- |
-| Card manufacturer | Artwork specification or template; security features offered; card bodies and credential technologies; minimum order and lead time; indicative price bands at 100, 500, 1,000, 5,000 and 10,000 cards | (a) |
-| Online print bureau | How artwork, names and photos should be supplied; card types they print on or encode; security extras such as laminates and UV; minimum order and turnaround; price per finished card at a few small quantities | (b) |
-| High-security manufacturer | Whether they take staff badge orders and from what quantity; which features they are content to see named; card bodies and technologies; lead time and a rough budget or "quote only"; the right route for enquiries | (c) |
+| Card manufacturer or print bureau | To check everything on file; then the security features, card materials and chip or RFID card types on offer; minimum order, lead time and artwork details where missing; a ballpark price per card at a few quantities; roughly what each security feature adds to that price | (a) |
+| High-security manufacturer | The same, and first whether they take staff badge orders and from what quantity. A rough budget range will do for price | (a) with (c) |
 | Printer maker | Driver canvas size in pixels and edge margin for each model; UV or fluorescent panel options; lamination and custom holographic overlaminate options with minimums; list prices; ribbon yields and prices | (d) |
 
-Always offer the easy option: a price list, brochure, datasheet or artwork
-guide PDF in place of answers. Send `questionnaire.md` only to a vendor who
+Say that rough figures are fine and that a price list, brochure or datasheet
+would do in place of answers. Send `questionnaire.md` only to a vendor who
 has replied and wants to give more.
 
 ## How to send
 
-- Use the vendor's published route: the sales, partner, press or general
-  contact address or form on their own website. The draft gives the website
-  to start from.
-- Prefer a role address (sales@, info@, partners@) to a named person.
+- Write to one contact at a time, in this order: the published sales
+  mailbox; a published marketing or general mailbox; then a named person.
+  Wait about a week between attempts (see "Follow-up timing").
+- Use only an address the vendor or the person has published. Never build
+  one from a name pattern. Where a named person has no published address,
+  use the contact form or a LinkedIn message.
+- A shared mailbox needs no name in the greeting.
 - One vendor per message. No copies to other vendors, no mailing-list tool.
 - Plain text. No attachments, tracking pixels or link shorteners in a first
   message.
-- Keep the last line that says how to stop further messages.
-- If you write to a named person, add a sentence saying where you found their
-  address.
 - Log the message in the tracker the same day.
 
 ## Recording replies
@@ -270,8 +273,9 @@ One row per vendor:
 | `wave` | 1 to 4 |
 | `route` | The address or form used, and where it was found |
 | `template` | (a) to (h) |
+| `attempt` | Which contact on the list this was: 1, 2 or 3 |
 | `sent` | Date of the first message |
-| `follow_up_due` | `sent` plus 10 working days |
+| `follow_up_due` | `sent` plus about a week |
 | `follow_up_sent` | Date, or empty |
 | `status` | One of: drafted, sent, followed up, replied, recorded, reviewed, declined, no reply, do not contact |
 | `may_publish` | yes, range only, no, or not asked yet |
@@ -290,30 +294,25 @@ Keep a separate do-not-contact list, and check it before every message.
 
 ## Follow-up timing
 
-- Day 0: first message.
-- After 10 working days with no answer: one follow-up, template (f), as a
-  reply in the same thread.
-- After another 10 working days: mark "no reply" and stop. The entry stays in
-  the tool, built from public sources.
-- A reply at any time: answer within three working days, record the data
-  within two weeks, then send template (g).
-- A refusal or an opt-out: acknowledge it once, mark "do not contact", and
-  never write again.
-- Twelve months after recording a vendor's figures: ask once whether they are
-  still current. This goes only to vendors who replied.
-- Referral proposal, template (h): only after the listing has been reviewed,
-  the policy adopted and the label built into the tool.
+- Day 0: the message goes to the first contact.
+- After about a week with no answer: the same message goes to the next
+  contact, with the extra line from template (b). The first round fell just
+  before Christmas, so allow longer over the holiday.
+- After the last contact on the list and another week: mark "no reply" and
+  stop. The entry stays in the tool, built from public sources.
 
 ## What not to do
 
 - No bulk mail. If a mailing tool is ever used, every message still needs a
   real sender identity and a working unsubscribe line.
 - No bought, scraped or guessed addresses. Use the route the vendor publishes.
-- No messages to personal addresses or personal social media accounts.
-- No more than two unsolicited messages to any vendor: the first and one
-  follow-up.
+- No messages to personal addresses. Where a named person in a business role
+  has no published address, a LinkedIn message about their employer's
+  listing is the fallback.
+- No more than one unsolicited message to any one contact, and no more than
+  the contacts on the list (three at most) at any vendor.
 - No claims about user numbers, traffic, partners or endorsements. The
-  project is new, and the messages say so.
+  project is new.
 - No suggestion that a listing, its position or its accuracy depends on
   replying, paying or joining a referral programme. It does not.
 - No request for anything that would help someone forge a card: no production
@@ -338,8 +337,11 @@ a clear statement when a message is an advertisement; a valid physical postal
 address, which may be a registered post office box or private mailbox; a clear
 way to opt out; and opt-outs honoured within 10 business days. A request for
 information is not an advertisement, but the referral proposal (h) is a
-commercial message. This plan treats every message as if the Act applied,
-which is why each template has a postal address line and an opt-out line.
+commercial message, and keeps its postal address line and opt-out line. The
+first-contact messages are plain enquiries signed with a name only: the
+maintainer chose to drop the address and opt-out lines from them to keep them
+personal. If a vendor asks not to be written to, add them to the
+do-not-contact list the same day.
 Source: FTC, "CAN-SPAM Act: A Compliance Guide for Business",
 <https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business>
 

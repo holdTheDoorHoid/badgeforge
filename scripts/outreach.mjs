@@ -163,107 +163,84 @@ function analyseSupplier(m) {
 const techNames = (m) => m.techs.map((id) => shortName(techById.get(id)?.name ?? id))
 const featureNames = (m) => m.features.map((id) => shortName(featureById.get(id)?.name ?? id))
 
-/** "We currently list you as offering: ..." built only from fields that are present. */
-function supplierListing(m, cap, asOf) {
+/** Record notes are written for the tool's users. Reword them for the supplier they describe. */
+const NOTE_REWRITES = [
+  [/Old content: treat these figures as an example, not a current guarantee\. /, ''],
+  [/, more than most suppliers ask for/, ''],
+  [/, where other suppliers give 3\.375/, ' (3.375 is usual)'],
+  [/Accepted file formats are not stated in text; the art guidelines PDF is an image and was not read\./, 'We could not find your accepted file formats.'],
+  [/Artwork templates are offered for download, but their contents were not read, so file formats, bleed, safe margin and resolution are not recorded and the export uses common defaults\./, 'Templates are offered for download, but we have not recorded file formats, bleed, safe margin or resolution.'],
+  [/, so the (rest of the )?export uses common defaults/, ''],
+  [/; the supplier removes them before printing/, '; you remove them before printing'],
+  [/The supplier also offers to design the card for free\./, 'You also offer to design the card for free.'],
+  [/: ask Hirsch where the exclusion area is for your card type/, ': the exclusion area depends on the card type'],
+  [/\b[Tt]he supplier (template|site|spreadsheet|dieline)/g, 'your $1'],
+  [/\bsupplier (template|site|spreadsheet|dieline)/g, 'your $1'],
+]
+const toSupplier = (notes) => NOTE_REWRITES.reduce((t, [from, to]) => t.replace(from, to), notes)
+
+/** Everything the record holds, one line per fact, for the supplier to check. */
+function supplierListing(m) {
   const rows = []
-  if (m.materials.length) rows.push(`Card bodies: ${m.materials.map((x) => MATERIAL[x] ?? x).join(', ')}`)
-  if (m.techs.length) rows.push(`Technologies: ${capped(techNames(m), cap)}`)
-  if (m.features.length) rows.push(`Security features: ${capped(featureNames(m), cap)}`)
-  if (m.moq !== undefined) rows.push(`Minimum order: ${num(m.moq)} ${m.moq === 1 ? 'card' : 'cards'}`)
-  if (m.leadTimeDays) rows.push(`Lead time: ${range(m.leadTimeDays, m.leadTimeUnit === 'working' ? 'working days' : 'days')}`)
-  if (m.mentions?.length) rows.push(`Named on your site without detail: ${m.mentions.join(', ')}`)
-  if (m.artwork.published) {
-    const a = m.artwork
-    const spec = []
-    if (a.formats.length) spec.push(a.formats.join(', '))
-    if (a.colourMode) spec.push(a.colourMode === 'either' ? 'CMYK or RGB' : a.colourMode)
-    if (a.dpi !== undefined) spec.push(`${a.dpi} dpi`)
-    if (a.bleedMm !== undefined) spec.push(`${a.bleedMm} mm bleed`)
-    if (a.safeMm !== undefined) spec.push(`${a.safeMm} mm safe margin`)
-    rows.push(spec.length ? `Artwork: ${spec.join('; ')}` : 'Artwork: a published template')
-  }
-  const read = `from public pages read on ${longDate(asOf)}`
-  if (!rows.length) return [`We currently list you by name and website only. Nothing about your cards could be confirmed ${read}.`]
-  return [`We currently list you as offering (${read}):`, ...rows.map((r) => `- ${r}`)]
+  const a = m.artwork
+  rows.push(m.materials.length ? `Card materials: ${m.materials.map((x) => MATERIAL[x] ?? x).join(', ')}` : 'Card materials: nothing on file')
+  rows.push(m.techs.length ? `Card technologies: ${m.techs.map((id) => techById.get(id)?.name ?? id).join(', ')}` : 'Card technologies (chips, proximity, magnetic stripe): nothing on file')
+  rows.push(m.features.length ? `Security features: ${m.features.map((id) => featureById.get(id)?.name ?? id).join(', ')}` : 'Security features: nothing on file')
+  if (m.mentions?.length) rows.push(`Mentioned on your site, but not listed yet because we could not tell the detail: ${m.mentions.join(', ')}`)
+  rows.push(m.moq !== undefined ? `Minimum order: ${num(m.moq)} ${m.moq === 1 ? 'card' : 'cards'}` : 'Minimum order: nothing on file')
+  rows.push(m.leadTimeDays ? `Lead time: ${range(m.leadTimeDays, m.leadTimeUnit === 'working' ? 'working days' : 'days')}` : 'Lead time: nothing on file')
+  if (a.published) {
+    if (a.formats.length) rows.push(`Artwork file types: ${a.formats.join(', ')}`)
+    if (a.colourMode) rows.push(`Artwork colour: ${a.colourMode === 'either' ? 'CMYK or RGB' : a.colourMode}`)
+    if (a.dpi !== undefined) rows.push(`Artwork resolution: ${a.dpi} dpi`)
+    if (a.bleedMm !== undefined) rows.push(`Bleed: ${a.bleedMm} mm`)
+    if (a.safeMm !== undefined) rows.push(`Safe margin: ${a.safeMm} mm`)
+    if (a.outlineFonts !== undefined) rows.push(a.outlineFonts ? 'Text must be converted to outlines' : 'Text does not have to be converted to outlines')
+    if (a.minFontPt !== undefined) rows.push(`Smallest type: ${a.minFontPt} pt`)
+    if (a.minLineMm !== undefined) rows.push(`Thinnest line: ${a.minLineMm} mm`)
+    if (a.templateUrl) rows.push(`Templates: ${a.templateUrl}`)
+    if (a.specUrl) rows.push(`Artwork guide: ${a.specUrl}`)
+    if (a.notes) rows.push(`Our notes from your artwork guide: ${toSupplier(a.notes)}`)
+  } else rows.push('Artwork requirements: we found no published guide')
+  return rows.map((r) => `- ${r}`)
 }
 
-/** At most five asks, most useful first, each naming the gap in the record. */
+/** What we would like them to add. The same short list for everyone, trimmed to the gaps. */
 function supplierAsks(a) {
-  const { m, miss, artworkMissing } = a
-  const asks = []
-  if (a.priceSource && m.cls === 'high-security') throw new Error(`${m.id}: a high-security supplier is a price source, which the draft wording does not cover`)
+  const { m, miss } = a
   const hs = m.cls === 'high-security'
-  const bureau = m.cls === 'bureau'
-
-  if (hs) {
-    asks.push(m.moq === undefined
-      ? 'Staff badges: whether you take such orders, and from what quantity.'
-      : 'Staff badges: whether you take such orders.')
-  }
-
-  if (!hs) {
-    if (miss('artwork.published')) asks.push('Artwork: no published artwork specification found.')
-    else if (artworkMissing.length) asks.push(`Artwork: your specification is listed, but not its ${capped(artworkMissing.map((f) => f.label), 4)}.`)
-  }
-
-  if (miss('features')) {
-    asks.push(hs
-      ? 'Security features: no feature list found. Names at brochure level are enough.'
-      : bureau
-        ? 'Security extras: no feature list found (laminates, holographic overlays, UV printing).'
-        : 'Security features: no feature list found (UV ink, guilloche, microtext, foil, holograms).')
-  } else {
-    const n = m.features.length
-    asks.push(n === 1 ? 'Security features: whether the one we list is your full range.' : `Security features: whether the ${n} we list are your full range.`)
-  }
-
-  if (miss('techs') && miss('materials')) asks.push('Card bodies and technologies: neither is listed.')
-  else if (miss('techs')) asks.push('Technologies: none listed (chips, proximity, magnetic stripe).')
-  else if (miss('materials')) asks.push('Card bodies: not stated (PVC, composite, PETG, polycarbonate, recycled).')
-
-  if (hs) {
-    asks.push(miss('leadTimeDays')
-      ? 'Lead time: not stated. A rough budget range, or "quote only", would also help.'
-      : 'Budget: a rough range for custom origination, or "quote only".')
-    if (asks.length < 5) asks.push('Artwork: no published artwork specification found.')
-    return asks.slice(0, 5)
-  }
-
-  if (miss('moq') && miss('leadTimeDays')) asks.push('Minimum order and lead time: neither is stated.')
-  else if (miss('moq')) asks.push('Minimum order: not stated.')
-  else if (miss('leadTimeDays')) asks.push('Lead time: not stated.')
-
-  // No supplier record holds prices, so this is asked of everyone. A supplier whose public
-  // price list is already a source for the estimate is asked to confirm it instead.
-  if (a.priceSource) asks.push('Prices: our cost estimate cites your published price list. Tell us if it is out of date.')
-  else asks.push(bureau
-    ? 'Prices: indicative price per finished card at, say, 10, 100 and 500 cards.'
-    : 'Prices: indicative bands for a plain printed card at 100, 500, 1,000, 5,000 and 10,000 cards.')
-  return asks.slice(0, 5)
+  const asks = []
+  if (hs) asks.push("Whether you take orders for an organisation's own staff badges, and from what quantity")
+  asks.push(miss('features') ? 'The security features you offer (UV ink, fine-line patterns, microtext, foil, holograms and so on)' : 'The full list of security features you offer, if ours is short')
+  asks.push(miss('materials') ? 'The card materials you offer (PVC, composite, PET, polycarbonate and so on)' : 'Any other card materials you offer')
+  asks.push(miss('techs') ? 'The chip, proximity and RFID card types you supply' : 'Any chip or RFID card types we have missed')
+  if (miss('moq') || miss('leadTimeDays')) asks.push(`Your ${[miss('moq') ? 'minimum order' : '', miss('leadTimeDays') ? 'usual lead time' : ''].filter(Boolean).join(' and ')}`)
+  if (!hs && (miss('artwork.published') || a.artworkMissing.length)) asks.push(miss('artwork.published') ? 'Your artwork guide or template, if you have one' : `From your artwork guide: ${and(a.artworkMissing.map((f) => f.label))}`)
+  asks.push(a.priceSource
+    ? 'Whether the prices on your website are current: our cost estimate uses them'
+    : hs ? 'A ballpark price per card at a few quantities, or a rough budget range' : `A ballpark price per card at a few quantities, say ${m.cls === 'bureau' ? '10, 100 and 500' : '100, 500, 1,000 and 5,000'}`)
+  asks.push('Roughly what each security feature adds to the price of a card')
+  return asks
 }
 
-// The postal address line is there for CAN-SPAM: see "Legal basics" in docs/outreach/README.md.
-const SIGN_OFF = ['Thank you,', '[Your name]', '[Your role], badgeforge', '[Reply-to address]', '[Postal address]']
-const OPT_OUT = 'If you would rather not hear from us, say so and we will not write again.'
-const FREE_LISTING = 'A listing is free and never depends on a commercial relationship. The project is new.'
-const LINKS = [`Tool: ${TOOL_URL}`, `Code and data: ${REPO_URL}`]
+const SIGN_OFF = ['Thanks,', '[Your name]']
+const LINKS = [`The tool: ${TOOL_URL}`, `Code and data: ${REPO_URL}`]
+/** Added after the greeting when the first message got no answer and it goes to someone else. */
+const FOLLOW_UP = 'I wrote to [first contact] about this on [date] and did not hear back, so I am trying you in case you are the better person to ask.'
 
-function supplierBody(a, asOf, cap) {
+function supplierBody(a) {
   const { m } = a
-  const hs = m.cls === 'high-security'
-  const intro = `I am [Your name], [Your role] at badgeforge, a free, open-source browser tool for designing a secure staff ID badge and exporting files a card supplier can use. ${m.name} is listed in it as ${CLASS_IN_SENTENCE[m.cls]}, and I would like to check that entry with you and fill its gaps.`
-  const lines = ['Hello [Contact name or team],', '', intro, '']
-  if (hs) {
-    lines.push('badgeforge is only for an organisation\'s own staff badges, not government identity documents. We publish feature names and how a guard checks them, never anything that would help a forger.', '')
-  }
-  lines.push(...supplierListing(m, cap, asOf), '')
-  lines.push('Gaps we would like to fill:')
+  const lines = ['Hello,', '']
+  lines.push('I run badgeforge, a free, open source tool for designing staff ID badges. The idea is that an organisation should not have to build its badge in Canva. The tool helps them make a more secure badge, then points them to suppliers who can produce it.', '')
+  lines.push(`${shortName(m.name)} is one of the suppliers listed. Everything we have on you came from your public pages, so I would like to check it with you and fill in what is missing.`, '')
+  if (m.cls === 'high-security') lines.push("The tool is only for an organisation's own staff badges, not government identity documents.", '')
+  lines.push('What we have for you now:', ...supplierListing(m), '')
+  lines.push('If any of that is wrong or out of date, tell me and I will fix it.', '')
+  lines.push('What I am hoping you can add:')
   for (const ask of supplierAsks(a)) lines.push(`- ${ask}`)
   lines.push('')
-  lines.push(hs
-    ? 'The easy option: reply with a public brochure or capability sheet PDF. Tell us if anything is not for publication.'
-    : 'The easy option: reply with a price list, brochure or artwork guide PDF. Tell us if anything is not for publication.')
-  lines.push('', FREE_LISTING, '', ...LINKS, '', ...SIGN_OFF, '', OPT_OUT)
+  lines.push('Rough figures are fine. A price list or brochure would do the job too. If something is not for publication, say so and it stays out.', '')
+  lines.push('Being listed costs nothing.', '', ...LINKS, '', ...SIGN_OFF)
   return lines.join('\n')
 }
 
@@ -282,9 +259,8 @@ function sourceList(sources) {
 
 function supplierDraft(a) {
   const { m } = a
-  const asOf = latest(m.sources.map((s) => s.retrieved))
-  const body = fitBody((cap) => supplierBody(a, asOf, cap), m.id)
-  const subject = 'Checking your entry in badgeforge, a free open-source staff badge design tool'
+  const body = supplierBody(a)
+  const subject = `Is our listing for ${shortName(m.name)} right?`
   const out = []
   out.push(`# First-contact draft: ${m.name}`, '')
   out.push('Generated by `scripts/outreach.mjs` from `src/lib/data/manufacturers.json`. Do not edit by hand: change the record or the script and run `npm run outreach`. Nothing here has been sent.', '')
@@ -293,20 +269,19 @@ function supplierDraft(a) {
   out.push(`| Class | ${CLASS[m.cls]} |`)
   out.push(`| Based in | ${cell(m.country)} |`)
   out.push(`| Wave | ${a.wave} (${a.waveWhy}) |`)
-  out.push(`| Template | ${TEMPLATE[m.cls]} in \`../email-templates.md\` |`)
-  out.push(`| Contact route | Find the published sales, partner or contact page at <${m.url}>. Do not guess an address. |`)
+  out.push(`| Contact route | <!--contacts:${m.id}-->A published sales or marketing mailbox at <${m.url}> first. Do not guess an address. |`)
   out.push(`| Record completeness | ${a.filled} of ${a.total} fields |`)
   out.push(`| Body length | ${words(body)} words |`)
   out.push('', '## Message', '', `Subject: ${subject}`, '', '```text', body, '```', '')
+  out.push('## If there is no answer', '', 'Wait about a week, then send the same message to the next contact, with this line added after the greeting:', '', '```text', FOLLOW_UP, '```', '')
   out.push('## Before you send', '')
   out.push('- Read `../README.md`, and check the tracker in case this supplier has already been contacted or has asked not to be.')
-  out.push('- Open the website above and use the contact route the supplier publishes. If there is only a web form, use the short version, template (e).')
+  out.push('- A shared sales or marketing mailbox needs no name in the greeting. For a named person, change the greeting to their first name.')
   out.push('- Replace every field in [square brackets]. Reread the record: if it has changed since this draft was generated, run `npm run outreach` again.')
   out.push('- Send one message to one supplier at a time, from a real mailbox that you read.', '')
   out.push('## What our record says', '')
   out.push('For your reference. Do not paste this into the message.', '')
   out.push(`> ${m.summary}`, '')
-  if (m.artwork.notes) out.push(`Artwork notes on file: ${m.artwork.notes}`, '')
   out.push('## Every gap in the record', '')
   if (a.gaps.length) for (const g of a.gaps) out.push(`- ${g}`)
   out.push(a.priceSource
@@ -380,8 +355,8 @@ function brandBody(b, cap) {
   lines.push('Gaps we would like to fill:')
   for (const ask of brandAsks(b, cap)) lines.push(`- ${ask}`)
   lines.push('')
-  lines.push('The easy option: reply with datasheets, a price list or your driver or SDK guide. Tell us if anything is not for publication.')
-  lines.push('', FREE_LISTING, '', ...LINKS, '', ...SIGN_OFF, '', OPT_OUT)
+  lines.push('Datasheets, a price list or your driver or SDK guide would do the job too. If something is not for publication, say so and it stays out.')
+  lines.push('', 'Being listed costs nothing.', '', ...LINKS, '', ...SIGN_OFF)
   return lines.join('\n')
 }
 
@@ -599,11 +574,20 @@ if (existsSync(SENDER_FILE)) {
   const fields = [['[Your name]', sender.name], ['[Your role]', sender.role], ['[Reply-to address]', sender.replyTo], ['[Postal address]', sender.postalAddress]]
   const fill = (text) => fields.reduce((t, [mark, value]) => (typeof value === 'string' && value.trim() ? t.split(mark).join(value.trim()) : t), text)
   mkdirSync(LOCAL, { recursive: true })
+  // Who to write to, in order, kept beside the sender details and out of the repository.
+  const CONTACTS_FILE = join(ROOT, 'outreach-local', 'contacts.json')
+  const contacts = existsSync(CONTACTS_FILE) ? JSON.parse(readFileSync(CONTACTS_FILE, 'utf8')) : {}
+  const withContacts = (text) =>
+    text.replace(/<!--contacts:([a-z0-9-]+)-->[^|]*/, (all, id) => {
+      const list = contacts[id]
+      if (!list?.length) return all.replace(/<!--.*?-->/, '')
+      return list.map((c, i) => `${i + 1}. ${cell([c.name, c.role].filter(Boolean).join(', '))}: ${cell(c.email ?? c.route ?? 'no published address')}`).join('<br>') + ' '
+    })
   let n = 0
   for (const f of readdirSync(DRAFTS).filter((x) => x.endsWith('.md') && written.has(x))) {
-    const text = fill(readFileSync(join(DRAFTS, f), 'utf8')).replace('Do not edit by hand: change the record or the script and run `npm run outreach`.', 'A local copy with the sender filled in. It is not committed. Run `npm run outreach` to refresh it.')
+    const text = withContacts(fill(readFileSync(join(DRAFTS, f), 'utf8'))).replace('Do not edit by hand: change the record or the script and run `npm run outreach`.', 'A local copy with the sender filled in. It is not committed. Run `npm run outreach` to refresh it.')
     const body = /```text\n([\s\S]*?)```/.exec(text)?.[1] ?? ''
-    if (words(body) > MAX_BODY_WORDS + 6) throw new Error(`${f}: the filled-in message is ${words(body)} words; shorten the sender details`)
+    if (f.startsWith('printer-') && words(body) > MAX_BODY_WORDS + 6) throw new Error(`${f}: the filled-in message is ${words(body)} words; shorten the sender details`)
     writeFileSync(join(LOCAL, f), text)
     n++
   }

@@ -1,206 +1,150 @@
 # Message templates
 
-Ready-to-personalise messages for the outreach plan in `README.md`. Nothing
-here has been sent.
+The messages for the outreach plan in `README.md`. The first round to the
+wave 1 card suppliers went out on 15 December 2026; nothing else has been
+sent.
 
 - Fields in [square brackets] are merge fields. Replace every one before
-  sending, and delete any line whose field you leave empty.
-- The sender fields are [Your name], [Your role], [Reply-to address] and
-  [Postal address]. Use a real person and a mailbox that is read. The postal
-  address line is explained under "Legal basics" in `README.md`.
-- Templates (a) to (d) are the first-contact messages. `npm run outreach`
-  builds a personalised version of the right one for every supplier and
-  printer brand in `drafts/`, naming what we already list and the gaps in that
-  record. Start from the draft when there is one. The wording there mirrors
-  these templates: if you change a template, change `scripts/outreach.mjs` to
-  match.
-- Keep each first-contact message under 220 words, with at most five asks.
+  sending.
+- The voice is one person writing to another: short sentences, plain words,
+  first person. No sales language.
+- Templates (a) and (d) are the first-contact messages. `npm run outreach`
+  builds a filled-in version for every supplier and printer brand in
+  `drafts/`. Start from the draft. The wording there mirrors these templates:
+  if you change a template, change `scripts/outreach.mjs` to match.
+- A supplier draft lists everything the record holds, one line per fact, so
+  the supplier can check it. It is as long as the record is.
+- A shared sales or marketing mailbox gets a plain "Hello,". For a named
+  person, use their first name.
 - Send one message to one vendor at a time. These are not for bulk mailing.
+- First-contact messages are signed with a name only. Read "Legal basics" in
+  `README.md` before changing that, and keep the full footer on (h).
 
-Contents: [(a) card manufacturer](#a-first-contact-commercial-card-manufacturer),
-[(b) print bureau](#b-first-contact-online-print-bureau),
-[(c) high-security manufacturer](#c-first-contact-high-security-manufacturer),
+Contents: [(a) card supplier](#a-first-contact-card-supplier),
+[(b) next contact](#b-the-next-contact-when-there-is-no-answer),
+[(c) high-security manufacturer](#c-high-security-manufacturer-what-changes),
 [(d) printer maker](#d-first-contact-desktop-card-printer-maker),
 [(e) contact form](#e-contact-form-version),
-[(f) follow-up](#f-follow-up-after-10-working-days),
 [(g) thank you and review](#g-thank-you-and-please-review-your-listing),
 [(h) referral proposal](#h-later-stage-referral-proposal).
 
-## (a) First contact: commercial card manufacturer
+## (a) First contact: card supplier
 
-Subject: Checking your entry in badgeforge, a free open-source staff badge design tool
+For card manufacturers and online print bureaus. The two lists are built from
+the record: the first states every fact on file and says "nothing on file"
+where a field is empty; the second asks only for what is missing, and always
+for rough prices and what each security feature adds to them.
 
-```text
-Hello [Contact name or team],
-
-I am [Your name], [Your role] at badgeforge, a free, open-source browser tool for designing a secure staff ID badge and exporting press-ready files a card manufacturer can use. [Supplier name] is listed in it, and I would like to check that entry with you and fill its gaps.
-
-The tool shows which suppliers can make a design and what it may cost. Most publish little, so it often says "ask" or "quote only". Could you help with any of these?
-
-1. Your artwork specification or template: file formats, colour mode, bleed, safe margin.
-2. The security features you offer, such as UV ink, guilloche, foil or holograms.
-3. The card bodies and credential technologies you supply.
-4. Your minimum order and usual lead time.
-5. Indicative price bands for a plain printed card at 100, 500, 1,000, 5,000 and 10,000 cards.
-
-The easy option: reply with a price list, brochure or artwork guide PDF. Tell us if anything is not for publication.
-
-A listing is free and never depends on a commercial relationship. The project is new.
-
-Tool: https://holdthedoorhoid.github.io/badgeforge/
-Code and data: https://github.com/holdTheDoorHoid/badgeforge
-
-Thank you,
-[Your name]
-[Your role], badgeforge
-[Reply-to address]
-[Postal address]
-
-If you would rather not hear from us, say so and we will not write again.
-```
-
-## (b) First contact: online print bureau
-
-Subject: Checking your entry in badgeforge, a free open-source staff badge design tool
+Subject: Is our listing for [Supplier name] right?
 
 ```text
-Hello [Contact name or team],
+Hello,
 
-I am [Your name], [Your role] at badgeforge, a free, open-source browser tool for designing a secure staff ID badge and exporting print-ready files. [Supplier name] is listed in it as an online print bureau, and I would like to check that entry with you and fill its gaps.
+I run badgeforge, a free, open source tool for designing staff ID badges. The idea is that an organisation should not have to build its badge in Canva. The tool helps them make a more secure badge, then points them to suppliers who can produce it.
 
-The tool points organisations that need a short run of finished cards, each with a name and photo, to bureaus. Could you help with any of these?
+[Supplier name] is one of the suppliers listed. Everything we have on you came from your public pages, so I would like to check it with you and fill in what is missing.
 
-1. How you like artwork, names and photos supplied: file formats, size with bleed, resolution.
-2. The card types you can print on or encode, such as MIFARE or proximity cards.
-3. Security extras you offer, such as laminates, holographic overlays or UV printing.
-4. Your minimum order and usual turnaround.
-5. Indicative price per finished card at, say, 10, 100 and 500 cards.
+What we have for you now:
+- Card materials: [list, or "nothing on file"]
+- Card technologies: [list, or "nothing on file"]
+- Security features: [list, or "nothing on file"]
+- Minimum order: [number, or "nothing on file"]
+- Lead time: [range, or "nothing on file"]
+- [One line for each artwork requirement on file: file types, colour, resolution, bleed, safe margin, outlining, smallest type, thinnest line, template and guide links, and our notes from their guide]
 
-The easy option: reply with a price list, brochure or artwork guide PDF. Tell us if anything is not for publication.
+If any of that is wrong or out of date, tell me and I will fix it.
 
-A listing is free and never depends on a commercial relationship. The project is new.
+What I am hoping you can add:
+- The full list of security features you offer, if ours is short
+- Any other card materials you offer
+- Any chip or RFID card types we have missed
+- [Minimum order, lead time or artwork details, where the record lacks them]
+- A ballpark price per card at a few quantities, say 100, 500, 1,000 and 5,000
+- Roughly what each security feature adds to the price of a card
 
-Tool: https://holdthedoorhoid.github.io/badgeforge/
+Rough figures are fine. A price list or brochure would do the job too. If something is not for publication, say so and it stays out.
+
+Being listed costs nothing.
+
+The tool: https://holdthedoorhoid.github.io/badgeforge/
 Code and data: https://github.com/holdTheDoorHoid/badgeforge
 
-Thank you,
+Thanks,
 [Your name]
-[Your role], badgeforge
-[Reply-to address]
-[Postal address]
-
-If you would rather not hear from us, say so and we will not write again.
 ```
 
-## (c) First contact: high-security manufacturer
+For a bureau the price line asks about 10, 100 and 500 cards. A supplier
+whose public price list already feeds the cost estimate is asked whether
+those prices are current instead.
 
-These suppliers are rightly careful about enquiries. Say early what the tool
-is for and what it does not publish. Do not ask how any feature is made.
+## (b) The next contact, when there is no answer
 
-Subject: Checking your entry in badgeforge, an open-source design tool for staff badges
+Write to one contact at a time. If about a week passes with no answer, send
+the same message, (a) or (d), to the next contact on the list, as a new
+message and not a reply, with this line added after the greeting:
 
 ```text
-Hello [Contact name or team],
-
-I am [Your name], [Your role] at badgeforge, a free, open-source browser tool for designing a secure staff ID badge. [Supplier name] is listed in it as a high-security card manufacturer, and I would like to check that entry with you.
-
-badgeforge is only for an organisation's own staff badges and has no templates for government identity documents. We publish feature names and how a guard checks them, as a public brochure would, never anything that would help a forger. Anything given in confidence stays unpublished.
-
-Could you help with any of these?
-
-1. Whether you take staff badge orders, and from what quantity.
-2. Which security features you are content to see named in your entry.
-3. The card bodies and credential technologies you offer.
-4. Typical lead time, and a rough budget range or "quote only".
-5. The right route for an organisation that wants to enquire.
-
-The easy option: reply with a public brochure or capability sheet PDF.
-
-A listing is free and never depends on a commercial relationship. The project is new.
-
-Tool: https://holdthedoorhoid.github.io/badgeforge/
-Code and data: https://github.com/holdTheDoorHoid/badgeforge
-
-Thank you,
-[Your name]
-[Your role], badgeforge
-[Reply-to address]
-[Postal address]
-
-If you would rather not hear from us, say so and we will not write again.
+I wrote to [first contact] about this on [date] and did not hear back, so I am trying you in case you are the better person to ask.
 ```
+
+Stop after the last contact on the list. The entry stays in the tool, built
+from public sources.
+
+## (c) High-security manufacturer: what changes
+
+These suppliers are rightly careful about enquiries. The draft is template
+(a) with two changes. Never ask how a feature is made.
+
+- One line is added before the list, to say early what the tool is for:
+
+  ```text
+  The tool is only for an organisation's own staff badges, not government identity documents.
+  ```
+
+- The first thing asked is whether they take orders for an organisation's own
+  staff badges, and from what quantity. The artwork line is dropped, and the
+  price line accepts a rough budget range.
 
 ## (d) First contact: desktop card printer maker
 
 For the maker's channel, alliances or developer relations team. [Brand] is
-the printer brand and [Number] the count of its models in `vendors.md`.
+the printer brand and [Number] the count of its models in `vendors.md`. This
+round has not been sent, and its opening still needs the same rewrite as (a).
 
 Subject: Checking the [Brand] entries in badgeforge, a free open-source staff badge design tool
 
 ```text
 Hello [Contact name or team],
 
-I am [Your name], [Your role] at badgeforge, a free, open-source browser tool for designing a secure staff ID badge and exporting print-ready files for a desktop card printer. It lists [Number] [Brand] models, and I would like to check those entries with you and fill their gaps.
+I am [Your name], [Your role] at badgeforge, a free, open-source browser tool for designing a secure staff ID badge and exporting print-ready files for a desktop card printer. It lists [Number] [Brand] models, and I would like to check those entries with you and fill the gaps.
 
-For each model the tool sizes artwork to the driver's canvas, keeps text clear of the edge margin and offers only the features that printer supports. Could you help with any of these?
+We currently list:
+- Current: [models]
+- Discontinued: [models]
 
-1. Driver canvas size in pixels and unprintable edge margin, for each model.
-2. UV or fluorescent panel options, and the ribbons that carry them.
-3. Lamination and custom holographic overlaminate options, with minimum orders.
-4. List prices (MSRP) for current models.
-5. Ribbon yields and list prices, so that cost per card can be worked out.
+Gaps we would like to fill:
+- [Up to five, from the records: driver canvas size, list price, edge margin, UV and laminate options, whether the model list is current]
 
-The easy option: reply with datasheets, a price list or your driver or SDK guide. Tell us if anything is not for publication.
+Datasheets, a price list or your driver or SDK guide would do the job too. If something is not for publication, say so and it stays out.
 
-A listing is free and never depends on a commercial relationship. The project is new.
+Being listed costs nothing.
 
-Tool: https://holdthedoorhoid.github.io/badgeforge/
+The tool: https://holdthedoorhoid.github.io/badgeforge/
 Code and data: https://github.com/holdTheDoorHoid/badgeforge
 
-Thank you,
+Thanks,
 [Your name]
-[Your role], badgeforge
-[Reply-to address]
-[Postal address]
-
-If you would rather not hear from us, say so and we will not write again.
 ```
 
 ## (e) Contact-form version
 
-For vendors whose only published route is a web form. Under 900 characters
-with the fields filled in, so name one or two gaps only. Choose "partnership",
-"press" or "general enquiry" if the form asks for a subject, not "sales
-quote".
+For vendors whose only published route is a web form. Forms often cap the
+length, so this names one or two gaps only. If the form takes long text,
+paste the full draft instead. Choose "partnership", "press" or "general
+enquiry" if the form asks for a subject, not "sales quote".
 
 ```text
-Hello. I am [Your name], [Your role] at badgeforge, a free, open-source browser tool for designing a secure staff ID badge and exporting files a card supplier or desktop card printer can use. [Supplier name] is listed in it, and I would like to check the entry and fill its gaps: [One or two gaps]. A price list, brochure or artwork guide PDF would be enough. A listing is free and never depends on a commercial relationship. The project is new. Tool: https://holdthedoorhoid.github.io/badgeforge/ Code and data: https://github.com/holdTheDoorHoid/badgeforge Please reply to [Reply-to address]. If you would rather not hear from us, say so and we will not write again. Thank you, [Your name]
-```
-
-## (f) Follow-up after 10 working days
-
-Send once, as a reply to your first message so the thread is kept. If there
-is still no answer after another 10 working days, mark the vendor "no reply"
-in the tracker and stop.
-
-Subject: Re: Checking your entry in badgeforge
-
-```text
-Hello [Contact name or team],
-
-I wrote on [Date of first message] about the entry for [Supplier name] in badgeforge, a free, open-source tool for designing staff ID badges. I am following up once in case that message went astray.
-
-The entry is built from public pages only. If you have two minutes, the most useful single thing would be [Most useful single item, for example your artwork guide or a price list PDF].
-
-If this is not for you, no reply is needed and we will not write again. Your entry stays in the tool, free of charge, and you can correct it at any time here: https://github.com/holdTheDoorHoid/badgeforge/issues/new/choose
-
-Tool: https://holdthedoorhoid.github.io/badgeforge/
-
-Thank you,
-[Your name]
-[Your role], badgeforge
-[Reply-to address]
-[Postal address]
+Hello. I run badgeforge, a free, open source tool for designing staff ID badges. It helps an organisation make a more secure badge and points them to suppliers who can produce it. [Supplier name] is one of the suppliers listed, from your public pages only, and I would like to check the listing with you and fill in what is missing: [One or two gaps]. A price list or brochure would do the job, and rough figures are fine. Being listed costs nothing. The tool: https://holdthedoorhoid.github.io/badgeforge/ Code and data: https://github.com/holdTheDoorHoid/badgeforge Please reply to [Reply-to address]. Thanks, [Your name]
 ```
 
 ## (g) Thank you, and please review your listing
@@ -229,11 +173,8 @@ Could you tell us:
 
 The change is planned to go live on [Date]. Anything you have not cleared for publication stays out. You can ask for a correction at any time by replying, or here: https://github.com/holdTheDoorHoid/badgeforge/issues/new/choose
 
-Thank you again,
+Thanks again,
 [Your name]
-[Your role], badgeforge
-[Reply-to address]
-[Postal address]
 ```
 
 ## (h) Later-stage referral proposal
